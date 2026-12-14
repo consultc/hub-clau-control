@@ -1,8 +1,7 @@
 """Consulta de processos SEI-RJ na nuvem (GitHub Actions) para o Clau Control Process.
 
 Roda no GitHub, com o PC desligado. Lê a consulta pública de cada processo pelo link direto
-(sem captcha, sem login), compara com a última leitura e grava tudo CIFRADO em nuvem.json
-(mesma senha e mesmo salt do dados.json do Hub). A senha vem do segredo HUB_SENHA do repositório.
+(sem captcha, sem login), compara com a última leitura e grava em nuvem.json (sem cifra).
 
 Agenda: cada monitor é "diario" (todo dia, 9h e 16h) ou "semanal" (segunda, 9h). A frequência vem de
 agenda.json na raiz (ou da variável SEI_AGENDA, se definida, com o mesmo formato) e, se o processo não
@@ -14,8 +13,9 @@ Comandos (rodar na raiz do repositório):
   python nuvem/sei_nuvem.py remover <id> <quem>   marca um monitoramento como removido
   python nuvem/sei_nuvem.py adicionar <arq.json>  inclui monitor(es) a partir de um JSON (uso local)
   python nuvem/sei_nuvem.py ativo <id>            imprime ATIVO ou REMOVIDO
+  python nuvem/sei_nuvem.py abrir-dados           tira a cifra de dados.json e nuvem.json (precisa de HUB_SENHA)
 """
-import base64, datetime as dt, html, json, os, re, secrets, sys, urllib.parse, urllib.request
+import base64, datetime as dt, html, json, os, re, sys, urllib.parse, urllib.request
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
@@ -29,32 +29,46 @@ agora = lambda: dt.datetime.now(BRT)
 b64 = lambda b: base64.b64encode(b).decode()
 
 
-# ---------- cofre ----------
-def chave():
+# ---------- arquivos ----------
+# Desde 14/12/2026 os dados ficam SEM cifra (decisão do usuário). Arquivos ainda cifrados (o dados.json que a
+# rotina do computador publica, ou versões antigas) são abertos com a senha HUB_SENHA e regravados em texto aberto.
+def ler(caminho):
+    p = json.load(open(caminho, encoding="utf-8"))
+    if "data" not in p or "iv" not in p:
+        return p, False
     senha = os.environ.get("HUB_SENHA")
     if not senha:
-        raise SystemExit("Falta a senha do Hub (variável HUB_SENHA).")
-    pack = json.load(open(DADOS, encoding="utf-8"))
-    salt, it = base64.b64decode(pack["salt"]), pack["iterations"]
-    k = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=salt, iterations=it).derive(senha.encode())
-    return k, pack["salt"], it
+        raise SystemExit(f"{os.path.basename(caminho)} está cifrado e falta a senha (variável HUB_SENHA).")
+    k = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=base64.b64decode(p["salt"]),
+                   iterations=p["iterations"]).derive(senha.encode())
+    return json.loads(AESGCM(k).decrypt(base64.b64decode(p["iv"]), base64.b64decode(p["data"]), None)), True
 
 
-def abrir(k):
+def gravar(caminho, dados):
+    with open(caminho, "w", encoding="utf-8") as f:
+        json.dump(dados, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+
+
+def abrir():
     if not os.path.exists(NUVEM):
         return {"monitores": [], "estado": {}, "historico": {}, "removidos": []}
-    p = json.load(open(NUVEM, encoding="utf-8"))
-    if "data" not in p:  # arquivo sem cifra
-        return p
-    return json.loads(AESGCM(k).decrypt(base64.b64decode(p["iv"]), base64.b64decode(p["data"]), None))
+    return ler(NUVEM)[0]
 
 
-def fechar(k, salt, it, dados):
+def fechar(dados):
     dados["atualizadoEm"] = agora().strftime("%d/%m/%Y, %H:%M:%S")
-    iv = secrets.token_bytes(12)
-    ct = AESGCM(k).encrypt(iv, json.dumps(dados, ensure_ascii=False).encode(), None)
-    with open(NUVEM, "w", encoding="utf-8") as f:
-        json.dump({"v": 1, "kdf": "PBKDF2-SHA256", "iterations": it, "salt": salt, "iv": b64(iv), "data": b64(ct)}, f)
+    gravar(NUVEM, dados)
+
+
+def abrir_arquivos():
+    """Tira a cifra de dados.json e nuvem.json, se ainda estiverem cifrados."""
+    for caminho in (DADOS, NUVEM):
+        if os.path.exists(caminho):
+            dados, estava = ler(caminho)
+            if estava:
+                gravar(caminho, dados)
+            print(os.path.basename(caminho), "aberto agora" if estava else "já estava aberto")
 
 
 # ---------- leitura do SEI ----------
@@ -166,8 +180,7 @@ def aplicar_agenda(d):
 
 
 def rodar(rodada):
-    k, salt, it = chave()
-    d = abrir(k)
+    d = abrir()
     faltando = aplicar_agenda(d)
     hoje = agora().strftime("%d/%m/%Y")
     novidade = importante = falha = False
@@ -187,7 +200,7 @@ def rodar(rodada):
         print(f"monitor {str(m.get('id'))[:6]}…:", "falha" if texto.startswith("FALHA") else "ok")
     for n in faltando:
         print("um processo da agenda está sem monitor (falta o link direto do SEI), terminado em", n[-7:-4])
-    fechar(k, salt, it, d)
+    fechar(d)
     if importante:
         saida("aviso", f"Clau Control: ATENÇÃO, novidade importante em processo SEI ({hoje})")
     elif falha:
@@ -199,21 +212,19 @@ def rodar(rodada):
 
 
 def remover(mid, quem):
-    k, salt, it = chave()
-    d = abrir(k)
+    d = abrir()
     achou = False
     for m in d["monitores"]:
         if m["id"] == mid and m.get("ativo", True):
             m["ativo"], m["removidoEm"], achou = False, agora().strftime("%d/%m/%Y %H:%M"), True
     if not any(r["id"] == mid for r in d["removidos"]):
         d["removidos"].append({"id": mid, "quando": agora().strftime("%d/%m/%Y %H:%M"), "por": quem})
-    fechar(k, salt, it, d)
+    fechar(d)
     saida("resultado", "removido da consulta na nuvem" if achou else "marcado como removido (rotina local)")
 
 
 def adicionar(arq):
-    k, salt, it = chave()
-    d = abrir(k)
+    d = abrir()
     novos = json.load(open(arq, encoding="utf-8"))
     for n in (novos if isinstance(novos, list) else [novos]):
         est, hist = n.pop("estado", None), n.pop("historico", None)
@@ -226,12 +237,11 @@ def adicionar(arq):
         if hist:
             d["historico"][n["id"]] = hist
         print("incluído:", n["id"], n.get("processo"))
-    fechar(k, salt, it, d)
+    fechar(d)
 
 
 def ativo(mid):
-    k, _, _ = chave()
-    d = abrir(k)
+    d = abrir()
     print("REMOVIDO" if any(r["id"] == mid for r in d["removidos"]) else "ATIVO")
 
 
@@ -244,6 +254,8 @@ if __name__ == "__main__":
         remover(a[1].strip(), a[2] if len(a) > 2 else "?")
     elif a[0] == "adicionar":
         adicionar(a[1])
+    elif a[0] == "abrir-dados":
+        abrir_arquivos()
     elif a[0] == "ativo":
         ativo(a[1])
     else:
