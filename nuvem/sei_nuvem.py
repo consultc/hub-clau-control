@@ -1,11 +1,16 @@
-"""Consulta de processos SEI-RJ na nuvem (GitHub Actions) para o Hub do Natan.
+"""Consulta de processos SEI-RJ na nuvem (GitHub Actions) para o Clau Control Process.
 
 Roda no GitHub, com o PC desligado. Lê a consulta pública de cada processo pelo link direto
 (sem captcha, sem login), compara com a última leitura e grava tudo CIFRADO em nuvem.json
 (mesma senha e mesmo salt do dados.json do Hub). A senha vem do segredo HUB_SENHA do repositório.
 
+Agenda: cada monitor é "diario" (todo dia, 9h e 16h) ou "semanal" (segunda, 9h). A frequência vem de
+agenda.json na raiz (ou da variável SEI_AGENDA, se definida, com o mesmo formato) e, se o processo não
+estiver lá, do campo "frequencia" do monitor. Sem nenhum dos dois, o monitor é semanal.
+
 Comandos (rodar na raiz do repositório):
-  python nuvem/sei_nuvem.py rodar [--todos]       consulta os monitores do dia (ou todos)
+  python nuvem/sei_nuvem.py rodar [diario|semanal|--todos]
+                                                  consulta os monitores da rodada (ou todos)
   python nuvem/sei_nuvem.py remover <id> <quem>   marca um monitoramento como removido
   python nuvem/sei_nuvem.py adicionar <arq.json>  inclui monitor(es) a partir de um JSON (uso local)
   python nuvem/sei_nuvem.py ativo <id>            imprime ATIVO ou REMOVIDO
@@ -18,6 +23,7 @@ from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DADOS = os.path.join(RAIZ, "dados.json")
 NUVEM = os.path.join(RAIZ, "nuvem.json")
+AGENDA = os.path.join(RAIZ, "agenda.json")
 BRT = dt.timezone(dt.timedelta(hours=-3))
 agora = lambda: dt.datetime.now(BRT)
 b64 = lambda b: base64.b64encode(b).decode()
@@ -38,6 +44,8 @@ def abrir(k):
     if not os.path.exists(NUVEM):
         return {"monitores": [], "estado": {}, "historico": {}, "removidos": []}
     p = json.load(open(NUVEM, encoding="utf-8"))
+    if "data" not in p:  # arquivo sem cifra
+        return p
     return json.loads(AESGCM(k).decrypt(base64.b64decode(p["iv"]), base64.b64decode(p["data"]), None))
 
 
@@ -71,7 +79,7 @@ def consultar(link):
     # (Google Cloud, função sei-ponte). No PC, SEI_PONTE fica vazio e o link é aberto direto.
     ponte = os.environ.get("SEI_PONTE", "").strip()
     url = f"{ponte}?u={urllib.parse.quote(link, safe='')}" if ponte else link
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Hub do Natan; consulta SEI)"})
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Clau Control Process; consulta SEI)"})
     with urllib.request.urlopen(req, timeout=90) as r:
         pagina = r.read().decode("iso-8859-1", errors="replace")
     cab = {c[0].rstrip(":"): c[1] for c in linhas_tabela(pagina, "tblCabecalho") if len(c) >= 2 and c[0].endswith(":")}
@@ -135,14 +143,36 @@ def saida(nome, valor):
     print(f"{nome}: {valor}")
 
 
-def rodar(todos):
+TEXTO_AGENDA = {"diario": "Todo dia às 9h e às 16h", "semanal": "Toda segunda às 9h"}
+so_num = lambda s: re.sub(r"\D", "", str(s or ""))
+
+
+def aplicar_agenda(d):
+    """Grava em cada monitor a frequência vinda de SEI_AGENDA. Devolve os processos da agenda sem monitor."""
+    try:
+        bruto = os.environ.get("SEI_AGENDA") or (open(AGENDA, encoding="utf-8").read() if os.path.exists(AGENDA) else "{}")
+        agenda = {so_num(k): v for k, v in json.loads(bruto).items() if not k.startswith("_")}
+    except ValueError:
+        print("agenda.json/SEI_AGENDA não é um JSON válido; agenda ignorada")
+        agenda = {}
+    vistos = set()
+    for m in d["monitores"]:
+        f = agenda.get(so_num(m.get("processo"))) or m.get("frequencia") or "semanal"
+        m["frequencia"] = f if f in TEXTO_AGENDA else "semanal"
+        m["agenda"] = TEXTO_AGENDA[m["frequencia"]]
+        if m.get("ativo", True):
+            vistos.add(so_num(m.get("processo")))
+    return [k for k in agenda if k not in vistos]
+
+
+def rodar(rodada):
     k, salt, it = chave()
     d = abrir(k)
-    dia = agora().isoweekday()
+    faltando = aplicar_agenda(d)
     hoje = agora().strftime("%d/%m/%Y")
     novidade = importante = falha = False
     for m in d["monitores"]:
-        if not m.get("ativo", True) or (not todos and dia not in m.get("dias", [1, 2, 3, 4, 5])):
+        if not m.get("ativo", True) or (rodada != "todos" and m["frequencia"] != rodada):
             continue
         try:
             novo = consultar(m["link"])
@@ -153,14 +183,19 @@ def rodar(todos):
         except Exception as e:  # registra e segue com os outros
             texto, falha = f"FALHA na consulta: {e}", True
         d["historico"].setdefault(m["id"], []).append({"data": hoje, "resultado": texto})
-        print(m["processo"], "->", texto)
+        # o log do Actions é público: não imprime número nem conteúdo do processo
+        print(f"monitor {str(m.get('id'))[:6]}…:", "falha" if texto.startswith("FALHA") else "ok")
+    for n in faltando:
+        print("um processo da agenda está sem monitor (falta o link direto do SEI), terminado em", n[-7:-4])
     fechar(k, salt, it, d)
     if importante:
-        saida("aviso", f"Hub do Natan: ATENÇÃO, novidade importante em processo SEI ({hoje})")
+        saida("aviso", f"Clau Control: ATENÇÃO, novidade importante em processo SEI ({hoje})")
     elif falha:
-        saida("aviso", f"Hub do Natan: uma consulta SEI falhou ({hoje})")
+        saida("aviso", f"Clau Control: uma consulta SEI falhou ({hoje})")
     elif novidade:
-        saida("aviso", f"Hub do Natan: processo SEI andou ({hoje})")
+        saida("aviso", f"Clau Control: processo SEI andou ({hoje})")
+    elif faltando and rodada in ("semanal", "todos"):
+        saida("aviso", f"Clau Control: {len(faltando)} processo(s) da agenda SEI sem link para consultar ({hoje})")
 
 
 def remover(mid, quem):
@@ -203,7 +238,8 @@ def ativo(mid):
 if __name__ == "__main__":
     a = sys.argv[1:] or ["rodar"]
     if a[0] == "rodar":
-        rodar("--todos" in a)
+        rodada = "todos" if "--todos" in a else next((x for x in a[1:] if x in TEXTO_AGENDA), "todos")
+        rodar(rodada)
     elif a[0] == "remover":
         remover(a[1].strip(), a[2] if len(a) > 2 else "?")
     elif a[0] == "adicionar":

@@ -1,11 +1,24 @@
 name: Consulta SEI-RJ (nuvem)
 
-# Seg a sex às 17:30 de Brasília (20:30 UTC). O GitHub pode atrasar alguns minutos.
+# Agenda (horário de Brasília = UTC-3):
+#   diário  -> todo dia às 9h e às 16h (12:00 e 19:00 UTC)
+#   semanal -> toda segunda às 9h (12:00 UTC)
+# Qual processo é diário ou semanal: agenda.json na raiz do repositório.
+# O GitHub atrasa agendamentos em horário de pico; os minutos "quebrados" (:07, :03) ajudam a reduzir isso.
+# Para horário exato, um agendador externo pode chamar workflow_dispatch com rodada=diario ou semanal.
 # O SEI-RJ não responde aos servidores do GitHub (EUA): a página vem pela ponte em São Paulo (SEI_PONTE).
 on:
   schedule:
-    - cron: "30 20 * * 1-5"
+    - cron: "7 12 * * *"
+    - cron: "7 19 * * *"
+    - cron: "3 12 * * 1"
   workflow_dispatch:
+    inputs:
+      rodada:
+        description: "Quais processos consultar"
+        type: choice
+        options: [todos, diario, semanal]
+        default: todos
   issues:
     types: [opened]
 
@@ -33,11 +46,11 @@ jobs:
         env:
           HUB_SENHA: ${{ secrets.HUB_SENHA }}
           SEI_PONTE: https://southamerica-east1-gen-lang-client-0890663488.cloudfunctions.net/sei-ponte
-          MODO: ${{ github.event_name == 'workflow_dispatch' && '--todos' || '' }}
-        run: python nuvem/sei_nuvem.py rodar $MODO
+          RODADA: ${{ github.event_name == 'workflow_dispatch' && inputs.rodada || (github.event.schedule == '3 12 * * 1' && 'semanal' || 'diario') }}
+        run: python nuvem/sei_nuvem.py rodar "$RODADA"
       - name: Gravar no Hub
         run: |
-          git config user.name "Hub do Natan (nuvem)"
+          git config user.name "Clau Control (nuvem)"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add nuvem.json
           git commit -m "Consulta SEI na nuvem $(TZ=America/Sao_Paulo date +'%d/%m/%Y %H:%M')" || exit 0
@@ -52,10 +65,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TITULO: ${{ steps.rodar.outputs.aviso }}
         run: |
-          gh issue create --repo "${{ github.repository }}" --title "$TITULO" --body "Abra o Hub para ver o que mudou: https://consultc.github.io/hub-natan/#/sei"
+          gh issue create --repo "${{ github.repository }}" --title "$TITULO" --body "Abra o painel para ver o que mudou: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/#/sei"
 
   remover:
-    # Só aceita pedido aberto pela conta dona do repositório (o botão "Remover monitoramento" do Hub).
+    # Só aceita pedido aberto pela conta dona do repositório (o botão "Parar de monitorar" do painel).
     if: github.event_name == 'issues' && github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, 'Remover monitoramento ')
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -73,10 +86,10 @@ jobs:
         run: python nuvem/sei_nuvem.py remover "${TITULO#Remover monitoramento }" "$QUEM"
       - name: Gravar no Hub
         run: |
-          git config user.name "Hub do Natan (nuvem)"
+          git config user.name "Clau Control (nuvem)"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add nuvem.json
-          git commit -m "Remove monitoramento pelo Hub" || exit 0
+          git commit -m "Remove monitoramento pelo painel" || exit 0
           for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 15; done
       - name: Atualizar o site e fechar o pedido
         env:
@@ -84,4 +97,4 @@ jobs:
           RES: ${{ steps.remover.outputs.resultado }}
         run: |
           gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
-          gh issue close "${{ github.event.issue.number }}" --repo "${{ github.repository }}" --comment "Feito: $RES. O Hub atualiza em 1 a 2 minutos."
+          gh issue close "${{ github.event.issue.number }}" --repo "${{ github.repository }}" --comment "Feito: $RES. O painel atualiza em 1 a 2 minutos."

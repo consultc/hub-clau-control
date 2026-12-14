@@ -4,223 +4,211 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#3F4837">
-<title>Hub do Natan · Cabral & Costa</title>
+<meta name="theme-color" content="#FAF9F5">
+<title>Clau Control Process</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <link rel="icon" type="image/png" href="assets/icone-64.png">
 <link rel="apple-touch-icon" href="assets/icone-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,600;0,700;1,400&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --verde:#3F4837; --verde-esc:#30372A; --verde-2:#4E5945; --salvia:#E9EEE4; --salvia-2:#DCE3D5;
-  --dourado:#B89C6A; --dourado-cl:#D9C7A2; --bege:#F5F2EC; --papel:#FBFAF7; --borda:#DDD6C8;
-  --texto:#252821; --cinza:#6F756B; --terracota:#9A5B45; --terracota-cl:#F3E6E0; --ok:#5E7A4E; --ok-cl:#E6EEDF;
-  --sombra:0 1px 2px rgba(37,40,33,.06),0 8px 24px -12px rgba(37,40,33,.18);
-  --raio:14px; --serif:'Gelasio',Georgia,serif; --sans:'Open Sans',system-ui,-apple-system,Segoe UI,sans-serif;
+  --fundo:#FAF9F5; --painel:#FFFFFF; --lateral:#F3F1EA; --borda:#E8E5DA; --borda-2:#DAD6C8;
+  --texto:#1F1E1C; --suave:#6E6B63; --fraco:#9A968C;
+  --barro:#D97757; --barro-esc:#B85C3E; --barro-cl:#FBEDE7;
+  --ok:#5F7D4F; --ok-cl:#EEF3E8; --alerta:#B4472F; --alerta-cl:#FBEAE5;
+  --raio:12px; --serif:'Source Serif 4',Georgia,serif; --sans:'Inter',system-ui,-apple-system,Segoe UI,sans-serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
-body{font-family:var(--sans);color:var(--texto);background:var(--bege);-webkit-font-smoothing:antialiased;font-size:15px;line-height:1.55}
+body{font-family:var(--sans);color:var(--texto);background:var(--fundo);-webkit-font-smoothing:antialiased;font-size:14.5px;line-height:1.55}
 button,input{font:inherit}
+a{color:inherit}
 .oculto{display:none!important}
-.rotulo{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--dourado)}
-h1,h2,h3{font-family:var(--serif);color:var(--verde);margin:0;font-weight:700;letter-spacing:-.005em}
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;letter-spacing:-.01em}
+.rotulo{font-size:12px;font-weight:500;color:var(--suave)}
+.logo{width:32px;height:32px;flex:none;display:block}
 
 /* ---------- Entrada ---------- */
-#entrada{min-height:100%;display:grid;place-items:center;padding:32px 20px;
-  background:radial-gradient(120% 80% at 50% 0%,#4b5642 0%,var(--verde) 45%,var(--verde-esc) 100%);position:relative;overflow:hidden}
-#entrada::before{content:"";position:absolute;inset:-20%;background:url(assets/monograma-creme.png) no-repeat 110% 120%/620px;opacity:.05;pointer-events:none}
-.cartao-entrada{position:relative;width:100%;max-width:420px;text-align:center;color:var(--bege)}
-.cartao-entrada .mono{width:96px;height:auto;margin:0 auto 22px;display:block;filter:drop-shadow(0 6px 18px rgba(0,0,0,.25))}
-.cartao-entrada .assin{width:250px;max-width:80%;opacity:.9;margin:0 auto 34px;display:block}
-.cartao-entrada h1{color:#fff;font-size:30px;margin-bottom:6px}
-.cartao-entrada p{margin:0 0 26px;color:var(--dourado-cl);font-family:var(--serif);font-style:italic;font-size:17px}
-.campo{display:flex;flex-direction:column;gap:10px;background:rgba(255,255,255,.06);border:1px solid rgba(217,199,162,.25);border-radius:var(--raio);padding:18px;backdrop-filter:blur(4px)}
-.campo input[type=password]{width:100%;padding:13px 14px;border-radius:10px;border:1px solid rgba(217,199,162,.35);background:rgba(0,0,0,.18);color:#fff;outline:none;font-size:15px}
-.campo input[type=password]:focus{border-color:var(--dourado);box-shadow:0 0 0 3px rgba(184,156,106,.25)}
-.campo label.lembrar{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--salvia);text-align:left;cursor:pointer}
-.botao{appearance:none;border:0;border-radius:10px;padding:12px 16px;background:var(--dourado);color:var(--verde-esc);font-weight:700;letter-spacing:.04em;cursor:pointer;transition:transform .12s,filter .12s}
-.botao:hover{filter:brightness(1.06)}.botao:active{transform:translateY(1px)}
+#entrada{min-height:100%;display:grid;place-items:center;padding:32px 20px}
+.cartao-entrada{width:100%;max-width:360px;text-align:center}
+.cartao-entrada .logo{width:56px;height:56px;margin:0 auto 20px}
+.cartao-entrada h1{font-size:28px;margin-bottom:4px}
+.cartao-entrada p{margin:0 0 28px;color:var(--suave)}
+.campo{display:flex;flex-direction:column;gap:12px;text-align:left}
+.campo input[type=password]{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--borda-2);background:var(--painel);outline:none}
+.campo input[type=password]:focus{border-color:var(--barro);box-shadow:0 0 0 3px rgba(217,119,87,.18)}
+.campo label{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--suave);cursor:pointer}
+.botao{appearance:none;border:0;border-radius:10px;padding:12px 16px;background:var(--barro);color:#fff;font-weight:600;cursor:pointer}
+.botao:hover{background:var(--barro-esc)}
 .botao[disabled]{opacity:.6;cursor:wait}
-#erroEntrada{min-height:20px;margin-top:12px;font-size:13px;color:#f1c7b8}
-.rodape-entrada{margin-top:30px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(233,238,228,.55)}
+#erroEntrada{min-height:20px;margin-top:12px;font-size:13px;color:var(--alerta)}
 
-/* ---------- Casca do app ---------- */
-#app{display:grid;grid-template-columns:260px 1fr;min-height:100%}
-aside{background:var(--verde);color:var(--salvia);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;padding:26px 18px 18px}
-.marca-lateral{display:flex;align-items:center;gap:12px;padding:0 8px 24px;border-bottom:1px solid rgba(217,199,162,.18);margin-bottom:18px}
-.marca-lateral img{width:44px;height:auto}
-.marca-lateral b{display:block;font-family:var(--serif);color:#fff;font-size:18px;line-height:1.15}
-.marca-lateral span{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dourado-cl)}
-nav{display:flex;flex-direction:column;gap:4px}
-nav .grupo{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(217,199,162,.7);margin:16px 10px 6px}
-nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:var(--salvia);text-decoration:none;font-weight:500;font-size:14.5px;transition:background .15s,color .15s}
-nav a svg{width:19px;height:19px;flex:none;opacity:.85}
-nav a:hover{background:rgba(255,255,255,.06);color:#fff}
-nav a.ativo{background:var(--bege);color:var(--verde);font-weight:700}
-nav a.ativo svg{opacity:1}
-nav a .contador{margin-left:auto;background:var(--terracota);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px}
-nav a .breve{margin-left:auto;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:rgba(217,199,162,.6)}
-.lateral-fim{margin-top:auto;padding:14px 10px 0;border-top:1px solid rgba(217,199,162,.18);font-size:12px;color:rgba(233,238,228,.7)}
-.lateral-fim button{background:none;border:1px solid rgba(217,199,162,.35);color:var(--dourado-cl);border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer;margin-top:10px}
-main{padding:34px clamp(18px,4vw,48px) 60px;max-width:1240px;width:100%}
-.topo{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:26px}
-.topo h1{font-size:clamp(26px,3vw,34px)}
-.topo .sub{color:var(--cinza);margin-top:4px}
-.selo-atual{font-size:12.5px;color:var(--cinza);background:var(--papel);border:1px solid var(--borda);border-radius:999px;padding:6px 12px;white-space:nowrap}
-.selo-atual b{color:var(--verde)}
+/* ---------- Casca ---------- */
+#app{display:grid;grid-template-columns:232px 1fr;min-height:100%}
+aside{background:var(--lateral);border-right:1px solid var(--borda);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;padding:20px 12px 16px}
+.marca{display:flex;align-items:center;gap:10px;padding:0 8px 22px}
+.marca b{font-family:var(--serif);font-weight:600;font-size:16px;line-height:1.15;display:block}
+.marca span{font-size:11.5px;color:var(--suave)}
+nav{display:flex;flex-direction:column;gap:2px}
+nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;color:var(--texto);text-decoration:none;font-weight:500;font-size:14px}
+nav a svg{width:17px;height:17px;flex:none;color:var(--suave)}
+nav a:hover{background:rgba(0,0,0,.04)}
+nav a.ativo{background:var(--painel);box-shadow:0 0 0 1px var(--borda)}
+nav a.ativo svg{color:var(--barro)}
+nav a .contador{margin-left:auto;background:var(--barro);color:#fff;font-size:11px;font-weight:600;border-radius:999px;padding:0 7px}
+.lateral-fim{margin-top:auto;padding:12px 10px 0;font-size:12px;color:var(--suave)}
+.lateral-fim button{background:none;border:0;color:var(--suave);padding:0;font-size:12px;cursor:pointer;text-decoration:underline;margin-top:6px}
+main{padding:36px clamp(18px,4vw,56px) 64px;max-width:1080px;width:100%}
+.topo{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.topo h1{font-size:clamp(26px,3vw,32px)}
+.topo .sub{color:var(--suave);margin-top:4px}
+.selo{font-size:12.5px;color:var(--suave)}
+.selo b{color:var(--texto);font-weight:600}
 
 /* ---------- Blocos ---------- */
-.grade{display:grid;gap:16px}
-.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.cartao{background:var(--papel);border:1px solid var(--borda);border-radius:var(--raio);box-shadow:var(--sombra);padding:20px 22px}
-.kpi .rotulo{color:var(--cinza);letter-spacing:.12em;font-size:10.5px}
-.kpi .valor{font-family:var(--serif);font-weight:700;font-size:30px;color:var(--verde);line-height:1.1;margin-top:8px}
-.kpi .legenda{font-size:12.5px;color:var(--cinza);margin-top:4px}
-.kpi.alerta{background:var(--terracota-cl);border-color:#e2c8bd}
-.kpi.alerta .valor{color:var(--terracota)}
-.secao{margin-top:34px}
-.cab{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
-.cab h2{font-size:21px}
-.cab a{font-size:13px;color:var(--verde);font-weight:600;text-decoration:none;border-bottom:1px solid var(--dourado)}
-.kpi .valor.data{font-size:clamp(18px,1.9vw,22px)}
-.faixa{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:12px;background:var(--bege);border-left:3px solid var(--dourado)}
-.faixa.ruim{border-left-color:var(--terracota);background:var(--terracota-cl)}
-.faixa.bom{border-left-color:var(--ok);background:var(--ok-cl)}
-.faixa b{font-family:var(--serif);color:var(--verde);font-size:15.5px}
-.faixa p{margin:2px 0 0;color:var(--texto);font-size:13.5px}
-.lista-faixas{display:flex;flex-direction:column;gap:10px}
-.pilula{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap}
-.pilula::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.grade{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cartao{background:var(--painel);border:1px solid var(--borda);border-radius:var(--raio);padding:18px 20px}
+.kpi .valor{font-family:var(--serif);font-size:30px;line-height:1.1;margin-top:6px}
+.kpi .valor.data{font-size:22px}
+.kpi .legenda{font-size:12.5px;color:var(--suave);margin-top:2px}
+.kpi.alerta{border-color:#F0C9BC;background:var(--alerta-cl)}
+.kpi.alerta .valor{color:var(--alerta)}
+.secao{margin-top:36px}
+.cab{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.cab h2{font-size:20px}
+.cab a{font-size:13px;color:var(--barro-esc);text-decoration:none;font-weight:500}
+.aviso{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:10px;background:var(--painel);border:1px solid var(--borda)}
+.aviso::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--fraco);margin-top:7px;flex:none}
+.aviso.ruim{background:var(--alerta-cl);border-color:#F0C9BC}.aviso.ruim::before{background:var(--alerta)}
+.aviso.bom::before{background:var(--ok)}
+.aviso b{font-weight:600}
+.aviso p{margin:2px 0 0;color:var(--suave);font-size:13.5px}
+.lista{display:flex;flex-direction:column;gap:8px}
+.pilula{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;border-radius:999px;padding:3px 10px;white-space:nowrap;background:#F0EEE6;color:var(--suave)}
 .pilula.ok{background:var(--ok-cl);color:var(--ok)}
-.pilula.ruim{background:var(--terracota-cl);color:var(--terracota)}
-.pilula.neutra{background:var(--salvia);color:var(--verde)}
-.pilula.pausa{background:#ECEAE4;color:var(--cinza)}
+.pilula.ruim{background:var(--alerta-cl);color:var(--alerta)}
+.pilula.barro{background:var(--barro-cl);color:var(--barro-esc)}
 
-/* ---------- Processos ---------- */
-.ferramentas{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+/* lista compacta de processos (início) */
+.linhas{background:var(--painel);border:1px solid var(--borda);border-radius:var(--raio);overflow:hidden}
+.linha{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:13px 18px;border-bottom:1px solid var(--borda);text-decoration:none}
+.linha:last-child{border-bottom:0}
+.linha:hover{background:#FCFBF8}
+.linha .n{font-weight:600;white-space:nowrap}
+.linha .d{font-size:13px;color:var(--suave)}
+
+/* ---------- Processo ---------- */
+.ferramentas{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
 .busca{flex:1;min-width:220px;position:relative}
-.busca input{width:100%;padding:11px 14px 11px 38px;border-radius:10px;border:1px solid var(--borda);background:var(--papel);outline:none}
-.busca input:focus{border-color:var(--dourado);box-shadow:0 0 0 3px rgba(184,156,106,.18)}
-.busca svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:17px;color:var(--cinza)}
-.filtros{display:flex;gap:6px;background:var(--papel);border:1px solid var(--borda);border-radius:10px;padding:4px}
-.filtros button{border:0;background:none;padding:7px 12px;border-radius:7px;cursor:pointer;color:var(--cinza);font-weight:600;font-size:13px}
-.filtros button.ativo{background:var(--verde);color:#fff}
+.busca input{width:100%;padding:10px 14px 10px 36px;border-radius:10px;border:1px solid var(--borda);background:var(--painel);outline:none}
+.busca input:focus{border-color:var(--barro)}
+.busca svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;color:var(--fraco)}
+.filtros{display:flex;gap:2px;background:var(--lateral);border-radius:10px;padding:3px}
+.filtros button{border:0;background:none;padding:6px 12px;border-radius:8px;cursor:pointer;color:var(--suave);font-weight:500;font-size:13px}
+.filtros button.ativo{background:var(--painel);color:var(--texto);box-shadow:0 0 0 1px var(--borda)}
 .processo{padding:0;overflow:hidden}
-.processo .cabeca{display:grid;grid-template-columns:1fr auto;gap:14px;padding:22px 24px 18px;background:linear-gradient(180deg,#fff, var(--papel))}
-.processo .num{font-family:var(--serif);font-weight:700;font-size:23px;color:var(--verde);letter-spacing:.01em}
-.processo .empresa{font-weight:600;margin-top:2px}
-.processo .meta{color:var(--cinza);font-size:13px;margin-top:2px}
-.fase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--borda);border-bottom:1px solid var(--borda);background:var(--bege)}
-.fase>div{padding:14px 24px;border-right:1px solid var(--borda)}
-.fase>div:last-child{border-right:0}
-.resumo-caso{padding:16px 24px;font-size:14px;line-height:1.6;border-bottom:1px solid var(--borda);background:#fff}
-.resumo-caso b{color:var(--verde)}
-.link-botao.remover{background:transparent;color:var(--terracota);border-color:currentColor;cursor:pointer;font:inherit}
-.acoes .link-botao.remover{margin-left:auto}
-.painel.rolagem{max-height:440px;overflow:auto}
-.fase .rotulo{font-size:10px;color:var(--cinza);letter-spacing:.14em}
-.fase .v{font-family:var(--serif);font-weight:700;color:var(--verde);font-size:16px;margin-top:3px;line-height:1.3}
-.fase .l{font-size:12px;color:var(--cinza)}
-.abas{display:flex;gap:2px;padding:0 18px;border-bottom:1px solid var(--borda);overflow-x:auto}
-.abas button{border:0;background:none;padding:13px 12px;font-weight:600;font-size:13.5px;color:var(--cinza);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
-.abas button.ativo{color:var(--verde);border-bottom-color:var(--dourado)}
-.abas button .n{font-size:11px;background:var(--salvia);color:var(--verde);border-radius:999px;padding:0 7px;margin-left:6px}
-.painel{padding:20px 24px 24px}
-.linha-tempo{list-style:none;margin:0;padding:0 0 0 6px;position:relative}
-.linha-tempo::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:var(--salvia-2)}
-.linha-tempo li{position:relative;padding:0 0 18px 32px}
-.linha-tempo li::before{content:"";position:absolute;left:0;top:4px;width:12px;height:12px;border-radius:50%;background:var(--papel);border:2px solid var(--dourado)}
-.linha-tempo li:first-child::before{background:var(--dourado);box-shadow:0 0 0 4px rgba(184,156,106,.2)}
-.linha-tempo .d{font-size:12px;color:var(--cinza);font-weight:600;letter-spacing:.02em}
-.linha-tempo .t{font-family:var(--serif);font-weight:600;color:var(--verde);font-size:15px}
-.linha-tempo .x{font-size:12.5px;color:var(--cinza)}
-table{width:100%;border-collapse:collapse;font-size:13.5px}
-th{text-align:left;background:var(--verde);color:#fff;font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:9px 12px}
-th:first-child{border-radius:8px 0 0 0}th:last-child{border-radius:0 8px 0 0}
-td{padding:10px 12px;border-bottom:1px solid var(--borda);vertical-align:top}
-tr:nth-child(even) td{background:var(--bege)}
-.vazio{color:var(--cinza);font-style:italic;font-family:var(--serif)}
-.acoes{display:flex;gap:10px;flex-wrap:wrap;padding:0 24px 22px}
-.link-botao{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:13px;color:var(--verde);border:1px solid var(--borda);background:#fff;border-radius:9px;padding:8px 12px}
-.link-botao:hover{border-color:var(--dourado)}
-.link-botao svg{width:15px}
-.aviso-ciencia{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--cinza);background:var(--bege);border-radius:10px;padding:10px 12px;margin:0 24px 22px}
-.aviso-ciencia svg{width:16px;flex:none;color:var(--dourado);margin-top:2px}
+.processo .cabeca{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:20px 22px 16px;flex-wrap:wrap}
+.processo .num{font-family:var(--serif);font-size:21px;font-weight:500}
+.processo .empresa{font-weight:500;margin-top:2px}
+.processo .meta{color:var(--suave);font-size:12.5px;margin-top:2px}
+.fatos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--borda);border-top:1px solid var(--borda);border-bottom:1px solid var(--borda)}
+.fatos>div{background:var(--fundo);padding:12px 22px}
+.fatos .v{font-weight:600;margin-top:2px;line-height:1.35}
+.fatos .l{font-size:12px;color:var(--suave)}
+.resumo-caso{padding:14px 22px;font-size:13.5px;border-bottom:1px solid var(--borda)}
+.abas{display:flex;gap:4px;padding:0 16px;border-bottom:1px solid var(--borda);overflow-x:auto}
+.abas button{border:0;background:none;padding:11px 8px;font-weight:500;font-size:13.5px;color:var(--suave);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.abas button.ativo{color:var(--texto);border-bottom-color:var(--barro)}
+.abas button .n{font-size:11.5px;color:var(--fraco);margin-left:4px}
+.painel{padding:18px 22px}
+.painel.rolagem{max-height:420px;overflow:auto}
+.linha-tempo{list-style:none;margin:0;padding:0;position:relative}
+.linha-tempo::before{content:"";position:absolute;left:4px;top:8px;bottom:8px;width:1px;background:var(--borda-2)}
+.linha-tempo li{position:relative;padding:0 0 16px 22px}
+.linha-tempo li::before{content:"";position:absolute;left:0;top:7px;width:9px;height:9px;border-radius:50%;background:var(--painel);border:1.5px solid var(--borda-2)}
+.linha-tempo li:first-child::before{background:var(--barro);border-color:var(--barro)}
+.linha-tempo .d{font-size:12px;color:var(--suave)}
+.linha-tempo .t{font-weight:500}
+.linha-tempo .x{font-size:12.5px;color:var(--suave)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--suave);font-weight:500;font-size:12px;padding:8px 10px;border-bottom:1px solid var(--borda-2)}
+td{padding:9px 10px;border-bottom:1px solid var(--borda);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.vazio{color:var(--suave)}
+.rodape-cartao{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 22px;border-top:1px solid var(--borda);background:var(--fundo)}
+.nota{font-size:12px;color:var(--suave);flex:1 1 260px}
+.link-botao{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:500;font-size:13px;color:var(--texto);border:1px solid var(--borda-2);background:var(--painel);border-radius:8px;padding:6px 10px;cursor:pointer}
+.link-botao:hover{border-color:var(--barro)}
+.link-botao svg{width:14px}
+.link-botao.remover{color:var(--suave);border-color:transparent;background:none}
+.link-botao.remover:hover{color:var(--alerta)}
+details.historico{margin-top:10px}
+details.historico summary{cursor:pointer;font-size:13px;color:var(--suave);padding:6px 2px}
+details.historico .cartao{padding:6px 12px;margin-top:6px}
 
-/* ---------- Automações ---------- */
-.auto{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:start}
-.auto .icone{width:46px;height:46px;border-radius:12px;background:var(--salvia);display:grid;place-items:center;color:var(--verde)}
-.auto .icone svg{width:22px}
-.auto h3{font-size:18px}
-.auto p{margin:4px 0 10px;color:var(--texto);font-size:13.5px}
-.auto dl{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0;font-size:12.5px}
-.auto dt{color:var(--cinza);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
-.auto dd{margin:0;color:var(--verde);font-weight:600}
-.auto dl>div{display:flex;flex-direction:column}
-.item-auto{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--borda)}
-.item-auto:last-child{border-bottom:0}
-.roteiro{counter-reset:p;list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.roteiro li{counter-increment:p;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;font-size:13.5px}
-.roteiro li::before{content:counter(p);font-family:var(--serif);font-weight:700;color:var(--dourado);font-size:20px;text-align:center;background:var(--bege);border-radius:8px;line-height:34px}
-footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--borda);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--cinza)}
+/* ---------- Rotinas ---------- */
+.rotina{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:start}
+.rotina h3{font-size:17px}
+.rotina p{margin:4px 0 10px;color:var(--suave);font-size:13.5px}
+.rotina dl{display:flex;flex-wrap:wrap;gap:4px 24px;margin:0;font-size:13px}
+.rotina dt{color:var(--fraco);font-size:12px}
+.rotina dd{margin:0;font-weight:500}
+.passos{margin:8px 0 0;padding-left:20px;color:var(--suave);font-size:13.5px}
+.passos li{margin-bottom:4px}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--borda);display:flex;align-items:center;gap:8px;font-size:12px;color:var(--fraco)}
+footer .logo{width:16px;height:16px}
 
 /* ---------- Celular ---------- */
 .botao-menu{display:none}
-@media (max-width:980px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){
   #app{grid-template-columns:1fr}
-  aside{position:fixed;inset:0 auto 0 0;width:270px;z-index:30;transform:translateX(-100%);transition:transform .22s;box-shadow:0 0 40px rgba(0,0,0,.3)}
-  body.menu-aberto aside{transform:none}
-  .botao-menu{display:inline-flex;position:sticky;top:0;z-index:20;width:100%;align-items:center;gap:12px;background:var(--verde);color:#fff;border:0;padding:12px 18px;font-family:var(--serif);font-size:17px;font-weight:700}
-  .botao-menu img{width:28px}
+  aside{position:fixed;inset:0 auto 0 0;width:260px;z-index:30;transform:translateX(-100%);transition:transform .2s}
+  body.menu-aberto aside{transform:none;box-shadow:0 0 40px rgba(0,0,0,.15)}
+  .botao-menu{display:flex;position:sticky;top:0;z-index:20;width:100%;align-items:center;gap:10px;background:var(--fundo);color:var(--texto);border:0;border-bottom:1px solid var(--borda);padding:10px 16px;font-family:var(--serif);font-size:16px;font-weight:600}
+  .botao-menu .logo{width:26px;height:26px}
   main{padding-top:20px}
-  .g2{grid-template-columns:1fr}
-  .fase{grid-template-columns:1fr}.fase>div{border-right:0;border-bottom:1px solid var(--borda)}
-  .processo .cabeca{grid-template-columns:1fr}
-  .auto{grid-template-columns:auto 1fr}.auto>.pilula{grid-column:2}
+  .fatos{grid-template-columns:1fr}
 }
-@media (max-width:520px){.g4{grid-template-columns:1fr 1fr}.kpi .valor{font-size:24px}}
+@media (max-width:520px){.g3{gap:8px}.kpi{padding:12px}.kpi .rotulo{font-size:11px;line-height:1.3}.kpi .valor{font-size:22px}.kpi .valor.data{font-size:15px}.kpi .legenda{display:none}.linha{grid-template-columns:1fr}.linha .pilula{justify-self:start}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="marca" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#D97757"/><path d="M43.3 20.7A16 16 0 1 0 43.3 43.3" fill="none" stroke="#FAF9F5" stroke-width="6" stroke-linecap="round"/><circle cx="46" cy="32" r="4.5" fill="#FAF9F5"/></symbol>
+</svg>
 
 <!-- ======== ENTRADA ======== -->
-<section id="entrada">
+<section id="entrada" class="oculto">
   <div class="cartao-entrada">
-    <img class="mono" src="assets/monograma-creme.png" alt="">
-    <h1>Hub do Natan</h1>
-    <p>Controle e automações do contador</p>
+    <svg class="logo" aria-hidden="true"><use href="#marca"/></svg>
+    <h1>Clau Control Process</h1>
+    <p>Monitoramento de processos RFB e SEI-RJ</p>
     <form id="formEntrada" class="campo" autocomplete="off">
-      <input id="senha" type="password" placeholder="Senha do Hub" aria-label="Senha do Hub" autofocus>
-      <label class="lembrar"><input id="lembrar" type="checkbox" checked> Lembrar neste aparelho</label>
+      <input id="senha" type="password" placeholder="Senha" aria-label="Senha" autofocus>
+      <label><input id="lembrar" type="checkbox" checked> Lembrar neste aparelho</label>
       <button class="botao" id="btEntrar" type="submit">Entrar</button>
     </form>
     <div id="erroEntrada" role="alert"></div>
-    <img class="assin" src="assets/assinatura-creme.png" alt="Cabral & Costa Consultoria Empresarial" style="margin-top:34px;margin-bottom:0">
-    <div class="rodape-entrada">Dados cifrados · só abrem com a senha</div>
   </div>
 </section>
 
 <!-- ======== APP ======== -->
 <div id="app" class="oculto">
   <aside>
-    <div class="marca-lateral">
-      <img src="assets/monograma-creme.png" alt="">
-      <div><b>Hub do Natan</b><span>Cabral & Costa</span></div>
+    <div class="marca">
+      <svg class="logo" aria-hidden="true"><use href="#marca"/></svg>
+      <div><b>Clau Control</b><span>Process</span></div>
     </div>
     <nav id="menu">
       <a href="#/inicio" data-rota="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</a>
-      <div class="grupo">Consultas</div>
-      <a href="#/processos" data-rota="processos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Processos RFB<span class="contador oculto" id="ctPend"></span></a>
-      <a href="#/sei" data-rota="sei"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M19 21V10M9 21v-7h6v7M2 10l10-6 10 6"/></svg>Processos SEI-RJ</a>
-      <div class="grupo">Rotinas</div>
-      <a href="#/automacoes" data-rota="automacoes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Automações</a>
-      <a href="#/como-funciona" data-rota="como-funciona"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>Como funciona</a>
+      <a href="#/processos" data-rota="processos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Receita Federal<span class="contador oculto" id="ctPend"></span></a>
+      <a href="#/sei" data-rota="sei"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M19 21V10M9 21v-7h6v7M2 10l10-6 10 6"/></svg>SEI-RJ</a>
+      <a href="#/rotinas" data-rota="rotinas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Rotinas</a>
     </nav>
     <div class="lateral-fim">
       <div id="infoAtual">—</div>
@@ -228,23 +216,24 @@ footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--borda);displa
     </div>
   </aside>
   <div>
-    <button class="botao-menu" id="btMenu" type="button" aria-label="Abrir menu"><img src="assets/monograma-creme.png" alt="">Hub do Natan</button>
+    <button class="botao-menu" id="btMenu" type="button" aria-label="Abrir menu"><svg class="logo" aria-hidden="true"><use href="#marca"/></svg>Clau Control Process</button>
     <main id="conteudo" tabindex="-1"></main>
   </div>
 </div>
 
 <script>
 "use strict";
-/* ---------- Cofre: PBKDF2-SHA256 + AES-256-GCM (mesmo esquema dos painéis C&S) ----------
-   A chave derivada fica guardada no aparelho ("Lembrar"): a senha é digitada uma vez só.
-   O publicar.py mantém o mesmo salt enquanto a senha não muda, então a chave guardada continua valendo
-   depois de cada atualização semanal. */
+/* ---------- Cofre: PBKDF2-SHA256 + AES-256-GCM ----------
+   Se dados.json vier cifrado, pede a senha uma vez e guarda a chave no aparelho ("Lembrar").
+   Se vier aberto (sem o campo "data"), entra direto. */
 const CHAVE_LS='hub-natan-chave';
 const un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const em64=b=>btoa(String.fromCharCode(...b));
+const cifrado=p=>p&&typeof p.data==='string'&&p.iv;
 let DADOS=null, CHAVE=null;
 
 async function abrir(pack,senha,lembrar){
+  if(!cifrado(pack)) return pack;
   let bruta;
   const salva=JSON.parse(localStorage.getItem(CHAVE_LS)||sessionStorage.getItem(CHAVE_LS)||'null');
   if(!senha && salva && salva.salt===pack.salt) bruta=un64(salva.key);
@@ -261,11 +250,12 @@ async function abrir(pack,senha,lembrar){
   CHAVE=bruta;
   return JSON.parse(new TextDecoder().decode(plano));
 }
-/* nuvem.json: gravado pelo GitHub Actions (consultas SEI com o PC desligado), mesma chave do dados.json */
+/* nuvem.json: gravado pelo GitHub Actions (consultas SEI), mesma chave do dados.json */
 async function carregarNuvem(){
   try{const r=await fetch('nuvem.json?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const p=await r.json();
-    const k=await crypto.subtle.importKey('raw',CHAVE,'AES-GCM',false,['decrypt']);
-    DADOS.nuvem=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(p.iv)},k,un64(p.data))));
+    if(!cifrado(p)) DADOS.nuvem=p;
+    else{const k=await crypto.subtle.importKey('raw',CHAVE,'AES-GCM',false,['decrypt']);
+      DADOS.nuvem=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(p.iv)},k,un64(p.data))));}
   }catch(e){console.warn('nuvem.json',e);}
   const fora=new Set((DADOS.nuvem?.removidos||[]).map(r=>r.id));
   if(DADOS.eprocesso) DADOS.eprocesso.empresas=(DADOS.eprocesso.empresas||[]).filter(e=>!fora.has(e.id));
@@ -279,7 +269,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const dataBR=s=>{const m=String(s||'').match(/(\d{2})\/(\d{2})\/(\d{4})/);return m?new Date(+m[3],+m[2]-1,+m[1]):null;};
 const hoje=()=>{const d=new Date();d.setHours(0,0,0,0);return d;};
 const dias=(a,b)=>Math.round((b-a)/864e5);
-const cnpjFmt=c=>String(c).replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/,'$1.$2.$3/$4-$5');
+const cnpjFmt=c=>String(c??'').replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/,'$1.$2.$3/$4-$5');
 const titulo=s=>String(s||'').toLowerCase().replace(/(^|\s|\/|-)(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()).replace(/\b(Da|De|Do|Das|Dos|E|Para)\b/g,w=>w.toLowerCase()).replace(/\b(Ltda|Sp|Rj|Drj|Carf|Rfb|Vr|Epp|Me|Eireli)\b/gi,w=>w.toUpperCase());
 function unidade(loc){
   const s=String(loc||'').replace(/\s+/g,' ').trim();
@@ -303,7 +293,7 @@ function pendente(i){
   const manifOk=/realizada|não se aplica|nao se aplica/i.test(i.sitManif);
   return !(cienciaOk&&manifOk);
 }
-function proximaRodada(cron){ // "m h dom mes dds" simples
+function proximaRodada(cron){ // "m h dom mes dds" simples, em hora local
   const [m,h,dom,,dds]=String(cron||'').split(' ');
   const d=new Date();d.setSeconds(0,0);
   for(let i=0;i<400*24*60;i+=1){
@@ -311,11 +301,12 @@ function proximaRodada(cron){ // "m h dom mes dds" simples
     if(m!=='*'&&t.getMinutes()!=+m)continue;
     if(h!=='*'&&t.getHours()!=+h){i+=59-t.getMinutes();continue;}
     if(dom!=='*'&&t.getDate()!=+dom){i+=(23-t.getHours())*60+59-t.getMinutes();continue;}
-    if(dds!=='*'&&t.getDay()!=+dds){i+=(23-t.getHours())*60+59-t.getMinutes();continue;}
+    if(dds!=='*'&&!String(dds).split(',').includes(String(t.getDay()))){i+=(23-t.getHours())*60+59-t.getMinutes();continue;}
     if(t>new Date())return t;
   }
   return null;
 }
+const proxima=crons=>(Array.isArray(crons)?crons:[crons]).map(proximaRodada).filter(Boolean).sort((a,b)=>a-b)[0]||null;
 const quando=t=>t?t.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'})+' às '+t.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'—';
 
 /* ---------- Modelo ---------- */
@@ -339,21 +330,26 @@ function intimacoesPendentesTodas(){
   }
   return r;
 }
-
 function seiTodos(){
   const n=DADOS.nuvem||{}, fora=new Set((n.removidos||[]).map(r=>r.id));
   const nuv=(n.monitores||[]).filter(m=>m.ativo!==false&&!fora.has(m.id)).map(m=>({...m,nuvem:true,ultimaConsulta:(n.estado||{})[m.id]||{},historico:(n.historico||{})[m.id]||[]}));
-  return [...(DADOS.sei?.processos||[]),...nuv].filter(s=>s.ultimaConsulta?.processo);
+  const nums=new Set(nuv.map(m=>String(m.processo).replace(/\D/g,'')));
+  const locais=(DADOS.sei?.processos||[]).filter(s=>!nums.has(String(s.processo).replace(/\D/g,'')));
+  return [...locais,...nuv].filter(s=>s.ultimaConsulta?.processo);
 }
-const REPO='consultc/hub-natan';
-const botaoRemover=(id,nome)=>`<button type="button" class="link-botao remover" data-remover="${esc(id)}" data-nome="${esc(nome)}">Remover monitoramento</button>`;
+const REPO='consultc/hub-clau-control';
+const botaoRemover=(id,nome)=>`<button type="button" class="link-botao remover" data-remover="${esc(id)}" data-nome="${esc(nome)}">Parar de monitorar</button>`;
 function pedirRemocao(id,nome){
-  if(!confirm('Parar de monitorar '+nome+'?\n\nVai abrir o GitHub com o pedido pronto: clique em "Create" para confirmar. Em 1 a 2 minutos o robô tira o monitoramento e o Hub atualiza. Só vale se você estiver logado na conta consultc.'))return;
-  const corpo='Pedido feito pelo botão "Remover monitoramento" do Hub do Natan. Clique em Create para confirmar.';
+  if(!confirm('Parar de monitorar '+nome+'?\n\nVai abrir o GitHub com o pedido pronto: clique em "Create" para confirmar. Em 1 a 2 minutos o robô tira o monitoramento e o painel atualiza. Só vale se você estiver logado na conta consultc.'))return;
+  const corpo='Pedido feito pelo botão "Parar de monitorar" do Clau Control Process. Clique em Create para confirmar.';
   window.open(`https://github.com/${REPO}/issues/new?title=${encodeURIComponent('Remover monitoramento '+id)}&body=${encodeURIComponent(corpo)}`,'_blank','noopener');
 }
 const seiAlerta=s=>/ATENÇÃO|IMPORTANTE|FALHA/i.test((s.historico||[]).slice(-1)[0]?.resultado||'');
 const nomeUn=(s,sig)=>s.ultimaConsulta?.unidades?.[sig]||sig;
+/* Agenda das consultas SEI na nuvem (horário de Brasília). Mantida em sincronia com .github/workflows/sei-nuvem.yml */
+const SEI_CRONS={diario:['0 9 * * *','0 16 * * *'],semanal:['0 9 * * 1']};
+const SEI_TEXTO={diario:'Todo dia às 9h e às 16h',semanal:'Toda segunda às 9h'};
+const agendaSei=s=>s.agenda||SEI_TEXTO[s.frequencia]||'';
 
 /* ---------- Telas ---------- */
 const ICON={
@@ -365,45 +361,38 @@ const ICON={
   info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>'
 };
 function saudacao(){const h=new Date().getHours();return h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';}
-function rodape(){return `<footer><span>Cabral & Costa · Consultoria Empresarial</span><span>Estratégia, foco e cuidado</span></footer>`;}
+function rodape(){return `<footer><svg class="logo" aria-hidden="true"><use href="#marca"/></svg>Clau Control Process</footer>`;}
+function historico(lista){
+  return `<details class="historico"><summary>Histórico de conferências (${lista.length})</summary><div class="cartao"><table><thead><tr><th style="width:170px">Quando</th><th>O que foi encontrado</th></tr></thead><tbody>
+    ${lista.slice().reverse().map(h=>`<tr><td>${esc(h.data)}</td><td>${esc(h.resultado)}</td></tr>`).join('')||'<tr><td colspan="2" class="vazio">Ainda sem conferências.</td></tr>'}
+  </tbody></table></div></details>`;
+}
 
 function telaInicio(){
-  const procs=processosTodos();
-  const pend=intimacoesPendentesTodas();
-  const autos=DADOS.automacoes||[];
-  const ativas=autos.filter(a=>a.ativa);
-  const ultimas=[...(DADOS.eprocesso?.empresas||[]),...seiTodos()].map(e=>e.ultimaConsulta?.consultadoEm).filter(Boolean).sort((a,b)=>dataBR(b)-dataBR(a)||b.localeCompare(a));
-  const prox=ativas.map(a=>proximaRodada(a.cron)).filter(Boolean).sort((a,b)=>a-b)[0];
-  const alertas=[];
+  const procs=processosTodos(), sei=seiTodos(), pend=intimacoesPendentesTodas();
+  const ultimas=[...(DADOS.eprocesso?.empresas||[]),...sei].map(e=>e.ultimaConsulta?.consultadoEm).filter(Boolean).sort((a,b)=>dataBR(b)-dataBR(a)||b.localeCompare(a));
+  const prox=proxima([...(DADOS.automacoes||[]).filter(a=>a.ativa&&a.modulo!=='sei').map(a=>a.cron),...(sei.length?[...SEI_CRONS.diario,...SEI_CRONS.semanal]:[])]);
+  const atencao=[];
   for(const x of pend){const f=dataBR(x.fim);const n=f?dias(hoje(),f):null;
-    alertas.push(`<div class="faixa ruim"><div><b>${esc(x.tipo)} pendente · ${esc(x.num)}</b><p>${esc(titulo(x.empresa.nome))} — postada em ${esc(x.postagem.slice(0,10))}${f?` · prazo até <b style="font-family:var(--sans);font-size:13.5px;color:var(--terracota)">${esc(x.fim)}</b> (${n>=0?'faltam '+n+' dias':'vencido há '+(-n)+' dias'})`:''}. Abra no e-CAC e decida a ciência.</p></div></div>`);}
-  for(const x of procs){
-    const mov=x.movs[0];
-    if(mov) alertas.push(`<div class="faixa"><div><b>${esc(x.p.num)} · ${esc(fase(mov.atv))}</b><p>${esc(unidade(x.p.loc).nome)}${unidade(x.p.loc).onde?' · '+esc(unidade(x.p.loc).onde):''} — última movimentação em ${esc(mov.data)}.</p></div></div>`);
-  }
-  for(const s of seiTodos()){
-    const c=s.ultimaConsulta, a=(c.andamentos||[])[0], ult=(s.historico||[]).slice(-1)[0];
-    alertas.push(`<div class="faixa ${seiAlerta(s)?'ruim':''}"><div><b>${esc(s.processo)} · SEI-RJ</b><p>${esc(nomeUn(s,c.unidadeAtual))}${a?' — desde '+esc(a.dataHora.slice(0,10)):''}.${ult?' Última conferência: '+esc(ult.resultado)+'.':''}</p></div></div>`);
-  }
-  if(!pend.length) alertas.unshift(`<div class="faixa bom"><div><b>Nenhuma intimação esperando você</b><p>Todas as intimações e comunicados dos processos monitorados já tiveram ciência e resposta.</p></div></div>`);
+    atencao.push(`<div class="aviso ruim"><div><b>${esc(x.tipo)} pendente · ${esc(x.num)}</b><p>${esc(titulo(x.empresa.nome))}, postada em ${esc(String(x.postagem||'').slice(0,10))}${f?` · prazo até <b>${esc(x.fim)}</b> (${n>=0?'faltam '+n+' dias':'vencido há '+(-n)+' dias'})`:''}. Abra no e-CAC e decida a ciência.</p></div></div>`);}
+  for(const s of sei.filter(seiAlerta)){const ult=(s.historico||[]).slice(-1)[0];
+    atencao.push(`<div class="aviso ruim"><div><b>${esc(s.processo)} · SEI-RJ</b><p>${esc(ult?.resultado||'')}</p></div></div>`);}
+  const linhas=[
+    ...procs.map(x=>{const mov=x.movs[0];return {href:'#/processos',n:x.p.num,d:`Receita Federal · ${unidade(x.p.loc).nome} · ${mov?'última movimentação em '+mov.data:'sem movimentação'}`,pill:x.pend.length?'<span class="pilula ruim">Pendente</span>':'<span class="pilula ok">Em dia</span>'};}),
+    ...sei.map(s=>{const a=(s.ultimaConsulta.andamentos||[])[0];return {href:'#/sei',n:s.processo,d:`SEI-RJ · ${nomeUn(s,s.ultimaConsulta.unidadeAtual)}${a?' · desde '+a.dataHora.slice(0,10):''}`,pill:seiAlerta(s)?'<span class="pilula ruim">Novidade</span>':`<span class="pilula">${esc(agendaSei(s)||'Monitorado')}</span>`};})
+  ];
   return `
-  <div class="topo"><div><div class="rotulo">Painel pessoal</div><h1>${saudacao()}, Natan</h1><div class="sub">O que as suas automações conferiram por você.</div></div>
-    <div class="selo-atual">Atualizado em <b>${esc(DADOS.geradoEm)}</b></div></div>
-  <div class="grade g4">
-    <div class="cartao kpi"><div class="rotulo">Processos monitorados</div><div class="valor">${procs.length+seiTodos().length}</div><div class="legenda">${procs.length} no e-Processo · ${seiTodos().length} no SEI-RJ</div></div>
+  <div class="topo"><div><h1>${saudacao()}</h1><div class="sub">${atencao.length?`${atencao.length} ${atencao.length>1?'itens pedem':'item pede'} sua atenção.`:'Nada pede sua atenção agora.'}</div></div>
+    <div class="selo">Atualizado em <b>${esc(DADOS.nuvem?.atualizadoEm||DADOS.geradoEm||'—')}</b></div></div>
+  <div class="grade g3">
+    <div class="cartao kpi"><div class="rotulo">Processos monitorados</div><div class="valor">${procs.length+sei.length}</div><div class="legenda">${procs.length} na Receita · ${sei.length} no SEI-RJ</div></div>
     <div class="cartao kpi ${pend.length?'alerta':''}"><div class="rotulo">Intimações pendentes</div><div class="valor">${pend.length}</div><div class="legenda">${pend.length?'exigem sua decisão':'nada esperando ciência'}</div></div>
-    <div class="cartao kpi"><div class="rotulo">Última conferência</div><div class="valor data">${esc((ultimas[0]||'—').split(',')[0])}</div><div class="legenda">${esc((ultimas[0]||'').split(',')[1]||'')}</div></div>
-    <div class="cartao kpi"><div class="rotulo">Próxima rodada</div><div class="valor data">${prox?prox.toLocaleDateString('pt-BR'):'—'}</div><div class="legenda">${prox?prox.toLocaleDateString('pt-BR',{weekday:'long'})+', '+prox.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):''}</div></div>
+    <div class="cartao kpi"><div class="rotulo">Próxima conferência</div><div class="valor data">${prox?esc(prox.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'})):'—'}</div><div class="legenda">${prox?'às '+prox.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):''}</div></div>
   </div>
-  <div class="grade g2 secao" style="align-items:start">
-    <div><div class="cab"><h2>Avisos</h2><a href="#/processos">Ver processos</a></div><div class="lista-faixas">${alertas.join('')}</div></div>
-    <div><div class="cab"><h2>Automações</h2><a href="#/automacoes">Ver todas</a></div>
-      <div class="cartao" style="padding:6px 18px">${autos.map(a=>`
-        <div class="item-auto">
-          <div style="flex:1"><div style="font-family:var(--serif);font-weight:700;color:var(--verde)">${esc(a.titulo)}</div><div style="font-size:12.5px;color:var(--cinza)">${esc(a.agenda)}</div></div>
-          <span class="pilula ${a.ativa?'ok':'pausa'}">${a.ativa?'Ativa':'Pausada'}</span></div>`).join('')}
-      </div></div>
-  </div>${rodape()}`;
+  ${atencao.length?`<div class="secao"><div class="cab"><h2>Precisa de atenção</h2></div><div class="lista">${atencao.join('')}</div></div>`:''}
+  <div class="secao"><div class="cab"><h2>Processos</h2><a href="#/rotinas">Ver rotinas</a></div>
+    <div class="linhas">${linhas.map(l=>`<a class="linha" href="${l.href}"><div><div class="n">${esc(l.n)}</div><div class="d">${esc(l.d)}</div></div>${l.pill}</a>`).join('')||'<div class="linha vazio">Nenhum processo monitorado.</div>'}</div></div>
+  ${rodape()}`;
 }
 
 let filtroProc='todos', buscaProc='';
@@ -411,23 +400,20 @@ function telaProcessos(){
   const lista=processosTodos();
   const empresas=DADOS.eprocesso?.empresas||[];
   return `
-  <div class="topo"><div><div class="rotulo">Consulta · Receita Federal</div><h1>Processos RFB</h1><div class="sub">Processos digitais do e-Processo conferidos toda semana, só em leitura.</div></div>
-    <div class="selo-atual">${empresas.length} empresa(s) · <b>${lista.length}</b> processo(s) ativo(s)</div></div>
-  <div class="ferramentas">
-    <div class="busca">${ICON.lupa}<input id="buscaProc" placeholder="Buscar por empresa, CNPJ ou número do processo" value="${esc(buscaProc)}"></div>
+  <div class="topo"><div><div class="rotulo">e-CAC · e-Processo</div><h1>Receita Federal</h1><div class="sub">Conferidos toda semana, só em leitura.</div></div>
+    <div class="selo">${empresas.length} empresa(s) · <b>${lista.length}</b> processo(s)</div></div>
+  ${lista.length>2?`<div class="ferramentas">
+    <div class="busca">${ICON.lupa}<input id="buscaProc" placeholder="Buscar por empresa, CNPJ ou número" value="${esc(buscaProc)}"></div>
     <div class="filtros" role="group" aria-label="Filtrar">
-      ${[['todos','Todos'],['pend','Com pendência'],['ok','Sem pendência']].map(([k,t])=>`<button data-f="${k}" class="${filtroProc===k?'ativo':''}">${t}</button>`).join('')}
+      ${[['todos','Todos'],['pend','Com pendência'],['ok','Em dia']].map(([k,t])=>`<button data-f="${k}" class="${filtroProc===k?'ativo':''}">${t}</button>`).join('')}
     </div>
-  </div>
+  </div>`:''}
   <div class="grade" id="listaProc">${lista.map(cartaoProcesso).join('')||'<div class="cartao vazio">Nenhum processo ativo nas empresas monitoradas.</div>'}</div>
-  ${empresas.map(e=>`<div class="secao"><div class="cab"><h2>Conferências · ${esc(titulo(e.nome))}</h2><span class="selo-atual">${esc(e.agenda||'')}</span></div>
-    <div class="cartao" style="padding:0;overflow:hidden"><table><thead><tr><th style="width:190px">Quando</th><th>O que a conferência encontrou</th></tr></thead><tbody>
-    ${(e.historico||[]).slice().reverse().map(h=>`<tr><td>${esc(h.data)}</td><td>${esc(h.resultado)}</td></tr>`).join('')||'<tr><td colspan="2" class="vazio">Ainda sem conferências registradas.</td></tr>'}
-    </tbody></table></div>
-    <div style="font-size:12.5px;color:var(--cinza);margin-top:10px">Processos arquivados ou inativos da empresa: <b>${e.ultimaConsulta?.inativos??'—'}</b> (não entram no monitoramento).</div></div>`).join('')}
+  ${empresas.map(e=>`<div class="secao"><div class="cab"><h2 style="font-size:17px">${esc(titulo(e.nome))}</h2><span class="selo">${esc(e.agenda||'')}${e.ultimaConsulta?.inativos!=null?' · '+esc(e.ultimaConsulta.inativos)+' processo(s) inativo(s) fora do monitoramento':''}</span></div>
+    ${historico(e.historico||[])}</div>`).join('')}
   ${rodape()}`;
 }
-function cartaoProcesso(x,idx){
+function cartaoProcesso(x){
   const e=x.empresa, p=x.p, un=unidade(p.loc), mov=x.movs[0];
   const pend=x.pend.length;
   const chave=(e.nome+' '+e.cnpj+' '+cnpjFmt(e.cnpj)+' '+p.num).toLowerCase();
@@ -436,39 +422,37 @@ function cartaoProcesso(x,idx){
   const id='p'+String(p.num).replace(/\D/g,'');
   return `<article class="cartao processo" id="${id}">
     <div class="cabeca">
-      <div><div class="rotulo">${esc(titulo(p.grupo||'Processo digital'))}</div>
-        <div class="num">${esc(p.num)}</div>
+      <div><div class="num">${esc(p.num)}</div>
         <div class="empresa">${esc(titulo(e.nome))}</div>
-        <div class="meta">CNPJ ${esc(cnpjFmt(e.cnpj))} · ${esc(titulo(p.tipo))} · ${esc(titulo(p.subtipo))} · protocolado em ${esc(p.protocolo||'—')}</div></div>
-      <div>${pend?`<span class="pilula ruim">${pend} intimação(ões) pendente(s)</span>`:'<span class="pilula ok">Sem pendências</span>'}</div>
+        <div class="meta">CNPJ ${esc(cnpjFmt(e.cnpj))} · ${esc(titulo(p.tipo))}${p.subtipo?' · '+esc(titulo(p.subtipo)):''} · protocolado em ${esc(p.protocolo||'—')}</div></div>
+      ${pend?`<span class="pilula ruim">${pend} intimação(ões) pendente(s)</span>`:'<span class="pilula ok">Em dia</span>'}
     </div>
-    <div class="fase">
+    <div class="fatos">
       <div><div class="rotulo">Onde está</div><div class="v">${esc(un.nome)}</div><div class="l">${esc(un.onde||p.loc)}</div></div>
-      <div><div class="rotulo">Fase atual</div><div class="v">${esc(fase(mov?.atv))}</div><div class="l">${esc(mov?.atv||'')}</div></div>
-      <div><div class="rotulo">Última movimentação</div><div class="v">${esc(mov?.data||'—')}</div><div class="l">${mov&&dataBR(mov.data)?dias(dataBR(mov.data),hoje())+' dias atrás · ':''}${p.hist} registros no histórico</div></div>
+      <div><div class="rotulo">Fase</div><div class="v">${esc(fase(mov?.atv))}</div><div class="l">${esc(mov?.atv||'')}</div></div>
+      <div><div class="rotulo">Última movimentação</div><div class="v">${esc(mov?.data||'—')}</div><div class="l">${mov&&dataBR(mov.data)?dias(dataBR(mov.data),hoje())+' dias atrás':''}</div></div>
     </div>
     <div class="abas" role="tablist">
       <button class="ativo" data-aba="mov" data-p="${id}">Movimentações<span class="n">${x.movs.length}</span></button>
-      <button data-aba="int" data-p="${id}">Intimações e comunicados<span class="n">${x.intim.length}</span></button>
-      <button data-aba="jun" data-p="${id}">Juntadas de documentos<span class="n">${x.junt.length}</span></button>
+      <button data-aba="int" data-p="${id}">Intimações<span class="n">${x.intim.length}</span></button>
+      <button data-aba="jun" data-p="${id}">Juntadas<span class="n">${x.junt.length}</span></button>
     </div>
-    <div class="painel" data-painel="mov">
-      <ol class="linha-tempo">${x.movs.map(m=>`<li><div class="d">${esc(m.data)}</div><div class="t">${esc(titulo(m.atv).replace(' - ',' · '))}</div><div class="x">${esc(fase(m.atv))} · ${esc(unidade(m.un).nome)}${m.diasNa?` · ${esc(m.diasNa)} dia(s) nesta etapa`:''}</div></li>`).join('')||'<li class="vazio">Sem movimentações.</li>'}</ol>
+    <div class="painel rolagem" data-painel="mov">
+      <ol class="linha-tempo">${x.movs.map(m=>`<li><div class="d">${esc(m.data)}</div><div class="t">${esc(titulo(m.atv).replace(' - ',' · '))}</div><div class="x">${esc(unidade(m.un).nome)}${m.diasNa?` · ${esc(m.diasNa)} dia(s) nesta etapa`:''}</div></li>`).join('')||'<li class="vazio">Sem movimentações.</li>'}</ol>
     </div>
     <div class="painel oculto" data-painel="int">
       ${x.intim.length?`<table><thead><tr><th>Postada</th><th>Tipo</th><th>Ciência</th><th>Prazo final</th><th>Resposta</th></tr></thead><tbody>
       ${x.intim.map(i=>`<tr><td>${esc(i.postagem)}</td><td>${esc(i.tipo)}</td><td>${esc(i.sitCiencia)} ${i.dataCiencia&&i.dataCiencia!=='-'?'em '+esc(i.dataCiencia):''}</td><td>${esc(i.fim)}</td><td>${pendente(i)?'<span class="pilula ruim">Pendente</span>':'<span class="pilula ok">'+esc(titulo(i.sitManif))+'</span>'}</td></tr>`).join('')}
-      </tbody></table>`:'<div class="vazio">Nenhuma intimação ou comunicado neste processo.</div>'}
+      </tbody></table>`:'<div class="vazio">Nenhuma intimação ou comunicado.</div>'}
     </div>
     <div class="painel oculto" data-painel="jun">
-      ${x.junt.length?`<table><thead><tr><th>Enviada em</th><th>Situação</th><th>Data da situação</th></tr></thead><tbody>
+      ${x.junt.length?`<table><thead><tr><th>Enviada em</th><th>Situação</th><th>Data</th></tr></thead><tbody>
       ${x.junt.map(j=>`<tr><td>${esc(j.envio)}</td><td>${esc(j.sit)}</td><td>${esc(j.quando)}</td></tr>`).join('')}
       </tbody></table>`:'<div class="vazio">Nenhuma solicitação de juntada.</div>'}
     </div>
-    <div class="aviso-ciencia">${ICON.escudo}<span>A conferência só lê listas. Nenhuma intimação é aberta por ela, porque abrir pode contar como ciência e começar o prazo. Conferido em ${esc(x.consulta.consultadoEm||'—')}, procuração de ${esc(e.procurador||'—')}.</span></div>
-    <div class="acoes">
-      <a class="link-botao" href="https://cav.receita.fazenda.gov.br/ecac/" target="_blank" rel="noopener">${ICON.externo}Abrir o e-CAC</a>
-      <a class="link-botao" href="https://eprocesso.cav.receita.fazenda.gov.br/eprocessocontribuinte/" target="_blank" rel="noopener">${ICON.externo}Abrir o e-Processo</a>
+    <div class="rodape-cartao">
+      <span class="nota">Conferido em ${esc(x.consulta.consultadoEm||'—')}. Só lê listas: nenhuma intimação é aberta, para não contar como ciência.</span>
+      <a class="link-botao" href="https://eprocesso.cav.receita.fazenda.gov.br/eprocessocontribuinte/" target="_blank" rel="noopener">${ICON.externo}e-Processo</a>
       ${botaoRemover(e.id,titulo(e.nome))}
     </div>
   </article>`;
@@ -477,13 +461,9 @@ function cartaoProcesso(x,idx){
 function telaSei(){
   const lista=seiTodos();
   return `
-  <div class="topo"><div><div class="rotulo">Consulta · Secretaria de Fazenda do RJ</div><h1>Processos SEI-RJ</h1><div class="sub">Processos do SEI-RJ conferidos toda semana pela consulta pública, sem login e sem abrir documentos.</div></div>
-    <div class="selo-atual"><b>${lista.length}</b> processo(s) monitorado(s)</div></div>
+  <div class="topo"><div><div class="rotulo">Consulta pública · sem login</div><h1>SEI-RJ</h1><div class="sub">Conferidos na nuvem, mesmo com o computador desligado.</div></div>
+    <div class="selo"><b>${lista.length}</b> processo(s)</div></div>
   <div class="grade">${lista.map(cartaoSei).join('')||'<div class="cartao vazio">Nenhum processo SEI monitorado ainda.</div>'}</div>
-  ${lista.map(s=>`<div class="secao"><div class="cab"><h2>Conferências · ${esc(s.processo)}</h2><span class="selo-atual">${esc(s.agenda||'')}</span></div>
-    <div class="cartao" style="padding:0;overflow:hidden"><table><thead><tr><th style="width:190px">Quando</th><th>O que a conferência encontrou</th></tr></thead><tbody>
-    ${(s.historico||[]).slice().reverse().map(h=>`<tr><td>${esc(h.data)}</td><td>${esc(h.resultado)}</td></tr>`).join('')||'<tr><td colspan="2" class="vazio">Ainda sem conferências registradas.</td></tr>'}
-    </tbody></table></div></div>`).join('')}
   ${rodape()}`;
 }
 function cartaoSei(s){
@@ -492,21 +472,21 @@ function cartaoSei(s){
   const desde=a&&dataBR(a.dataHora)?dias(dataBR(a.dataHora),hoje()):null;
   return `<article class="cartao processo" id="${id}">
     <div class="cabeca">
-      <div><div class="rotulo">${esc(s.orgao||'SEI-RJ')}</div>
-        <div class="num">${esc(s.processo)}</div>
+      <div><div class="num">${esc(s.processo)}</div>
         <div class="empresa">${esc(titulo(s.empresa))}</div>
-        <div class="meta">CNPJ ${esc(cnpjFmt(s.cnpj))} · ${esc(c.tipo||s.assunto)} · gerado em ${esc(c.dataGeracao||'—')}${c.interessados?' · nº '+esc(c.interessados):''}</div></div>
-      <div>${seiAlerta(s)?'<span class="pilula ruim">Novidade importante</span>':'<span class="pilula ok">Sem novidade importante</span>'}</div>
+        <div class="meta">${s.cnpj?'CNPJ '+esc(cnpjFmt(s.cnpj))+' · ':''}${esc(c.tipo||s.assunto||'')}${c.dataGeracao?' · gerado em '+esc(c.dataGeracao):''}</div></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">${agendaSei(s)?`<span class="pilula barro">${esc(agendaSei(s))}</span>`:''}${seiAlerta(s)?'<span class="pilula ruim">Novidade importante</span>':''}</div>
     </div>
-    <div class="fase">
+    <div class="fatos">
       <div><div class="rotulo">Onde está</div><div class="v">${esc(nomeUn(s,c.unidadeAtual))}</div><div class="l">${esc(c.unidadeAtual||'')}</div></div>
       <div><div class="rotulo">Último andamento</div><div class="v">${esc(a?.descricao||'—')}</div><div class="l">${esc(a?.dataHora||'')}</div></div>
       <div><div class="rotulo">Parado há</div><div class="v">${desde!=null?desde+' dias':'—'}</div><div class="l">${ands.length} andamentos · ${docs.length} documentos</div></div>
     </div>
-    ${s.resumo?`<div class="resumo-caso"><b>Resumo do caso.</b> ${esc(s.resumo)}</div>`:''}
+    ${s.resumo?`<div class="resumo-caso"><b>Resumo.</b> ${esc(s.resumo)}</div>`:''}
     <div class="abas" role="tablist">
       <button class="ativo" data-aba="mov" data-p="${id}">Andamentos<span class="n">${ands.length}</span></button>
       <button data-aba="doc" data-p="${id}">Documentos<span class="n">${docs.length}</span></button>
+      <button data-aba="his" data-p="${id}">Conferências<span class="n">${(s.historico||[]).length}</span></button>
     </div>
     <div class="painel rolagem" data-painel="mov">
       <ol class="linha-tempo">${ands.map(m=>`<li><div class="d">${esc(m.dataHora)}</div><div class="t">${esc(m.descricao)}</div><div class="x">${esc(nomeUn(s,m.unidade))}</div></li>`).join('')||'<li class="vazio">Sem andamentos.</li>'}</ol>
@@ -516,84 +496,69 @@ function cartaoSei(s){
       ${docs.slice().reverse().map(d=>`<tr><td>${esc(d.data)}</td><td>${esc(d.tipo)}</td><td>${esc(d.numero)}</td><td>${esc(nomeUn(s,d.unidade))}</td></tr>`).join('')}
       </tbody></table>
     </div>
-    <div class="aviso-ciencia">${ICON.escudo}<span>${c.acessoRestrito?'Processo de acesso restrito: a consulta pública mostra só a lista de documentos e andamentos, não o conteúdo. ':''}A conferência só lê a página pública; não entra como usuário externo nem dá ciência de nada. ${esc(s.agenda||'')}. Conferido em ${esc(c.consultadoEm||'—')}.</span></div>
-    <div class="acoes">
-      ${s.link?`<a class="link-botao" href="${esc(s.link)}" target="_blank" rel="noopener noreferrer">${ICON.externo}Abrir no SEI-RJ</a>`:''}
-      <a class="link-botao" href="https://sei.rj.gov.br/sei/modulos/pesquisa/md_pesq_processo_pesquisar.php?acao_externa=protocolo_pesquisar&acao_origem_externa=protocolo_pesquisar&id_orgao_acesso_externo=6" target="_blank" rel="noopener">${ICON.externo}Nova pesquisa no SEI-RJ</a>
+    <div class="painel rolagem oculto" data-painel="his">
+      <table><thead><tr><th style="width:120px">Quando</th><th>O que foi encontrado</th></tr></thead><tbody>
+      ${(s.historico||[]).slice().reverse().map(h=>`<tr><td>${esc(h.data)}</td><td>${esc(h.resultado)}</td></tr>`).join('')||'<tr><td colspan="2" class="vazio">Ainda sem conferências.</td></tr>'}
+      </tbody></table>
+    </div>
+    <div class="rodape-cartao">
+      <span class="nota">${c.acessoRestrito?'Acesso restrito: a consulta pública mostra só listas. ':''}Conferido em ${esc(c.consultadoEm||'—')}. Só lê a página pública, sem dar ciência.</span>
+      ${s.link?`<a class="link-botao" href="${esc(s.link)}" target="_blank" rel="noopener noreferrer">${ICON.externo}Abrir no SEI</a>`:''}
       ${s.id?botaoRemover(s.id,s.processo):''}
     </div>
   </article>`;
 }
 
-function telaAutomacoes(){
-  const autos=(DADOS.automacoes||[]).map(a=>a.modulo==='sei'&&DADOS.nuvem?.atualizadoEm?{...a,ultimaExecucao:DADOS.nuvem.atualizadoEm.slice(0,17)}:a);
+function telaRotinas(){
+  const sei=seiTodos();
+  const autos=(DADOS.automacoes||[]).filter(a=>a.modulo!=='sei');
+  const porFreq=f=>sei.filter(s=>(s.frequencia||'semanal')===f).map(s=>s.processo);
+  const rotinaSei={titulo:'Consulta SEI-RJ (nuvem)',ativa:true,
+    descricao:'Lê a consulta pública de cada processo, compara com a leitura anterior e avisa por e-mail (issue no GitHub) se entrou documento, andamento ou intimação.',
+    agenda:[porFreq('diario').length?'Todo dia 9h e 16h: '+porFreq('diario').join(', '):'',porFreq('semanal').length?'Segundas 9h: '+porFreq('semanal').join(', '):''].filter(Boolean).join(' · ')||'Todo dia 9h e 16h · segundas 9h',
+    ultima:DADOS.nuvem?.atualizadoEm?.slice(0,17), prox:proxima([...SEI_CRONS.diario,...SEI_CRONS.semanal]), onde:'Nuvem (GitHub)'};
+  const lista=[rotinaSei,...autos.map(a=>({titulo:a.titulo,ativa:a.ativa,descricao:a.descricao,agenda:a.agenda,ultima:a.ultimaExecucao,prox:a.ativa?proximaRodada(a.cron):null,onde:'App Claude no computador',modelo:a.modelo}))];
   return `
-  <div class="topo"><div><div class="rotulo">Rotinas</div><h1>Automações</h1><div class="sub">O que roda sozinho no seu computador, quando e com qual modelo.</div></div>
-    <div class="selo-atual"><b>${autos.filter(a=>a.ativa).length}</b> ativa(s) de ${autos.length}</div></div>
-  <div class="grade">${autos.map(a=>{const pr=a.ativa?proximaRodada(a.cron):null;return `
-    <div class="cartao auto">
-      <div class="icone">${a.modulo==='processos'||a.modulo==='sei'?ICON.doc:ICON.relogio}</div>
-      <div><h3>${esc(a.titulo)}</h3><p>${esc(a.descricao)}</p>
-        <dl>
-          <div><dt>Quando</dt><dd>${esc(a.agenda)}</dd></div>
-          <div><dt>Próxima</dt><dd>${a.ativa?esc(quando(pr)):'—'}</dd></div>
-          <div><dt>Última</dt><dd>${esc(a.ultimaExecucao||'—')}</dd></div>
-          ${a.modelo?`<div><dt>Modelo</dt><dd>${esc(a.modelo)}</dd></div>`:''}
-        </dl>
-        ${a.modulo==='processos'?'<p style="margin-top:12px"><a class="link-botao" href="#/processos">Ver Processos RFB</a></p>':''}
-        ${a.modulo==='sei'?'<p style="margin-top:12px"><a class="link-botao" href="#/sei">Ver Processos SEI-RJ</a></p>':''}
-      </div>
-      <span class="pilula ${a.ativa?'ok':'pausa'}">${a.ativa?'Ativa':'Pausada'}</span>
-    </div>`;}).join('')}</div>
-  <p style="font-size:12.5px;color:var(--cinza);margin-top:14px">As rotinas rodam no app Claude deste computador. Se ele estiver fechado no horário, a rotina roda assim que for aberto.</p>
+  <div class="topo"><div><h1>Rotinas</h1><div class="sub">O que confere os processos por você, e quando.</div></div>
+    <div class="selo"><b>${lista.filter(a=>a.ativa).length}</b> ativa(s)</div></div>
+  <div class="grade">${lista.map(a=>`
+    <div class="cartao rotina"><div><h3>${esc(a.titulo)}</h3><p>${esc(a.descricao||'')}</p>
+      <dl><div><dt>Quando</dt><dd>${esc(a.agenda||'—')}</dd></div>
+        <div><dt>Próxima</dt><dd>${a.ativa?esc(quando(a.prox)):'—'}</dd></div>
+        <div><dt>Última</dt><dd>${esc(a.ultima||'—')}</dd></div>
+        <div><dt>Onde roda</dt><dd>${esc(a.onde)}</dd></div></dl></div>
+      <span class="pilula ${a.ativa?'ok':''}">${a.ativa?'Ativa':'Pausada'}</span></div>`).join('')}</div>
+  <div class="secao"><div class="cab"><h2>Como funciona</h2></div>
+    <div class="grade" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+      <div class="cartao"><h3 style="font-size:16px">Receita Federal</h3><ol class="passos">
+        <li>O app Claude do computador abre o Edge e entra no e-CAC com o certificado digital.</li>
+        <li>Troca para a procuração do CNPJ e lê a lista de processos, intimações e juntadas, sem abrir documentos.</li>
+        <li>Compara com a semana anterior e atualiza este painel.</li></ol>
+        <p class="nota" style="margin-top:8px">Só roda com o computador ligado. Se estiver desligado no horário, roda quando o app abrir.</p></div>
+      <div class="cartao"><h3 style="font-size:16px">SEI-RJ</h3><ol class="passos">
+        <li>A pesquisa do SEI tem captcha, mas o resultado gera um link direto que abre sem login.</li>
+        <li>Na nuvem, uma ponte em São Paulo lê esse link (o SEI bloqueia acessos de fora do Brasil).</li>
+        <li>Compara com a leitura anterior e avisa se houver novidade. Se o link expirar, a rotina avisa e basta colar um novo.</li></ol></div>
+      <div class="cartao"><h3 style="font-size:16px">Por que não abrir a intimação</h3>
+        <p class="nota" style="margin-top:6px">No processo administrativo, a ciência acontece quando o documento é aberto ou 15 dias depois de ficar disponível. Por isso o painel mostra só datas e situação, e a decisão de dar ciência fica com você.</p></div>
+    </div></div>
   ${rodape()}`;
 }
 
-function telaComo(){
-  return `
-  <div class="topo"><div><div class="rotulo">Por dentro</div><h1>Como funciona</h1><div class="sub">O caminho de cada conferência, do e-CAC até esta tela.</div></div></div>
-  <div class="grade g2" style="align-items:start">
-    <div class="cartao"><h2 style="font-size:19px;margin-bottom:14px">Monitoramento e-Processo</h2>
-      <ol class="roteiro">
-        <li><span>Na hora marcada, a rotina abre o <b>Microsoft Edge</b>, separado do Chrome, para não misturar empresas logadas.</span></li>
-        <li><span>Entra no e-CAC com o <b>certificado do Levi</b>, que o Edge escolhe sozinho no login do gov.br.</span></li>
-        <li><span>Troca o perfil para a <b>procuração</b> do CNPJ monitorado.</span></li>
-        <li><span>Lê, no e-Processo, a lista de processos, movimentações, intimações e juntadas. <b>Não abre nenhum documento.</b></span></li>
-        <li><span>Compara com a semana anterior, grava o histórico e avisa no computador se houver novidade.</span></li>
-        <li><span>Cifra os dados e atualiza este Hub.</span></li>
-      </ol>
-      <h2 style="font-size:19px;margin:22px 0 14px">Monitoramento SEI-RJ</h2>
-      <ol class="roteiro">
-        <li><span>A pesquisa pública do SEI-RJ tem captcha, mas o resultado gera um <b>link direto</b> do processo, que abre sem captcha e sem login.</span></li>
-        <li><span>Toda segunda a rotina lê esse link, sem navegador, e guarda a lista de documentos e andamentos.</span></li>
-        <li><span>Compara com a semana anterior e avisa se entrou intimação, decisão, documento novo ou se o processo mudou de unidade.</span></li>
-        <li><span>Se o SEI trocar o link, a rotina avisa; aí basta refazer a pesquisa uma vez e colar o link novo.</span></li>
-      </ol></div>
-    <div class="grade">
-      <div class="cartao"><h2 style="font-size:19px;margin-bottom:8px">Segurança dos dados</h2>
-        <p style="margin:0;font-size:13.5px">O site é público, mas os dados não: ficam cifrados (AES-256) e só abrem com a senha do Hub. Você digita a senha uma vez em cada aparelho e depois ele abre direto. "Sair deste aparelho" apaga a chave guardada.</p></div>
-      <div class="cartao"><h2 style="font-size:19px;margin-bottom:8px">Por que não abrir a intimação</h2>
-        <p style="margin:0;font-size:13.5px">No processo administrativo, a ciência da intimação eletrônica acontece quando o documento é aberto ou, se ninguém abrir, 15 dias depois de ficar disponível. Por isso o Hub mostra só a data e a situação, e a decisão de dar ciência fica com você.</p></div>
-      <div class="cartao"><h2 style="font-size:19px;margin-bottom:8px">Para monitorar outra empresa</h2>
-        <p style="margin:0;font-size:13.5px">Peça ao Claude: "monitore o e-Processo do CNPJ tal". Ele cria a pasta da empresa, faz a primeira leitura e a rotina passa a conferir junto.</p></div>
-    </div>
-  </div>${rodape()}`;
-}
-
-/* ---------- Roteador ---------- */
-const ROTAS={inicio:telaInicio,processos:telaProcessos,sei:telaSei,automacoes:telaAutomacoes,'como-funciona':telaComo};
+const ROTAS={inicio:telaInicio,processos:telaProcessos,sei:telaSei,rotinas:telaRotinas,automacoes:telaRotinas,'como-funciona':telaRotinas};
 function desenhar(){
   const r=(location.hash.replace(/^#\/?/,'')||'inicio');
   const f=ROTAS[r]||telaInicio;
+  const ativa=r==='automacoes'||r==='como-funciona'?'rotinas':(ROTAS[r]?r:'inicio');
   $('#conteudo').innerHTML=f();
-  document.querySelectorAll('#menu a').forEach(a=>a.classList.toggle('ativo',a.dataset.rota===(ROTAS[r]?r:'inicio')));
+  document.querySelectorAll('#menu a').forEach(a=>a.classList.toggle('ativo',a.dataset.rota===ativa));
   document.body.classList.remove('menu-aberto');
   ligar();
   window.scrollTo(0,0);
 }
 function ligar(){
   const b=$('#buscaProc');
-  if(b) b.addEventListener('input',()=>{buscaProc=b.value;const pos=b.selectionStart;$('#listaProc').innerHTML=processosTodos().map(cartaoProcesso).join('')||'<div class="cartao vazio">Nada encontrado.</div>';ligarAbas();});
+  if(b) b.addEventListener('input',()=>{buscaProc=b.value;$('#listaProc').innerHTML=processosTodos().map(cartaoProcesso).join('')||'<div class="cartao vazio">Nada encontrado.</div>';ligarAbas();});
   document.querySelectorAll('.filtros button').forEach(bt=>bt.addEventListener('click',()=>{filtroProc=bt.dataset.f;desenhar();}));
   document.querySelectorAll('[data-remover]').forEach(bt=>bt.onclick=()=>pedirRemocao(bt.dataset.remover,bt.dataset.nome));
   ligarAbas();
@@ -610,7 +575,8 @@ async function entrarNoApp(){
   $('#entrada').classList.add('oculto');$('#app').classList.remove('oculto');
   const pend=intimacoesPendentesTodas().length;const ct=$('#ctPend');
   if(pend){ct.textContent=pend;ct.classList.remove('oculto');}
-  $('#infoAtual').innerHTML='Dados de <b style="color:#fff">'+esc(DADOS.geradoEm)+'</b>';
+  $('#infoAtual').innerHTML='Dados de <b>'+esc(DADOS.geradoEm||'—')+'</b>';
+  $('#btSair').classList.toggle('oculto',!cifrado(PACK));
   desenhar();
 }
 window.addEventListener('hashchange',()=>DADOS&&desenhar());
@@ -624,7 +590,7 @@ $('#formEntrada').addEventListener('submit',async ev=>{
   catch(e){$('#erroEntrada').textContent=e.message||'Não foi possível abrir.';}
   finally{bt.disabled=false;bt.textContent='Entrar';}
 });
-(async()=>{try{PACK=await pacote();DADOS=await abrir(PACK,'',false);entrarNoApp();}catch(e){}})();
+(async()=>{try{PACK=await pacote();DADOS=await abrir(PACK,'',false);entrarNoApp();}catch(e){$('#entrada').classList.remove('oculto');if(e.message)$('#erroEntrada').textContent=e.message;}})();
 </script>
 </body>
 </html>
