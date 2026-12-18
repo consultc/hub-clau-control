@@ -1,0 +1,4 @@
+{
+  "_como_usar": "Toda segunda às 9h (horário de Brasília) o robô consulta todos os processos desta lista. A rodada diária (9h e 16h) está desligada desde 18/12/2026: para usar \"diario\", religue antes as duas linhas de cron em .github/workflows/sei-nuvem.yml. Processo fora desta lista roda semanal.",
+  "SEI-040006/035808/2026": "semanal"
+}

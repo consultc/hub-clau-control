@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FAF9F5">
+<title>Clau Control Process</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="icon" type="image/png" href="assets/icone-64.png">
+<link rel="apple-touch-icon" href="assets/icone-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fundo:#FAF9F5; --painel:#FFFFFF; --lateral:#F3F1EA; --borda:#E8E5DA; --borda-2:#DAD6C8;
+  --texto:#1F1E1C; --suave:#6E6B63; --fraco:#9A968C;
+  --barro:#D97757; --barro-esc:#B85C3E; --barro-cl:#FBEDE7;
+  --ok:#5F7D4F; --ok-cl:#EEF3E8; --alerta:#B4472F; --alerta-cl:#FBEAE5;
+  --raio:12px; --serif:'Source Serif 4',Georgia,serif; --sans:'Inter',system-ui,-apple-system,Segoe UI,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--sans);color:var(--texto);background:var(--fundo);-webkit-font-smoothing:antialiased;font-size:14.5px;line-height:1.55}
+button,input{font:inherit}
+a{color:inherit}
+.oculto{display:none!important}
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;letter-spacing:-.01em}
+.rotulo{font-size:12px;font-weight:500;color:var(--suave)}
+.logo{width:32px;height:32px;flex:none;display:block}
+
+/* ---------- Entrada ---------- */
+#entrada{min-height:100%;display:grid;place-items:center;padding:32px 20px}
+.cartao-entrada{width:100%;max-width:360px;text-align:center}
+.cartao-entrada .logo{width:56px;height:56px;margin:0 auto 20px}
+.cartao-entrada h1{font-size:28px;margin-bottom:4px}
+.cartao-entrada p{margin:0 0 28px;color:var(--suave)}
+.botao{appearance:none;border:0;border-radius:10px;padding:12px 16px;background:var(--barro);color:#fff;font-weight:600;cursor:pointer}
+.botao:hover{background:var(--barro-esc)}
+.botao[disabled]{opacity:.6;cursor:wait}
+
+/* ---------- Casca ---------- */
+#app{display:grid;grid-template-columns:232px 1fr;min-height:100%}
+aside{background:var(--lateral);border-right:1px solid var(--borda);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;padding:20px 12px 16px}
+.marca{display:flex;align-items:center;gap:10px;padding:0 8px 22px}
+.marca b{font-family:var(--serif);font-weight:600;font-size:16px;line-height:1.15;display:block}
+.marca span{font-size:11.5px;color:var(--suave)}
+nav{display:flex;flex-direction:column;gap:2px}
+nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;color:var(--texto);text-decoration:none;font-weight:500;font-size:14px}
+nav a svg{width:17px;height:17px;flex:none;color:var(--suave)}
+nav a:hover{background:rgba(0,0,0,.04)}
+nav a.ativo{background:var(--painel);box-shadow:0 0 0 1px var(--borda)}
+nav a.ativo svg{color:var(--barro)}
+nav a .contador{margin-left:auto;background:var(--barro);color:#fff;font-size:11px;font-weight:600;border-radius:999px;padding:0 7px}
+.lateral-fim{margin-top:auto;padding:12px 10px 0;font-size:12px;color:var(--suave)}
+.lateral-fim button{background:none;border:0;color:var(--suave);padding:0;font-size:12px;cursor:pointer;text-decoration:underline;margin-top:6px}
+main{padding:36px clamp(18px,4vw,56px) 64px;max-width:1080px;width:100%}
+.topo{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.topo h1{font-size:clamp(26px,3vw,32px)}
+.topo .sub{color:var(--suave);margin-top:4px}
+.selo{font-size:12.5px;color:var(--suave)}
+.selo b{color:var(--texto);font-weight:600}
+
+/* ---------- Blocos ---------- */
+.grade{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cartao{background:var(--painel);border:1px solid var(--borda);border-radius:var(--raio);padding:18px 20px}
+.kpi .valor{font-family:var(--serif);font-size:30px;line-height:1.1;margin-top:6px}
+.kpi .valor.data{font-size:22px}
+.kpi .legenda{font-size:12.5px;color:var(--suave);margin-top:2px}
+.kpi.alerta{border-color:#F0C9BC;background:var(--alerta-cl)}
+.kpi.alerta .valor{color:var(--alerta)}
+.secao{margin-top:36px}
+.cab{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.cab h2{font-size:20px}
+.cab a{font-size:13px;color:var(--barro-esc);text-decoration:none;font-weight:500}
+.aviso{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:10px;background:var(--painel);border:1px solid var(--borda)}
+.aviso::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--fraco);margin-top:7px;flex:none}
+.aviso.ruim{background:var(--alerta-cl);border-color:#F0C9BC}.aviso.ruim::before{background:var(--alerta)}
+.aviso.bom::before{background:var(--ok)}
+.aviso b{font-weight:600}
+.aviso p{margin:2px 0 0;color:var(--suave);font-size:13.5px}
+.lista{display:flex;flex-direction:column;gap:8px}
+.pilula{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;border-radius:999px;padding:3px 10px;white-space:nowrap;background:#F0EEE6;color:var(--suave)}
+.pilula.ok{background:var(--ok-cl);color:var(--ok)}
+.pilula.ruim{background:var(--alerta-cl);color:var(--alerta)}
+.pilula.barro{background:var(--barro-cl);color:var(--barro-esc)}
+
+/* lista compacta de processos (início) */
+.linhas{background:var(--painel);border:1px solid var(--borda);border-radius:var(--raio);overflow:hidden}
+.linha{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:13px 18px;border-bottom:1px solid var(--borda);text-decoration:none}
+.linha:last-child{border-bottom:0}
+.linha:hover{background:#FCFBF8}
+.linha .n{font-weight:600;white-space:nowrap}
+.linha .d{font-size:13px;color:var(--suave)}
+
+/* ---------- Processo ---------- */
+.ferramentas{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.busca{flex:1;min-width:220px;position:relative}
+.busca input{width:100%;padding:10px 14px 10px 36px;border-radius:10px;border:1px solid var(--borda);background:var(--painel);outline:none}
+.busca input:focus{border-color:var(--barro)}
+.busca svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;color:var(--fraco)}
+.filtros{display:flex;gap:2px;background:var(--lateral);border-radius:10px;padding:3px}
+.filtros button{border:0;background:none;padding:6px 12px;border-radius:8px;cursor:pointer;color:var(--suave);font-weight:500;font-size:13px}
+.filtros button.ativo{background:var(--painel);color:var(--texto);box-shadow:0 0 0 1px var(--borda)}
+.processo{padding:0;overflow:hidden}
+.processo .cabeca{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:20px 22px 16px;flex-wrap:wrap}
+.processo .num{font-family:var(--serif);font-size:21px;font-weight:500}
+.processo .empresa{font-weight:500;margin-top:2px}
+.processo .meta{color:var(--suave);font-size:12.5px;margin-top:2px}
+.fatos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--borda);border-top:1px solid var(--borda);border-bottom:1px solid var(--borda)}
+.fatos>div{background:var(--fundo);padding:12px 22px}
+.fatos .v{font-weight:600;margin-top:2px;line-height:1.35}
+.fatos .l{font-size:12px;color:var(--suave)}
+.resumo-caso{padding:14px 22px;font-size:13.5px;border-bottom:1px solid var(--borda)}
+.abas{display:flex;gap:4px;padding:0 16px;border-bottom:1px solid var(--borda);overflow-x:auto}
+.abas button{border:0;background:none;padding:11px 8px;font-weight:500;font-size:13.5px;color:var(--suave);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.abas button.ativo{color:var(--texto);border-bottom-color:var(--barro)}
+.abas button .n{font-size:11.5px;color:var(--fraco);margin-left:4px}
+.painel{padding:18px 22px}
+.painel.rolagem{max-height:420px;overflow:auto}
+.linha-tempo{list-style:none;margin:0;padding:0;position:relative}
+.linha-tempo::before{content:"";position:absolute;left:4px;top:8px;bottom:8px;width:1px;background:var(--borda-2)}
+.linha-tempo li{position:relative;padding:0 0 16px 22px}
+.linha-tempo li::before{content:"";position:absolute;left:0;top:7px;width:9px;height:9px;border-radius:50%;background:var(--painel);border:1.5px solid var(--borda-2)}
+.linha-tempo li:first-child::before{background:var(--barro);border-color:var(--barro)}
+.linha-tempo .d{font-size:12px;color:var(--suave)}
+.linha-tempo .t{font-weight:500}
+.linha-tempo .x{font-size:12.5px;color:var(--suave)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--suave);font-weight:500;font-size:12px;padding:8px 10px;border-bottom:1px solid var(--borda-2)}
+td{padding:9px 10px;border-bottom:1px solid var(--borda);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.vazio{color:var(--suave)}
+.rodape-cartao{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 22px;border-top:1px solid var(--borda);background:var(--fundo)}
+.nota{font-size:12px;color:var(--suave);flex:1 1 260px}
+.link-botao{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:500;font-size:13px;color:var(--texto);border:1px solid var(--borda-2);background:var(--painel);border-radius:8px;padding:6px 10px;cursor:pointer}
+.link-botao:hover{border-color:var(--barro)}
+.link-botao svg{width:14px}
+.link-botao.remover{color:var(--suave);border-color:transparent;background:none}
+.link-botao.remover:hover{color:var(--alerta)}
+details.historico{margin-top:10px}
+details.historico summary{cursor:pointer;font-size:13px;color:var(--suave);padding:6px 2px}
+details.historico .cartao{padding:6px 12px;margin-top:6px}
+
+/* ---------- Rotinas ---------- */
+.rotina{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:start}
+.rotina h3{font-size:17px}
+.rotina p{margin:4px 0 10px;color:var(--suave);font-size:13.5px}
+.rotina dl{display:flex;flex-wrap:wrap;gap:4px 24px;margin:0;font-size:13px}
+.rotina dt{color:var(--fraco);font-size:12px}
+.rotina dd{margin:0;font-weight:500}
+.passos{margin:8px 0 0;padding-left:20px;color:var(--suave);font-size:13.5px}
+.passos li{margin-bottom:4px}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--borda);display:flex;align-items:center;gap:8px;font-size:12px;color:var(--fraco)}
+footer .logo{width:16px;height:16px}
+
+/* ---------- Processos (fluxo desenhado ao lado do texto) ---------- */
+.grupo-menu{font-size:11.5px;font-weight:600;color:var(--suave);padding:0 10px 6px}
+nav+.grupo-menu{margin-top:24px}
+.fx-topo{margin-bottom:20px;max-width:720px}
+.fx-topo h1{font-size:clamp(26px,3vw,34px)}
+.fx-topo p{margin:8px 0 0;color:var(--suave);font-size:15.5px}
+.fx-fatos{border:1px solid var(--borda);border-radius:var(--raio);overflow:hidden;margin-bottom:20px}
+.fx{--col:312px;--calha:48px;position:relative;background:linear-gradient(to right,var(--fundo) var(--col),var(--borda) var(--col),var(--borda) calc(var(--col) + 1px),var(--painel) calc(var(--col) + 1px));border:1px solid var(--borda);border-radius:var(--raio);padding:14px 0}
+.fx-linha{display:grid;grid-template-columns:var(--col) 1fr;align-items:center;position:relative}
+.fx-linha>svg.fx-setas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+.fx-des{padding:17px 0 17px var(--calha);display:flex;justify-content:center;gap:14px;position:relative}
+.fx-no{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13.5px;font-weight:500;line-height:1.3}
+.fx-no.passo{width:208px;min-height:58px;padding:9px 12px;gap:10px;justify-content:flex-start;text-align:left;background:var(--painel);border:1px solid var(--borda-2);border-radius:10px}
+.fx-no .num{font-family:var(--serif);font-size:20px;color:var(--barro-esc);flex:none;min-width:14px}
+.fx-no.ramo{width:114px;min-height:64px;padding:8px;background:var(--painel);border:1px solid var(--borda-2);border-radius:10px;font-size:13px}
+.fx-no.ramo .num{display:block;font-size:15px;line-height:1.1}
+.fx-no.ramo.final{background:var(--barro-cl);border-color:#EBC3B3}
+.fx-no.ponta{width:236px;min-height:42px;padding:8px 14px;border-radius:999px;background:var(--texto);color:#fff;font-size:13px}
+.fx-no.losango{width:232px;height:108px}
+.fx-no.losango svg{position:absolute;inset:0;width:100%;height:100%}
+.fx-no.losango span{position:relative;max-width:136px;font-size:12.5px}
+.fx-txt{padding:15px 28px 15px 30px;min-width:0}
+.fx-txt .quem{font-size:12.5px;font-weight:600;color:var(--barro-esc);display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px}
+.fx-txt .faz{margin:2px 0 0;max-width:62ch}
+.fx-txt .faz b{font-weight:600}
+.fx-txt dl{margin:8px 0 0;display:grid;grid-template-columns:46px 1fr;gap:3px 12px;font-size:13px;max-width:66ch}
+.fx-txt dt{color:var(--suave)}
+.fx-txt dd{margin:0}
+.fx-nome{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.fx-no .fx-curto,.fx-no.ramo .fx-curto{display:none}
+.fx-blocos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.fx-blocos .largo{grid-column:1/-1}
+.fx-blocos h2{font-size:19px;margin-bottom:8px}
+.fx-blocos p{margin:0 0 10px;max-width:72ch}
+.fx-formula{font-family:var(--serif);font-size:17px;line-height:1.4;padding:12px 16px;border-radius:10px;background:var(--barro-cl);margin-bottom:10px}
+.fx-blocos .rolar{overflow-x:auto}
+.fx-blocos td:first-child{color:var(--suave)}
+.fx-blocos dl{margin:0}
+.fx-blocos dt{font-weight:600;font-size:13.5px}
+.fx-blocos dd{margin:0 0 10px;color:var(--suave);font-size:13.5px}
+.fx-rodape{margin-top:18px;font-size:12px;color:var(--suave);max-width:90ch}
+.fx-rodape p{margin:0 0 4px}
+@media screen and (max-width:1100px) and (min-width:861px){.fx-txt{padding-right:20px}}
+@media screen and (max-width:720px){
+  .fx{--col:96px;--calha:22px}
+  .fx-des{gap:6px}
+  .fx-no.passo{width:40px;height:40px;min-height:0;padding:0;border-radius:10px;justify-content:center}
+  .fx-no.passo .num{font-size:18px}
+  .fx-no.ramo{width:30px;min-height:0;height:34px;padding:0;border-radius:8px}
+  .fx-no.ramo .num{font-size:14px}
+  .fx-no.ponta{width:18px;height:18px;min-height:0;padding:0}
+  .fx-no.losango{width:46px;height:46px}
+  .fx-longo{display:none!important}
+  .fx-no .fx-curto,.fx-no.ramo .fx-curto{display:inline}
+  .fx-nome{position:static;width:auto;height:auto;clip-path:none;white-space:normal;display:block;font-weight:600;font-size:15px}
+  .fx-txt{padding:13px 16px}
+  .fx-txt dl{grid-template-columns:1fr;gap:0}
+  .fx-txt dd{margin-bottom:5px}
+  .fx-blocos{grid-template-columns:minmax(0,1fr)}
+  .fx-blocos table{min-width:520px}
+}
+
+/* ---------- Mapa de processos e Automações ---------- */
+.ponto{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}
+.nv{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--suave);white-space:nowrap}
+.seg{display:flex;gap:2px;height:8px;border-radius:999px;overflow:hidden;width:100%}
+.seg span{min-width:0}
+.seg-alta{height:28px;border-radius:0;overflow:visible}
+.seg-alta span{border-radius:4px;display:flex;align-items:center;padding-left:9px;font-size:12.5px;font-weight:600;min-width:26px;font-variant-numeric:tabular-nums}
+.mp-auto{display:flex;align-items:center;gap:10px;width:150px;flex:none}
+.mp-auto b{font-weight:600;font-size:13.5px;min-width:38px;text-align:right;font-variant-numeric:tabular-nums}
+.linha.mp{grid-template-columns:minmax(0,1fr) auto;gap:20px;padding:14px 18px}
+.linha.mp .n{white-space:normal}
+.linha.mp .d{max-width:78ch}
+.linha.mp .mp-meta{margin-top:3px;font-size:12px;color:var(--fraco)}
+.mp-legenda{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-size:12.5px;color:var(--suave);margin-bottom:-14px}
+.mp-legenda span{display:inline-flex;align-items:center;gap:6px}
+.mp-legenda a{color:var(--barro-esc);text-decoration:none;font-weight:500}
+.resumo-fx{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;text-decoration:none}
+.resumo-fx:hover,.fx-auto:hover{border-color:var(--borda-2)}
+.resumo-fx .n{font-weight:600}
+.resumo-fx .d{font-size:13px;color:var(--suave)}
+.trilha{font-size:12.5px;color:var(--suave);margin-bottom:8px}
+.trilha a{color:var(--barro-esc);text-decoration:none;font-weight:500}
+.trilha span{margin:0 4px;color:var(--fraco)}
+.fx-auto{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:20px;align-items:center;text-decoration:none;margin-bottom:20px;padding:14px 22px}
+.fx-auto .v{margin-top:2px}
+.fx-auto-b{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.fx-auto-b span{font-size:12.5px;font-weight:500;color:var(--barro-esc)}
+details.au{padding:0;overflow:hidden}
+details.au summary{display:grid;grid-template-columns:minmax(0,1fr) auto 16px;gap:20px;align-items:center;padding:16px 20px;cursor:pointer;list-style:none}
+details.au summary::-webkit-details-marker{display:none}
+details.au summary::after{content:"";width:8px;height:8px;border-right:1.5px solid var(--suave);border-bottom:1.5px solid var(--suave);transform:rotate(45deg);justify-self:center;margin-top:-4px;transition:transform .15s}
+details.au[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+details.au summary:hover{background:#FCFBF8}
+details.au .n{font-weight:600}
+details.au .d{font-size:13px;color:var(--suave)}
+.au-corpo{border-top:1px solid var(--borda);padding:16px 20px 18px}
+.au-fatos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px;margin:0 0 12px}
+.au-fatos dt{font-size:12px;color:var(--suave)}
+.au-fatos dd{margin:1px 0 0;font-size:13.5px}
+.au-corpo .rolar{overflow-x:auto}
+.au-corpo table{margin-bottom:14px}
+.au-corpo td b{font-weight:600}
+.au-q{font-size:12px;color:var(--suave)}
+.au-n{font-family:var(--serif);font-size:16px;color:var(--barro-esc);text-align:center}
+.au-v{white-space:nowrap}
+.au-legenda{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 22px;margin:16px 0 0}
+.au-legenda dt{display:flex;align-items:center;gap:7px;font-weight:600;font-size:13.5px}
+.au-legenda dt span{font-weight:500;color:var(--suave);font-variant-numeric:tabular-nums}
+.au-legenda dd{margin:3px 0 0;font-size:13px;color:var(--suave)}
+.au-nota{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--borda);font-size:13px}
+.au-nota b{color:var(--texto)}
+.aviso a{color:var(--barro-esc);font-weight:500}
+@media screen and (max-width:720px){
+  .linha.mp,.resumo-fx,.fx-auto{grid-template-columns:minmax(0,1fr)}
+  .linha.mp{gap:10px}
+  .mp-auto{width:100%;max-width:240px}
+  .fx-auto-b{align-items:flex-start}
+  details.au summary{grid-template-columns:minmax(0,1fr) 16px;gap:10px 12px;padding:14px 16px}
+  details.au summary .mp-auto{grid-column:1;grid-row:2}
+  details.au summary::after{grid-row:1;grid-column:2}
+  .au-fatos{grid-template-columns:1fr}
+  .au-legenda{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .au-corpo{padding:14px 14px 16px}
+  .au-corpo thead{display:none}
+  .au-corpo tr{display:grid;grid-template-columns:24px minmax(0,1fr);gap:3px 8px;padding:12px 0;border-bottom:1px solid var(--borda)}
+  .au-corpo tr:last-child{border-bottom:0}
+  .au-corpo td{display:block;padding:0;border:0;grid-column:2}
+  .au-corpo td.au-n{grid-column:1;grid-row:1;text-align:left}
+  .au-corpo td[data-l]::before{content:attr(data-l) ": ";color:var(--suave)}
+  .au-corpo td.au-v{margin-top:3px}
+}
+
+/* ---------- Imprimir ou salvar em PDF ---------- */
+.fx-topo .link-botao{margin-top:14px}
+@page{size:A4 landscape;margin:12mm}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}html,body{background:#fff}}
+/* No papel vale sempre o desenho de computador: por isso as regras de celular acima e abaixo são só de tela (screen). */
+/* A classe entra antes de imprimir: a tela fica igual ao papel e as setas são medidas no tamanho certo. */
+body.imprimindo{background:#fff}
+body.imprimindo #app{display:block}
+body.imprimindo aside,body.imprimindo .botao-menu,body.imprimindo .so-tela,body.imprimindo .fx-auto-b>span{display:none}
+body.imprimindo main{width:1000px;max-width:none;padding:0;margin:0}
+body.imprimindo .fx-txt{padding-right:20px}
+body.imprimindo .fx-linha,body.imprimindo .cartao,body.imprimindo .fatos,body.imprimindo .aviso{break-inside:avoid}
+body.imprimindo.sem-setas svg.fx-setas{display:none}
+body.imprimindo details.au{break-inside:auto}
+body.imprimindo .au-corpo tr,body.imprimindo .au-fatos{break-inside:avoid}
+body.imprimindo .cab,body.imprimindo details.au summary{break-after:avoid}
+
+/* ---------- Celular ---------- */
+.botao-menu{display:none}
+@media screen and (max-width:860px){
+  #app{grid-template-columns:1fr}
+  aside{position:fixed;inset:0 auto 0 0;width:260px;z-index:30;transform:translateX(-100%);transition:transform .2s}
+  body.menu-aberto aside{transform:none;box-shadow:0 0 40px rgba(0,0,0,.15)}
+  .botao-menu{display:flex;position:sticky;top:0;z-index:20;width:100%;align-items:center;gap:10px;background:var(--fundo);color:var(--texto);border:0;border-bottom:1px solid var(--borda);padding:10px 16px;font-family:var(--serif);font-size:16px;font-weight:600}
+  .botao-menu .logo{width:26px;height:26px}
+  main{padding-top:20px}
+  .fatos{grid-template-columns:1fr}
+}
+@media screen and (max-width:520px){.g3{gap:8px}.kpi{padding:12px}.kpi .rotulo{font-size:11px;line-height:1.3}.kpi .valor{font-size:22px}.kpi .valor.data{font-size:15px}.kpi .legenda{display:none}.linha{grid-template-columns:1fr}.linha .pilula{justify-self:start}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="marca" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#D97757"/><path d="M43.3 20.7A16 16 0 1 0 43.3 43.3" fill="none" stroke="#FAF9F5" stroke-width="6" stroke-linecap="round"/><circle cx="46" cy="32" r="4.5" fill="#FAF9F5"/></symbol>
+</svg>
+
+<!-- ======== ENTRADA ======== -->
+<section id="entrada" class="oculto">
+  <div class="cartao-entrada">
+    <svg class="logo" aria-hidden="true"><use href="#marca"/></svg>
+    <h1>Clau Control Process</h1>
+    <p role="alert">Não consegui carregar os dados do painel. Confira a internet e tente de novo.</p>
+    <button class="botao" id="btTentar" type="button">Tentar de novo</button>
+  </div>
+</section>
+
+<!-- ======== APP ======== -->
+<div id="app" class="oculto">
+  <aside>
+    <div class="marca">
+      <svg class="logo" aria-hidden="true"><use href="#marca"/></svg>
+      <div><b>Clau Control</b><span>Process</span></div>
+    </div>
+    <div class="grupo-menu" id="gControle">Controle de Processos</div>
+    <nav id="menu" aria-labelledby="gControle">
+      <a href="#/inicio" data-rota="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</a>
+      <a href="#/processos" data-rota="processos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Receita Federal<span class="contador oculto" id="ctPend"></span></a>
+      <a href="#/sei" data-rota="sei"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M19 21V10M9 21v-7h6v7M2 10l10-6 10 6"/></svg>SEI-RJ</a>
+      <a href="#/rotinas" data-rota="rotinas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Rotinas</a>
+    </nav>
+    <div class="grupo-menu" id="gFluxos">Processos</div>
+    <nav id="menuFluxos" aria-labelledby="gFluxos">
+      <a href="#/fluxos" data-rota="fluxos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="8" height="5" rx="1.2"/><rect x="3" y="16" width="7" height="5" rx="1.2"/><rect x="14" y="16" width="7" height="5" rx="1.2"/><path d="M12 8v4M6.5 16v-4h11v4"/></svg>Mapa de processos</a>
+      <a href="#/automacoes" data-rota="automacoes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Automações</a>
+    </nav>
+    <div class="lateral-fim">
+      <div id="infoAtual">—</div>
+    </div>
+  </aside>
+  <div>
+    <button class="botao-menu" id="btMenu" type="button" aria-label="Abrir menu"><svg class="logo" aria-hidden="true"><use href="#marca"/></svg>Clau Control Process</button>
+    <main id="conteudo" tabindex="-1"></main>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ---------- Dados: três arquivos abertos, lidos a cada visita ----------
+   dados.json (Receita, enviado do computador), nuvem.json (SEI-RJ, gravado na nuvem) e fluxos.json (processos de trabalho). */
+let DADOS=null;
+async function baixar(arq){const r=await fetch(arq+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error(arq+' ('+r.status+')');return r.json();}
+async function carregarNuvem(){
+  try{DADOS.nuvem=await baixar('nuvem.json');}catch(e){console.warn('nuvem.json',e);}
+  const fora=new Set((DADOS.nuvem?.removidos||[]).map(r=>r.id));
+  if(DADOS.eprocesso) DADOS.eprocesso.empresas=(DADOS.eprocesso.empresas||[]).filter(e=>!fora.has(e.id));
+  if(DADOS.sei) DADOS.sei.processos=(DADOS.sei.processos||[]).filter(s=>!fora.has(s.id));
+}
+
+/* ---------- Utilidades ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dataHora=s=>{const m=String(s||'').match(/(\d{2})\/(\d{2})\/(\d{4})\D+(\d{1,2}):(\d{2})/);return m?new Date(+m[3],+m[2]-1,+m[1],+m[4],+m[5]):dataBR(s);};
+const dataBR=s=>{const m=String(s||'').match(/(\d{2})\/(\d{2})\/(\d{4})/);return m?new Date(+m[3],+m[2]-1,+m[1]):null;};
+const hoje=()=>{const d=new Date();d.setHours(0,0,0,0);return d;};
+const dias=(a,b)=>Math.round((b-a)/864e5);
+const cnpjFmt=c=>String(c??'').replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/,'$1.$2.$3/$4-$5');
+const titulo=s=>String(s||'').toLowerCase().replace(/(^|\s|\/|-)(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()).replace(/\b(Da|De|Do|Das|Dos|E|Para)\b/g,w=>w.toLowerCase()).replace(/\b(Ltda|Sp|Rj|Drj|Carf|Rfb|Vr|Epp|Me|Eireli)\b/gi,w=>w.toUpperCase());
+function unidade(loc){
+  const s=String(loc||'').replace(/\s+/g,' ').trim();
+  let m=s.match(/^DJ\s+(?:CEGEP\s+)?(.+?)\s+([A-Z]{2})$/);
+  if(m) return {nome:'Delegacia de Julgamento',onde:titulo(m[1])+'/'+m[2]};
+  if(/CARF/i.test(s)) return {nome:'CARF · Conselho de Recursos',onde:''};
+  return {nome:titulo(s),onde:''};
+}
+function fase(atv){
+  const a=String(atv||'');
+  if(/Distribui/i.test(a)) return 'Aguardando distribuição a um julgador';
+  if(/Triagem/i.test(a)) return 'Em triagem e classificação';
+  if(/Julg|Relat|Pauta|Sess/i.test(a)) return 'Em julgamento';
+  if(/Ciência|Intima/i.test(a)) return 'Aguardando ciência';
+  return a||'—';
+}
+const partes=s=>String(s||'').split(' ; ').map(x=>x.trim());
+function intimacao(s){const [postagem,tipo,sitCiencia,dataCiencia,fim,sitManif]=partes(s);return {postagem,tipo,sitCiencia,dataCiencia,fim,sitManif};}
+function pendente(i){
+  const cienciaOk=/realizada/i.test(i.sitCiencia);
+  const manifOk=/realizada|não se aplica|nao se aplica/i.test(i.sitManif);
+  return !(cienciaOk&&manifOk);
+}
+function proximaRodada(cron){ // "m h dom mes dds" simples, em hora local
+  const [m,h,dom,,dds]=String(cron||'').split(' ');
+  const d=new Date();d.setSeconds(0,0);
+  for(let i=0;i<400*24*60;i+=1){
+    const t=new Date(d.getTime()+i*60000);
+    if(m!=='*'&&t.getMinutes()!=+m)continue;
+    if(h!=='*'&&t.getHours()!=+h){i+=59-t.getMinutes();continue;}
+    if(dom!=='*'&&t.getDate()!=+dom){i+=(23-t.getHours())*60+59-t.getMinutes();continue;}
+    if(dds!=='*'&&!String(dds).split(',').includes(String(t.getDay()))){i+=(23-t.getHours())*60+59-t.getMinutes();continue;}
+    if(t>new Date())return t;
+  }
+  return null;
+}
+const proxima=crons=>(Array.isArray(crons)?crons:[crons]).map(proximaRodada).filter(Boolean).sort((a,b)=>a-b)[0]||null;
+const quando=t=>t?t.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'})+' às '+t.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'—';
+
+/* ---------- Modelo ---------- */
+function processosTodos(){
+  const out=[];
+  for(const e of (DADOS.eprocesso?.empresas||[])){
+    const c=e.ultimaConsulta||{};
+    for(const p of (c.processos||[])){
+      const intim=(p.intim||[]).map(intimacao);
+      const pend=intim.filter(pendente);
+      const movs=(p.movs||[]).map(partes).map(([data,un,atv,diasNa])=>({data,un,atv,diasNa}));
+      out.push({empresa:e,consulta:c,p,intim,pend,movs,junt:(p.junt||[]).map(partes).map(([envio,sit,quando])=>({envio,sit,quando}))});
+    }
+  }
+  return out;
+}
+function intimacoesPendentesTodas(){
+  const r=[];
+  for(const e of (DADOS.eprocesso?.empresas||[])) for(const s of (e.ultimaConsulta?.intimacoesTodas||[])){
+    const [num,...resto]=partes(s);const i=intimacao(resto.join(' ; '));if(pendente(i))r.push({empresa:e,num,...i});
+  }
+  return r;
+}
+function seiTodos(){
+  const n=DADOS.nuvem||{}, fora=new Set((n.removidos||[]).map(r=>r.id));
+  const nuv=(n.monitores||[]).filter(m=>m.ativo!==false&&!fora.has(m.id)).map(m=>({...m,nuvem:true,ultimaConsulta:(n.estado||{})[m.id]||{},historico:(n.historico||{})[m.id]||[]}));
+  const nums=new Set(nuv.map(m=>String(m.processo).replace(/\D/g,'')));
+  const locais=(DADOS.sei?.processos||[]).filter(s=>!nums.has(String(s.processo).replace(/\D/g,'')));
+  return [...locais,...nuv].filter(s=>s.ultimaConsulta?.processo);
+}
+const REPO='consultc/hub-clau-control';
+const botaoRemover=(id,nome)=>`<button type="button" class="link-botao remover" data-remover="${esc(id)}" data-nome="${esc(nome)}">Parar de monitorar</button>`;
+function pedirRemocao(id,nome){
+  if(!confirm('Parar de monitorar '+nome+'?\n\nVai abrir o GitHub com o pedido pronto: clique em "Create" para confirmar. Em 1 a 2 minutos o robô tira o monitoramento e o painel atualiza. Só vale se você estiver logado na conta consultc.'))return;
+  const corpo='Pedido feito pelo botão "Parar de monitorar" do Clau Control Process. Clique em Create para confirmar.';
+  window.open(`https://github.com/${REPO}/issues/new?title=${encodeURIComponent('Remover monitoramento '+id)}&body=${encodeURIComponent(corpo)}`,'_blank','noopener');
+}
+const seiAlerta=s=>/ATENÇÃO|IMPORTANTE|FALHA/i.test((s.historico||[]).slice(-1)[0]?.resultado||'');
+const nomeUn=(s,sig)=>s.ultimaConsulta?.unidades?.[sig]||sig;
+/* Agenda das consultas SEI na nuvem (horário de Brasília). Mantida em sincronia com .github/workflows/sei-nuvem.yml */
+const SEI_CRONS={diario:['0 9 * * *','0 16 * * *'],semanal:['0 9 * * 1']};
+const SEI_TEXTO={diario:'Todo dia às 9h e às 16h',semanal:'Toda segunda às 9h'};
+const cronsSei=lista=>[...new Set(lista.map(s=>s.frequencia||'semanal'))].flatMap(f=>SEI_CRONS[f]||[]);
+const agendaSei=s=>s.agenda||SEI_TEXTO[s.frequencia]||'';
+
+/* ---------- Telas ---------- */
+const ICON={
+  doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>',
+  relogio:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  externo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>',
+  escudo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>',
+  lupa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+  info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>'
+};
+function saudacao(){const h=new Date().getHours();return h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';}
+function rodape(){return `<footer><svg class="logo" aria-hidden="true"><use href="#marca"/></svg>Clau Control Process</footer>`;}
+function historico(lista){
+  return `<details class="historico"><summary>Histórico de conferências (${lista.length})</summary><div class="cartao"><table><thead><tr><th style="width:170px">Quando</th><th>O que foi encontrado</th></tr></thead><tbody>
+    ${lista.slice().reverse().map(h=>`<tr><td>${esc(h.data)}</td><td>${esc(h.resultado)}</td></tr>`).join('')||'<tr><td colspan="2" class="vazio">Ainda sem conferências.</td></tr>'}
+  </tbody></table></div></details>`;
+}
+
+function atrasos(sei){ // consulta que passou do dia marcado: o painel avisa, em vez de parecer em dia
+  const out=[], velho=(s,lim)=>{const d=dataBR(s);const n=d?dias(d,hoje()):0;return n>=lim?n:0;};
+  const rf=(DADOS.eprocesso?.empresas||[]).map(e=>e.ultimaConsulta?.consultadoEm).filter(Boolean).sort((a,b)=>dataBR(a)-dataBR(b))[0];
+  let n=velho(rf,8);
+  if(n) out.push({t:'Consulta da Receita atrasada',d:`A última leitura é de ${esc(rf.slice(0,10))}, há ${n} dias. A rotina de segunda não rodou ou não conseguiu enviar: confira o computador do escritório.`});
+  for(const s of sei){
+    n=velho(s.ultimaConsulta?.consultadoEm,(s.frequencia||'semanal')==='diario'?2:8);
+    if(n) out.push({t:`Consulta do SEI-RJ atrasada · ${esc(s.processo)}`,d:`A última leitura é de ${esc(String(s.ultimaConsulta.consultadoEm).slice(0,10))}, há ${n} dias. Veja em <a href="#/rotinas">Rotinas</a> se o robô da nuvem rodou.`});
+  }
+  return out;
+}
+function lembretes(){ // prazos conhecidos: certificado usado na consulta e avisos com data marcada
+  const out=[], h=hoje(), visto=new Set();
+  for(const e of DADOS.eprocesso?.empresas||[]){
+    const v=dataBR(e.certificadoVence); if(!v||visto.has(e.certificadoVence)) continue;
+    visto.add(e.certificadoVence);
+    const n=dias(h,v);
+    if(n<0) out.push({ruim:true,t:'Certificado da consulta da Receita vencido',d:`Venceu em ${esc(e.certificadoVence)}. Sem o certificado novo instalado no computador do escritório, a rotina de segunda não entra no portal.`});
+    else if(n<=45) out.push({ruim:n<=15,t:`Certificado da consulta da Receita vence em ${esc(e.certificadoVence)}`,d:`${n===0?'Vence hoje':n===1?'Falta 1 dia':'Faltam '+n+' dias'}. Renove e instale o novo no computador do escritório antes dessa data, senão a rotina de segunda para de entrar no portal.`});
+  }
+  for(const a of DADOS.avisos||[]){
+    const de=dataBR(a.de), ate=dataBR(a.ate);
+    if((!de||h>=de)&&(!ate||h<=ate)) out.push({t:esc(a.titulo),d:esc(a.texto)});
+  }
+  return out;
+}
+const atualizadoEm=()=>[DADOS.nuvem?.atualizadoEm,DADOS.geradoEm].filter(Boolean).sort((a,b)=>dataHora(b)-dataHora(a))[0]?.replace(',','').slice(0,16)||'—';
+function resumoFluxos(){
+  if(!FLUXOS.length) return '';
+  const n=contar(FLUXOS);
+  return `<div class="secao"><div class="cab"><h2>Processos de trabalho</h2><a href="#/fluxos">Ver o mapa</a></div>
+    <a class="cartao resumo-fx" href="#/automacoes"><div><div class="n">${FLUXOS.length} processos em ${porArea().length} áreas</div><div class="d">O Claude executa ${n.claude} de ${n.total} atividades</div></div>
+      <div class="mp-auto">${barra(n)}<b>${n.pct}%</b></div></a></div>`;
+}
+
+function telaInicio(){
+  const procs=processosTodos(), sei=seiTodos(), pend=intimacoesPendentesTodas();
+  const prox=proxima([...(DADOS.automacoes||[]).filter(a=>a.ativa&&a.modulo!=='sei').map(a=>a.cron),...cronsSei(sei)]);
+  const atencao=[];
+  for(const x of pend){const f=dataBR(x.fim);const n=f?dias(hoje(),f):null;
+    atencao.push(`<div class="aviso ruim"><div><b>${esc(x.tipo)} pendente · ${esc(x.num)}</b><p>${esc(titulo(x.empresa.nome))}, postada em ${esc(String(x.postagem||'').slice(0,10))}${f?` · prazo até <b>${esc(x.fim)}</b> (${n>=0?'faltam '+n+' dias':'vencido há '+(-n)+' dias'})`:''}. Abra no e-CAC e decida a ciência.</p></div></div>`);}
+  for(const s of sei.filter(seiAlerta)){const ult=(s.historico||[]).slice(-1)[0];
+    atencao.push(`<div class="aviso ruim"><div><b>${esc(s.processo)} · SEI-RJ</b><p>${esc(ult?.resultado||'')}</p></div></div>`);}
+  for(const a of atrasos(sei)) atencao.push(`<div class="aviso ruim"><div><b>${a.t}</b><p>${a.d}</p></div></div>`);
+  for(const a of lembretes()) atencao.push(`<div class="aviso${a.ruim?' ruim':''}"><div><b>${a.t}</b><p>${a.d}</p></div></div>`);
+  const linhas=[
+    ...procs.map(x=>{const mov=x.movs[0];return {href:'#/processos',n:x.p.num,d:`Receita Federal · ${unidade(x.p.loc).nome} · ${mov?'última movimentação em '+mov.data:'sem movimentação'}`,pill:x.pend.length?'<span class="pilula ruim">Pendente</span>':'<span class="pilula ok">Em dia</span>'};}),
+    ...sei.map(s=>{const a=(s.ultimaConsulta.andamentos||[])[0];return {href:'#/sei',n:s.processo,d:`SEI-RJ · ${nomeUn(s,s.ultimaConsulta.unidadeAtual)}${a?' · desde '+a.dataHora.slice(0,10):''}`,pill:seiAlerta(s)?'<span class="pilula ruim">Novidade</span>':`<span class="pilula">${esc(agendaSei(s)||'Monitorado')}</span>`};})
+  ];
+  return `
+  <div class="topo"><div><h1>${saudacao()}</h1><div class="sub">${atencao.length?`${atencao.length} ${atencao.length>1?'itens pedem':'item pede'} sua atenção.`:'Nada pede sua atenção agora.'}</div></div>
+    <div class="selo">Atualizado em <b>${esc(atualizadoEm())}</b></div></div>
+  <div class="grade g3">
+    <div class="cartao kpi"><div class="rotulo">Processos monitorados</div><div class="valor">${procs.length+sei.length}</div><div class="legenda">${procs.length} na Receita · ${sei.length} no SEI-RJ</div></div>
+    <div class="cartao kpi ${pend.length?'alerta':''}"><div class="rotulo">Intimações pendentes</div><div class="valor">${pend.length}</div><div class="legenda">${pend.length?'exigem sua decisão':'nada esperando ciência'}</div></div>
+    <div class="cartao kpi"><div class="rotulo">Próxima conferência</div><div class="valor data">${prox?esc(prox.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'})):'—'}</div><div class="legenda">${prox?'às '+prox.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):''}</div></div>
+  </div>
+  ${atencao.length?`<div class="secao"><div class="cab"><h2>Precisa de atenção</h2></div><div class="lista">${atencao.join('')}</div></div>`:''}
+  <div class="secao"><div class="cab"><h2>Processos monitorados</h2><a href="#/rotinas">Ver rotinas</a></div>
+    <div class="linhas">${linhas.map(l=>`<a class="linha" href="${l.href}"><div><div class="n">${esc(l.n)}</div><div class="d">${esc(l.d)}</div></div>${l.pill}</a>`).join('')||'<div class="linha vazio">Nenhum processo monitorado.</div>'}</div></div>
+  ${resumoFluxos()}
+  ${rodape()}`;
+}
+
+let filtroProc='todos', buscaProc='';
+function telaProcessos(){
+  const lista=processosTodos();
+  const empresas=DADOS.eprocesso?.empresas||[];
+  return `
+  <div class="topo"><div><div class="rotulo">e-CAC · e-Processo</div><h1>Receita Federal</h1><div class="sub">Conferidos toda semana, só em leitura.</div></div>
+    <div class="selo">${empresas.length} empresa(s) · <b>${lista.length}</b> processo(s)</div></div>
+  ${lista.length>2?`<div class="ferramentas">
+    <div class="busca">${ICON.lupa}<input id="buscaProc" placeholder="Buscar por empresa ou número" value="${esc(buscaProc)}"></div>
+    <div class="filtros" role="group" aria-label="Filtrar">
+      ${[['todos','Todos'],['pend','Com pendência'],['ok','Em dia']].map(([k,t])=>`<button data-f="${k}" class="${filtroProc===k?'ativo':''}">${t}</button>`).join('')}
+    </div>
+  </div>`:''}
+  <div class="grade" id="listaProc">${lista.map(cartaoProcesso).join('')||'<div class="cartao vazio">Nenhum processo ativo nas empresas monitoradas.</div>'}</div>
+  ${empresas.map(e=>`<div class="secao"><div class="cab"><h2 style="font-size:17px">${esc(titulo(e.nome))}</h2><span class="selo">${esc(e.agenda||'')}${e.ultimaConsulta?.inativos!=null?' · '+esc(e.ultimaConsulta.inativos)+' processo(s) inativo(s) fora do monitoramento':''}</span></div>
+    ${historico(e.historico||[])}</div>`).join('')}
+  ${rodape()}`;
+}
+function cartaoProcesso(x){
+  const e=x.empresa, p=x.p, un=unidade(p.loc), mov=x.movs[0];
+  const pend=x.pend.length;
+  const chave=(e.nome+' '+(e.cnpj||'')+' '+cnpjFmt(e.cnpj)+' '+p.num).toLowerCase();
+  if(buscaProc && !chave.includes(buscaProc.toLowerCase())) return '';
+  if(filtroProc==='pend'&&!pend) return ''; if(filtroProc==='ok'&&pend) return '';
+  const id='p'+String(p.num).replace(/\D/g,'');
+  return `<article class="cartao processo" id="${id}">
+    <div class="cabeca">
+      <div><div class="num">${esc(p.num)}</div>
+        <div class="empresa">${esc(titulo(e.nome))}</div>
+        <div class="meta">${e.cnpj?'CNPJ '+esc(cnpjFmt(e.cnpj))+' · ':''}${esc(titulo(p.tipo))}${p.subtipo?' · '+esc(titulo(p.subtipo)):''} · protocolado em ${esc(p.protocolo||'—')}</div></div>
+      ${pend?`<span class="pilula ruim">${pend} intimação(ões) pendente(s)</span>`:'<span class="pilula ok">Em dia</span>'}
+    </div>
+    <div class="fatos">
+      <div><div class="rotulo">Onde está</div><div class="v">${esc(un.nome)}</div><div class="l">${esc(un.onde||p.loc)}</div></div>
+      <div><div class="rotulo">Fase</div><div class="v">${esc(fase(mov?.atv))}</div><div class="l">${esc(mov?.atv||'')}</div></div>
+      <div><div class="rotulo">Última movimentação</div><div class="v">${esc(mov?.data||'—')}</div><div class="l">${mov&&dataBR(mov.data)?dias(dataBR(mov.data),hoje())+' dias atrás':''}</div></div>
+    </div>
+    <div class="abas" role="tablist">
+      <button class="ativo" data-aba="mov" data-p="${id}">Movimentações<span class="n">${x.movs.length}</span></button>
+      <button data-aba="int" data-p="${id}">Intimações<span class="n">${x.intim.length}</span></button>
+      <button data-aba="jun" data-p="${id}">Juntadas<span class="n">${x.junt.length}</span></button>
+    </div>
+    <div class="painel rolagem" data-painel="mov">
+      <ol class="linha-tempo">${x.movs.map(m=>`<li><div class="d">${esc(m.data)}</div><div class="t">${esc(titulo(m.atv).replace(' - ',' · '))}</div><div class="x">${esc(unidade(m.un).nome)}${m.diasNa?` · ${esc(m.diasNa)} dia(s) nesta etapa`:''}</div></li>`).join('')||'<li class="vazio">Sem movimentações.</li>'}</ol>
+    </div>
+    <div class="painel oculto" data-painel="int">
+      ${x.intim.length?`<table><thead><tr><th>Postada</th><th>Tipo</th><th>Ciência</th><th>Prazo final</th><th>Resposta</th></tr></thead><tbody>
+      ${x.intim.map(i=>`<tr><td>${esc(i.postagem)}</td><td>${esc(i.tipo)}</td><td>${esc(i.sitCiencia)} ${i.dataCiencia&&i.dataCiencia!=='-'?'em '+esc(i.dataCiencia):''}</td><td>${esc(i.fim)}</td><td>${pendente(i)?'<span class="pilula ruim">Pendente</span>':'<span class="pilula ok">'+esc(titulo(i.sitManif))+'</span>'}</td></tr>`).join('')}
+      </tbody></table>`:'<div class="vazio">Nenhuma intimação ou comunicado.</div>'}
+    </div>
+    <div class="painel oculto" data-painel="jun">
+      ${x.junt.length?`<table><thead><tr><th>Enviada em</th><th>Situação</th><th>Data</th></tr></thead><tbody>
+      ${x.junt.map(j=>`<tr><td>${esc(j.envio)}</td><td>${esc(j.sit)}</td><td>${esc(j.quando)}</td></tr>`).join('')}
+      </tbody></table>`:'<div class="vazio">Nenhuma solicitação de juntada.</div>'}
+    </div>
+    <div class="rodape-cartao">
+      <span class="nota">Conferido em ${esc(x.consulta.consultadoEm||'—')}. Só lê listas: nenhuma intimação é aberta, para não contar como ciência.</span>
+      <a class="link-botao" href="https://eprocesso.cav.receita.fazenda.gov.br/eprocessocontribuinte/" target="_blank" rel="noopener">${ICON.externo}e-Processo</a>
+      ${botaoRemover(e.id,titulo(e.nome))}
+    </div>
+  </article>`;
+}
+
+function telaSei(){
+  const lista=seiTodos();
+  return `
+  <div class="topo"><div><div class="rotulo">Consulta pública · sem login</div><h1>SEI-RJ</h1><div class="sub">Conferidos na nuvem, mesmo com o computador desligado.</div></div>
+    <div class="selo"><b>${lista.length}</b> processo(s)</div></div>
+  <div class="grade">${lista.map(cartaoSei).join('')||'<div class="cartao vazio">Nenhum processo SEI monitorado ainda.</div>'}</div>
+  ${rodape()}`;
+}
+function cartaoSei(s){
+  const c=s.ultimaConsulta, ands=c.andamentos||[], docs=c.documentos||[], a=ands[0];
+  const id='s'+String(s.processo).replace(/\D/g,'');
+  const desde=a&&dataBR(a.dataHora)?dias(dataBR(a.dataHora),hoje()):null;
+  return `<article class="cartao processo" id="${id}">
+    <div class="cabeca">
+      <div><div class="num">${esc(s.processo)}</div>
+        <div class="empresa">${esc(titulo(s.empresa))}</div>
+        <div class="meta">${s.cnpj?'CNPJ '+esc(cnpjFmt(s.cnpj))+' · ':''}${esc(c.tipo||s.assunto||'')}${c.dataGeracao?' · gerado em '+esc(c.dataGeracao):''}</div></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">${agendaSei(s)?`<span class="pilula barro">${esc(agendaSei(s))}</span>`:''}${seiAlerta(s)?'<span class="pilula ruim">Novidade importante</span>':''}</div>
+    </div>
+    <div class="fatos">
+      <div><div class="rotulo">Onde está</div><div class="v">${esc(nomeUn(s,c.unidadeAtual))}</div><div class="l">${esc(c.unidadeAtual||'')}</div></div>
+      <div><div class="rotulo">Último andamento</div><div class="v">${esc(a?.descricao||'—')}</div><div class="l">${esc(a?.dataHora||'')}</div></div>
+      <div><div class="rotulo">Parado há</div><div class="v">${desde!=null?desde+' dias':'—'}</div><div class="l">${ands.length} andamentos · ${docs.length} documentos</div></div>
+    </div>
+    ${s.resumo?`<div class="resumo-caso"><b>Resumo.</b> ${esc(s.resumo)}</div>`:''}
+    <div class="abas" role="tablist">
+      <button class="ativo" data-aba="mov" data-p="${id}">Andamentos<span class="n">${ands.length}</span></button>
+      <button data-aba="doc" data-p="${id}">Documentos<span class="n">${docs.length}</span></button>
+      <button data-aba="his" data-p="${id}">Conferências<span class="n">${(s.historico||[]).length}</span></button>
+    </div>
+    <div class="painel rolagem" data-painel="mov">
+      <ol class="linha-tempo">${ands.map(m=>`<li><div class="d">${esc(m.dataHora)}</div><div class="t">${esc(m.descricao)}</div><div class="x">${esc(nomeUn(s,m.unidade))}</div></li>`).join('')||'<li class="vazio">Sem andamentos.</li>'}</ol>
+    </div>
+    <div class="painel rolagem oculto" data-painel="doc">
+      <table><thead><tr><th>Data</th><th>Documento</th><th>Número</th><th>Unidade</th></tr></thead><tbody>
+      ${docs.slice().reverse().map(d=>`<tr><td>${esc(d.data)}</td><td>${esc(d.tipo)}</td><td>${esc(d.numero)}</td><td>${esc(nomeUn(s,d.unidade))}</td></tr>`).join('')}
+      </tbody></table>
+    </div>
+    <div class="painel rolagem oculto" data-painel="his">
+      <table><thead><tr><th style="width:120px">Quando</th><th>O que foi encontrado</th></tr></thead><tbody>
+      ${(s.historico||[]).slice().reverse().map(h=>`<tr><td>${esc(h.data)}</td><td>${esc(h.resultado)}</td></tr>`).join('')||'<tr><td colspan="2" class="vazio">Ainda sem conferências.</td></tr>'}
+      </tbody></table>
+    </div>
+    <div class="rodape-cartao">
+      <span class="nota">${c.acessoRestrito?'Acesso restrito: a consulta pública mostra só listas. ':''}Conferido em ${esc(c.consultadoEm||'—')}. Só lê a página pública, sem dar ciência.</span>
+      ${s.link?`<a class="link-botao" href="${esc(s.link)}" target="_blank" rel="noopener noreferrer">${ICON.externo}Abrir no SEI</a>`:''}
+      ${s.id?botaoRemover(s.id,s.processo):''}
+    </div>
+  </article>`;
+}
+
+function telaRotinas(){
+  const sei=seiTodos();
+  const autos=(DADOS.automacoes||[]).filter(a=>a.modulo!=='sei');
+  const porFreq=f=>sei.filter(s=>(s.frequencia||'semanal')===f).map(s=>s.processo);
+  const rotinaSei={titulo:'Consulta SEI-RJ (nuvem)',ativa:true,
+    descricao:'Lê a consulta pública de cada processo, compara com a leitura anterior e avisa por e-mail (issue no GitHub) se entrou documento, andamento ou intimação.',
+    agenda:[porFreq('diario').length?'Todo dia 9h e 16h: '+porFreq('diario').join(', '):'',porFreq('semanal').length?'Segundas 9h: '+porFreq('semanal').join(', '):''].filter(Boolean).join(' · ')||'Nenhum processo na agenda',
+    ultima:DADOS.nuvem?.atualizadoEm?.slice(0,17), prox:proxima(cronsSei(sei)), onde:'Nuvem (GitHub)'};
+  const lista=[rotinaSei,...autos.map(a=>({titulo:a.titulo,ativa:a.ativa,descricao:a.descricao,agenda:a.agenda,ultima:a.ultimaExecucao,prox:a.ativa?proximaRodada(a.cron):null,onde:'App Claude no computador',modelo:a.modelo,cert:a.modulo==='processos'?(DADOS.eprocesso?.empresas||[]).map(e=>e.certificadoVence).filter(Boolean).sort((x,y)=>dataBR(x)-dataBR(y))[0]:null}))];
+  return `
+  <div class="topo"><div><h1>Rotinas</h1><div class="sub">O que confere os processos por você, e quando.</div></div>
+    <div class="selo"><b>${lista.filter(a=>a.ativa).length}</b> ativa(s)</div></div>
+  <div class="grade">${lista.map(a=>`
+    <div class="cartao rotina"><div><h3>${esc(a.titulo)}</h3><p>${esc(a.descricao||'')}</p>
+      <dl><div><dt>Quando</dt><dd>${esc(a.agenda||'—')}</dd></div>
+        <div><dt>Próxima</dt><dd>${a.ativa?esc(quando(a.prox)):'—'}</dd></div>
+        <div><dt>Última</dt><dd>${esc(a.ultima||'—')}</dd></div>
+        <div><dt>Onde roda</dt><dd>${esc(a.onde)}</dd></div>
+        ${a.cert?`<div><dt>Certificado</dt><dd>válido até ${esc(a.cert)}</dd></div>`:''}</dl></div>
+      <span class="pilula ${a.ativa?'ok':''}">${a.ativa?'Ativa':'Pausada'}</span></div>`).join('')}</div>
+  <div class="secao"><div class="cab"><h2>Como funciona</h2></div>
+    <div class="grade" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+      <div class="cartao"><h3 style="font-size:16px">Receita Federal</h3><ol class="passos">
+        <li>O app Claude do computador abre o Edge e entra no e-CAC com o certificado digital.</li>
+        <li>Troca para a procuração do CNPJ e lê a lista de processos, intimações e juntadas, sem abrir documentos.</li>
+        <li>Compara com a semana anterior e atualiza este painel.</li></ol>
+        <p class="nota" style="margin-top:8px">Só roda com o computador ligado. Se estiver desligado no horário, roda quando o app abrir.</p></div>
+      <div class="cartao"><h3 style="font-size:16px">SEI-RJ</h3><ol class="passos">
+        <li>A pesquisa do SEI tem captcha, mas o resultado gera um link direto que abre sem login.</li>
+        <li>Na nuvem, uma ponte em São Paulo lê esse link (o SEI bloqueia acessos de fora do Brasil).</li>
+        <li>Compara com a leitura anterior e avisa se houver novidade. Se o link expirar, a rotina avisa e basta colar um novo.</li></ol></div>
+      <div class="cartao"><h3 style="font-size:16px">Por que não abrir a intimação</h3>
+        <p class="nota" style="margin-top:6px">No processo administrativo, a ciência acontece quando o documento é aberto ou 15 dias depois de ficar disponível. Por isso o painel mostra só datas e situação, e a decisão de dar ciência fica com você.</p></div>
+    </div></div>
+  ${rodape()}`;
+}
+
+/* ---------- Processos: fluxos.json (feitos pela habilidade Blackbelt) ----------
+   O desenho sai do campo "fluxo" de cada processo; as setas são medidas na tela em ligarFluxo(). */
+let FLUXOS=[], AREAS=[];
+/* Interferência humana em cada atividade, da menor para a maior. Uma cor só, do escuro ao claro; o cinza é o que fica com a pessoa. */
+const NIVEIS=[
+  {id:'nenhuma',nome:'Nenhuma',curto:'Claude faz sozinho',txt:'O Claude faz do começo ao fim, sem ninguém no meio.',cor:'#7A3320',tinta:'#fff'},
+  {id:'baixa',nome:'Baixa',curto:'Claude faz, a pessoa libera',txt:'O Claude faz. A pessoa só libera o acesso, resolve o captcha ou entrega um documento.',cor:'#B85C3E',tinta:'#fff'},
+  {id:'media',nome:'Média',curto:'Claude faz, a pessoa aprova',txt:'O Claude faz. A pessoa confere e aprova antes de seguir.',cor:'#E39A7C',tinta:'#1F1E1C'},
+  {id:'alta',nome:'Alta',curto:'A pessoa faz ou decide',txt:'A pessoa faz ou decide. O Claude, no máximo, prepara o material.',cor:'#CFCBBD',tinta:'#1F1E1C'}];
+const nivelDe=e=>NIVEIS.find(v=>v.id===e.auto?.nivel);
+const atividades=p=>(p.fluxo||[]).filter(nivelDe);
+const nomeAtividade=e=>e.tipo==='paralelo'?e.ramos.map(r=>r.titulo).join(' + '):e.titulo;
+function contar(ps){ // automação = atividades que o Claude executa (tudo menos "alta") ÷ total
+  const n={nenhuma:0,baixa:0,media:0,alta:0};
+  for(const p of ps)for(const e of atividades(p))n[e.auto.nivel]++;
+  n.total=n.nenhuma+n.baixa+n.media+n.alta;n.claude=n.total-n.alta;n.pct=n.total?Math.round(100*n.claude/n.total):0;
+  return n;
+}
+const bolinha=v=>`<i class="ponto" style="background:${v.cor}"></i>`;
+function barra(n,alta){
+  if(!n.total) return '';
+  return `<div class="seg${alta?' seg-alta':''}" role="img" aria-label="Interferência humana: ${NIVEIS.map(v=>v.nome.toLowerCase()+' '+n[v.id]).join(', ')}">${NIVEIS.filter(v=>n[v.id]).map(v=>`<span style="flex:${n[v.id]} 1 0;background:${v.cor};color:${v.tinta}" title="Interferência ${v.nome.toLowerCase()}: ${n[v.id]} de ${n.total} atividades">${alta?n[v.id]:''}</span>`).join('')}</div>`;
+}
+const porArea=()=>[...AREAS,{id:'',nome:'Outros'}].map(a=>({...a,ps:FLUXOS.filter(p=>a.id?p.area===a.id:!AREAS.some(x=>x.id===p.area))})).filter(a=>a.ps.length);
+async function carregarFluxos(){
+  try{const d=await baixar('fluxos.json');FLUXOS=d.processos||[];AREAS=d.areas||[];}
+  catch(e){console.warn('fluxos.json',e);}
+}
+const LOSANGO='<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="50,1 99,50 50,99 1,50" fill="#FBEDE7" stroke="#D97757" stroke-width="1.3" vector-effect="non-scaling-stroke"/></svg>';
+function linhaFluxo(e){
+  const det=o=>{const d=[['Entrega',o.entrega],['Trava',o.trava]].filter(x=>x[1]);return d.length?`<dl>${d.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`:'';};
+  const nv=o=>{const v=nivelDe(o);return v?`<span class="nv" title="Interferência humana: ${v.nome.toLowerCase()}">${bolinha(v)}${v.curto}</span>`:'';};
+  const quem=o=>o.quem?`<div class="quem">${esc(o.quem)}${nv(o)}</div>`:'';
+  const linha=(des,txt,extra='')=>`<div class="fx-linha" ${extra}><div class="fx-des" aria-hidden="true">${des}</div><div class="fx-txt">${txt}</div></div>`;
+  const nome=t=>`<span class="fx-nome">${esc(t)}</span>`;
+  const losango=`<div class="fx-no losango" data-no>${LOSANGO}<span class="fx-longo">${esc(e.titulo)}</span><span class="fx-curto">?</span></div>`;
+  const ramos=(final)=>e.ramos.map((r,i)=>`<div class="fx-no ramo ${final?'final':''}" data-no><div>${final?`<span class="fx-curto num">${esc(r.titulo[0])}</span>`:`<span class="num">${esc(e.id)}${'ab'[i]}</span>`}<span class="fx-longo">${esc(r.titulo)}</span></div></div>`).join('');
+  const textos=()=>e.ramos.map(r=>`<p class="faz"><b>${esc(r.titulo)}.</b> ${esc(r.fazer)}</p>`).join('');
+  if(e.tipo==='inicio'||e.tipo==='fim') return linha(`<div class="fx-no ponta" data-no><span class="fx-longo">${esc(e.titulo)}</span></div>`,nome(e.titulo));
+  if(e.tipo==='passo') return linha(`<div class="fx-no passo" data-no><span class="num">${esc(e.id)}</span><span class="fx-longo">${esc(e.titulo)}</span></div>`,`${nome(e.titulo)}${quem(e)}<p class="faz">${esc(e.fazer)}</p>${det(e)}`,`data-id="${esc(e.id)}"`);
+  if(e.tipo==='paralelo') return linha(ramos(false),`${nome('Os dois ao mesmo tempo')}${quem(e)}${textos()}${det(e)}`,`data-id="${esc(e.id)}"`);
+  if(e.tipo==='decisao') return linha(losango,`${nome(e.titulo)}${quem(e)}<p class="faz">${esc(e.fazer)}</p>${det(e)}`,`data-volta="${esc(e.volta)}"`);
+  if(e.tipo==='escolha') return linha(losango,`${nome(e.titulo)}${quem(e)}${det(e)}`)+linha(ramos(true),textos());
+  return '';
+}
+function blocoFluxo(b){
+  if(b.tipo==='regra') return `<section class="cartao largo"><h2>${esc(b.titulo)}</h2><p>${esc(b.texto)}</p><div class="fx-formula">${esc(b.formula)}</div><p class="nota" style="margin:0">${esc(b.exemplo||'')}</p></section>`;
+  if(b.tipo==='tabela') return `<section class="cartao largo"><h2>${esc(b.titulo)}</h2><div class="rolar"><table><thead><tr>${b.colunas.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${b.linhas.map(l=>`<tr>${l.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`;
+  if(b.tipo==='lista') return `<section class="cartao"><h2>${esc(b.titulo)}</h2><dl>${b.itens.map(i=>`<dt>${esc(i.nome)}</dt><dd>${esc(i.texto)}</dd>`).join('')}</dl></section>`;
+  return '';
+}
+function medidoFluxo(p){ // só aparece quando já existe caso medido (habilidade Blackbelt, medir.py)
+  const m=p.medido; if(!m||!m.casos) return '';
+  const num=v=>String(v).replace('.',',');
+  return `<section class="cartao"><h2>Medido até agora</h2><dl>
+    <dt>Casos medidos</dt><dd>${esc(m.casos)}, de ${esc(m.de)} a ${esc(m.ate)}</dd>
+    <dt>Tempo típico</dt><dd>${m.dias==0?'entrega no mesmo dia do pedido':esc(num(m.dias))+(m.dias==1?' dia':' dias')+' do pedido à entrega'} (metade dos casos levou até isso)</dd>
+    <dt>Voltas</dt><dd>${esc(num(m.voltas))} por caso, em média, a um passo anterior</dd></dl>
+    ${m.casos<3?'<p class="nota" style="margin:0">Menos de 3 casos: ainda é cedo para tirar conclusão.</p>':''}</section>`;
+}
+function telaFluxo(p){
+  const n=contar([p]), area=AREAS.find(a=>a.id===p.area);
+  return `
+  <div class="fx-topo"><div class="trilha"><a href="#/fluxos">Mapa de processos</a>${area?`<span>/</span>${esc(area.nome)}`:''}</div><h1>${esc(p.titulo)}</h1><p>${esc(p.objetivo)}</p>
+    <button type="button" class="link-botao so-tela" id="btImprimir">Imprimir ou salvar em PDF</button></div>
+  <div class="fatos fx-fatos">
+    <div><div class="rotulo">Responsável</div><div class="v">${esc(p.dono)}</div></div>
+    <div><div class="rotulo">Começa quando</div><div class="v">${esc(p.comeca)}</div></div>
+    <div><div class="rotulo">Termina quando</div><div class="v">${esc(p.termina)}</div></div>
+  </div>
+  ${n.total?`<a class="cartao fx-auto" href="#/automacoes/${esc(p.id)}"><div><div class="rotulo">Automação</div><div class="v"><b>${n.pct}%</b> · o Claude executa ${n.claude} de ${n.total} atividades</div></div>
+    <div class="fx-auto-b">${barra(n)}<span>Ver como o Claude atua</span></div></a>`:''}
+  <div class="fx" id="fx">${p.fluxo.map(linhaFluxo).join('')}</div>
+  <div class="fx-blocos">${(p.blocos||[]).map(blocoFluxo).join('')}${medidoFluxo(p)}</div>
+  <div class="fx-rodape">${p.siglas?`<p>${esc(p.siglas)}</p>`:''}${p.fontes?`<p>${esc(p.fontes)}</p>`:''}<p>Versão ${esc(p.versao)}, de ${esc(p.atualizadoEm)}. ${esc(p.mudanca||'')}</p></div>
+  ${rodape()}`;
+}
+
+/* Mapa: um item só no menu; os processos ficam agrupados por área, com busca. */
+let buscaFluxo='';
+const semAcento=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function listaMapa(){
+  const q=semAcento(buscaFluxo.trim());
+  const cabe=p=>!q||semAcento([p.titulo,p.menu,p.objetivo,p.dono,...p.fluxo.map(e=>nomeAtividade(e)+' '+(e.quem||''))].join(' ')).includes(q);
+  return porArea().map(a=>({...a,ps:a.ps.filter(cabe)})).filter(a=>a.ps.length).map(a=>`<div class="secao"><div class="cab"><h2>${esc(a.nome)}</h2><span class="selo">${a.ps.length} processo${a.ps.length>1?'s':''}</span></div>
+    <div class="linhas">${a.ps.map(p=>{const n=contar([p]);return `<a class="linha mp" href="#/fluxo/${esc(p.id)}"><div><div class="n">${esc(p.titulo)}</div><div class="d">${esc(p.objetivo)}</div><div class="d mp-meta">${p.fluxo.filter(e=>e.id).length} passos · Responsável: ${esc(p.dono)}</div></div>
+      <div class="mp-auto" title="Automação: o Claude executa ${n.claude} de ${n.total} atividades">${barra(n)}<b>${n.pct}%</b></div></a>`;}).join('')}</div></div>`).join('')
+    ||'<div class="cartao vazio" style="margin-top:28px">Nenhum processo com esse texto.</div>';
+}
+function telaMapa(){
+  return `
+  <div class="topo"><div><h1>Mapa de processos</h1><div class="sub">Como o setor de Estratégia trabalha: fluxo desenhado, texto curto e o que o Claude faz em cada passo.</div></div>
+    <div class="selo"><b>${FLUXOS.length}</b> processos · ${porArea().length} áreas</div></div>
+  <div class="ferramentas"><div class="busca">${ICON.lupa}<input id="buscaFluxo" placeholder="Buscar por processo, passo ou responsável" value="${esc(buscaFluxo)}" aria-label="Buscar processo"></div></div>
+  <div class="mp-legenda">A barra mostra a interferência humana em cada processo: ${NIVEIS.map(v=>`<span>${bolinha(v)}${v.nome}</span>`).join('')}<a href="#/automacoes">Como é medido</a></div>
+  <div id="listaFluxos">${listaMapa()}</div>
+  ${rodape()}`;
+}
+
+/* Automações: o que o Claude faz hoje em cada atividade e quanto a pessoa interfere. */
+function telaAutomacoes(aberto){
+  const n=contar(FLUXOS);
+  const revisto=FLUXOS.map(p=>p.atualizadoEm).filter(Boolean).sort((a,b)=>dataBR(b)-dataBR(a))[0];
+  const linha=e=>{const v=nivelDe(e);return `<tr><td class="au-n">${e.id?esc(e.id):'<span title="Decisão">◆</span>'}</td><td><b>${esc(nomeAtividade(e))}</b><div class="au-q">${esc(e.quem)}</div></td><td data-l="Claude">${esc(e.auto.claude||'Não participa.')}</td><td data-l="Pessoa">${esc(e.auto.pessoa||'Nada.')}</td><td class="au-v"><span class="nv">${bolinha(v)}${v.nome}</span></td></tr>`;};
+  const cartao=p=>{const c=contar([p]);return `<details class="cartao au" id="au-${esc(p.id)}"${aberto===p.id?' open':''}>
+    <summary><div><div class="n">${esc(p.titulo)}</div><div class="d">O Claude executa ${c.claude} de ${c.total} atividades</div></div><div class="mp-auto">${barra(c)}<b>${c.pct}%</b></div></summary>
+    <div class="au-corpo">
+      <dl class="au-fatos"><div><dt>Quando o Claude entra</dt><dd>${esc(p.automacao?.quando||'—')}</dd></div><div><dt>Com o quê</dt><dd>${esc(p.automacao?.como||'—')}</dd></div></dl>
+      <div class="rolar"><table><thead><tr><th style="width:34px"></th><th style="width:24%">Atividade</th><th>O que o Claude faz</th><th>O que a pessoa faz</th><th style="width:150px">Interferência humana</th></tr></thead><tbody>${atividades(p).map(linha).join('')}</tbody></table></div>
+      <a class="link-botao" href="#/fluxo/${esc(p.id)}">Abrir o processo desenhado</a>
+    </div></details>`;};
+  return `
+  <div class="topo"><div><h1>Automações</h1><div class="sub">Como o Claude atua hoje em cada processo do setor de Estratégia.</div></div>
+    <div class="selo">${revisto?`Processos revistos em <b>${esc(revisto)}</b>`:''}</div></div>
+  <div class="grade g3">
+    <div class="cartao kpi"><div class="rotulo">Automação do setor</div><div class="valor">${n.pct}%</div><div class="legenda">o Claude executa ${n.claude} de ${n.total} atividades</div></div>
+    <div class="cartao kpi"><div class="rotulo">Sem ninguém no meio</div><div class="valor">${n.nenhuma}</div><div class="legenda">atividades que o Claude faz do começo ao fim</div></div>
+    <div class="cartao kpi"><div class="rotulo">Ficam com a pessoa</div><div class="valor">${n.alta}</div><div class="legenda">reunião, decisão e confirmação em portal</div></div>
+  </div>
+  <div class="secao"><div class="cab"><h2>Interferência humana no setor</h2><span class="selo">${n.total} atividades em ${FLUXOS.length} processos</span></div>
+    <div class="cartao">${barra(n,true)}
+      <dl class="au-legenda">${NIVEIS.map(v=>`<div><dt>${bolinha(v)}${v.nome}<span>${n[v.id]}</span></dt><dd>${v.txt}</dd></div>`).join('')}</dl>
+      <p class="au-nota"><b>Como é medido.</b> Cada passo e cada decisão do fluxo conta como uma atividade. A automação é a parte das atividades que o Claude executa, com ou sem conferência da pessoa. A conta é por atividade, não por hora de trabalho.</p></div></div>
+  ${porArea().map(a=>{const c=contar(a.ps);return `<div class="secao"><div class="cab"><h2>${esc(a.nome)}</h2><span class="selo"><b>${c.pct}%</b> · ${c.claude} de ${c.total} atividades</span></div><div class="grade">${a.ps.map(cartao).join('')}</div></div>`;}).join('')}
+  <div class="secao"><div class="aviso"><div><b>O que roda sozinho em horário marcado</b><p>As consultas agendadas da Receita e do SEI-RJ, com a última rodada e a próxima, estão em <a href="#/rotinas">Rotinas</a>.</p></div></div></div>
+  ${rodape()}`;
+}
+let OBS_FX=null, DESENHO_FX=null;
+function ligarFluxo(){
+  OBS_FX?.disconnect(); DESENHO_FX=null;
+  const fx=$('#fx'); if(!fx) return;
+  const desenho=()=>{
+    const o=fx.getBoundingClientRect(), bx=fx.clientLeft, by=fx.clientTop;
+    const niveis=[...fx.querySelectorAll('.fx-linha')].map(l=>({l,nos:[...l.querySelectorAll('[data-no]')].map(n=>{const r=n.getBoundingClientRect();return {x:r.left-o.left-bx,y:r.top-o.top-by,w:r.width,h:r.height,cx:r.left-o.left-bx+r.width/2,b:r.bottom-o.top-by};})}));
+    const cel=matchMedia('(max-width:720px)').matches, f=n=>Math.round(n*2)/2;
+    const seta=(d,c,m)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#${m})"/>`;
+    const CINZA='#9A968C', BARRO='#B85C3E'; let s='';
+    for(let i=0;i<niveis.length-1;i++){
+      const A=niveis[i].nos,B=niveis[i+1].nos;
+      for(const a of A)for(const b of B){
+        const y=A.length>1?a.b+(cel?9:15):b.y-(cel?14:18);
+        s+=seta(Math.abs(a.cx-b.cx)<1.5?`M${f(a.cx)} ${f(a.b)}V${f(b.y-2)}`:`M${f(a.cx)} ${f(a.b)}V${f(y)}H${f(b.cx)}V${f(b.y-2)}`,CINZA,'fxCinza');
+      }
+    }
+    const faixas=[];
+    niveis.forEach((n,i)=>{
+      const v=n.l.dataset.volta; if(!v) return;
+      const j=niveis.findIndex(k=>k.l.dataset.id===v); if(j<0) return;
+      const nivel=faixas.filter(([a,b])=>a<i&&j<b).length; faixas.push([j,i]);
+      const d=n.nos[0],t=niveis[j].nos[0],x=(cel?9:22)-nivel*(cel?5:9),y=d.y+d.h/2,yt=t.y+t.h/2;
+      s+=seta(`M${f(d.x)} ${f(y)}H${x}V${f(yt)}H${f(t.x-2)}`,BARRO,'fxBarro');
+      s+=`<text x="${f((x+d.x)/2)}" y="${f(y-6)}" text-anchor="middle" font-size="${cel?10.5:12}" font-weight="600" fill="${BARRO}">Não</text>`;
+      s+=`<text x="${f(d.cx+7)}" y="${f(d.b+(cel?12:14))}" font-size="${cel?10.5:12}" font-weight="600" fill="#6E6B63">Sim</text>`;
+    });
+    const ponta=(id,c)=>`<marker id="${id}" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 .6 7 4 0 7.4z" fill="${c}"/></marker>`;
+    const defs=`<defs>${ponta('fxCinza',CINZA)}${ponta('fxBarro',BARRO)}</defs>`;
+    // cada linha recebe uma cópia do desenho inteiro, cortada no próprio tamanho: a seta anda junto com o passo
+    for(const n of niveis){
+      const r=n.l.getBoundingClientRect();
+      let g=n.l.querySelector(':scope>svg.fx-setas');
+      if(!g){g=document.createElementNS('http://www.w3.org/2000/svg','svg');g.setAttribute('class','fx-setas');g.setAttribute('aria-hidden','true');n.l.appendChild(g);}
+      g.innerHTML=`${defs}<g transform="translate(${(o.left+bx-r.left).toFixed(2)} ${(o.top+by-r.top).toFixed(2)})">${s}</g>`;
+    }
+  };
+  DESENHO_FX=desenho;
+  desenho();
+  OBS_FX=new ResizeObserver(desenho); OBS_FX.observe(fx);
+  document.fonts?.ready.then(()=>fx.isConnected&&desenho());
+}
+
+addEventListener('beforeprint',()=>{
+  document.body.classList.add('imprimindo');
+  document.body.classList.toggle('sem-setas',innerWidth<=860); // em tela estreita o papel sai em outro formato: melhor sem setas que com seta torta
+  document.querySelectorAll('details.au:not([open])').forEach(d=>{d.open=true;d.dataset.abriu='1';}); // no papel, Automações sai com tudo aberto
+  DESENHO_FX?.();
+});
+addEventListener('afterprint',()=>{
+  document.body.classList.remove('imprimindo','sem-setas');
+  document.querySelectorAll('details.au[data-abriu]').forEach(d=>{d.open=false;delete d.dataset.abriu;});
+  DESENHO_FX?.();
+});
+
+const ROTAS={inicio:telaInicio,processos:telaProcessos,sei:telaSei,rotinas:telaRotinas,fluxos:telaMapa,'como-funciona':telaRotinas};
+const NOMES={inicio:'Início',processos:'Receita Federal',sei:'SEI-RJ',rotinas:'Rotinas',fluxos:'Mapa de processos',automacoes:'Automações'};
+function desenhar(){
+  const r=(location.hash.replace(/^#\/?/,'')||'inicio'), [base,arg]=r.split('/');
+  const fluxo=base==='fluxo'?FLUXOS.find(p=>p.id===arg):null;
+  let f=telaInicio, ativa='inicio';
+  if(fluxo){f=()=>telaFluxo(fluxo);ativa='fluxos';}
+  else if(base==='automacoes'){f=()=>telaAutomacoes(arg);ativa='automacoes';}
+  else if(ROTAS[r]){f=ROTAS[r];ativa=r==='como-funciona'?'rotinas':r;}
+  $('#conteudo').innerHTML=f();
+  document.title=(fluxo?fluxo.titulo:NOMES[ativa])+' · Clau Control';
+  document.querySelectorAll('aside nav a').forEach(a=>a.classList.toggle('ativo',a.dataset.rota===ativa));
+  document.body.classList.remove('menu-aberto');
+  ligar();
+  ligarFluxo();
+  const alvo=base==='automacoes'&&arg?document.getElementById('au-'+arg):null;
+  if(alvo) alvo.scrollIntoView({block:'start'}); else window.scrollTo(0,0);
+}
+function ligar(){
+  const bi=$('#btImprimir'); if(bi) bi.onclick=()=>window.print();
+  const bf=$('#buscaFluxo');
+  if(bf) bf.addEventListener('input',()=>{buscaFluxo=bf.value;$('#listaFluxos').innerHTML=listaMapa();});
+  const b=$('#buscaProc');
+  if(b) b.addEventListener('input',()=>{buscaProc=b.value;$('#listaProc').innerHTML=processosTodos().map(cartaoProcesso).join('')||'<div class="cartao vazio">Nada encontrado.</div>';ligarAbas();});
+  document.querySelectorAll('.filtros button').forEach(bt=>bt.addEventListener('click',()=>{filtroProc=bt.dataset.f;desenhar();}));
+  document.querySelectorAll('[data-remover]').forEach(bt=>bt.onclick=()=>pedirRemocao(bt.dataset.remover,bt.dataset.nome));
+  ligarAbas();
+}
+function ligarAbas(){
+  document.querySelectorAll('.abas button').forEach(bt=>bt.onclick=()=>{
+    const art=document.getElementById(bt.dataset.p);
+    art.querySelectorAll('.abas button').forEach(x=>x.classList.toggle('ativo',x===bt));
+    art.querySelectorAll('[data-painel]').forEach(pn=>pn.classList.toggle('oculto',pn.dataset.painel!==bt.dataset.aba));
+  });
+}
+async function entrarNoApp(){
+  await Promise.all([carregarNuvem(),carregarFluxos()]);
+  $('#entrada').classList.add('oculto');$('#app').classList.remove('oculto');
+  const pend=intimacoesPendentesTodas().length;const ct=$('#ctPend');
+  if(pend){ct.textContent=pend;ct.classList.remove('oculto');}
+  $('#infoAtual').innerHTML='Dados de <b>'+esc(atualizadoEm())+'</b>';
+  desenhar();
+}
+window.addEventListener('hashchange',()=>DADOS&&desenhar());
+$('#btMenu').addEventListener('click',()=>document.body.classList.toggle('menu-aberto'));
+$('#btTentar').addEventListener('click',()=>location.reload());
+(async()=>{try{DADOS=await baixar('dados.json');await entrarNoApp();}catch(e){console.error(e);DADOS=null;$('#app').classList.add('oculto');$('#entrada').classList.remove('oculto');}})();
+</script>
+</body>
+</html>

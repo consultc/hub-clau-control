@@ -1,0 +1,104 @@
+{
+ "geradoEm": "18/12/2026 15:17",
+ "eprocesso": {
+  "empresas": [
+   {
+    "id": "ep01",
+    "nome": "Empresa 1",
+    "agenda": "Toda segunda, 17:30",
+    "ultimaConsulta": {
+     "consultadoEm": "14/12/2026, 17:38:17",
+     "ativos": 1,
+     "inativos": 6,
+     "intimacoesTodas": [
+      "12154.762683/2024-01 ; 16/04/2026 16:22:20 ; Intimação ; Realizada ; 16/04/2026 ; 19/05/2026 ; REALIZADA",
+      "12154.761054/2024-56 ; 13/05/2025 14:34:32 ; Comunicado ; Realizada ; 14/05/2025 ; - ; NÃO SE APLICA"
+     ],
+     "processos": [
+      {
+       "num": "12154.762683/2024-01",
+       "loc": "DJ CEGEP RIBEIRAO PRETO SP",
+       "hist": 71,
+       "ult": [
+        "23/11/2026 12:38:02 Movimentar Processo",
+        "23/11/2026 12:38:02 SP-RPO-COCAJ-CEGEP-DRJR / Gestao dos Recursos Voluntarios para DRJ-R / Tratar CONTENCIOSO "
+       ],
+       "intim": [
+        "16/04/2026 16:22:20 ; Intimação ; Realizada ; 16/04/2026 ; 19/05/2026 ; REALIZADA"
+       ],
+       "junt": [
+        "14/05/2026 11:01:54 ; Documentos Juntados ao Processo ; 25/05/2026 10:55:33",
+        "04/06/2025 16:11:56 ; Documentos Juntados ao Processo ; 04/06/2025 18:26:22"
+       ],
+       "tipo": "OUTROS TRIBUTÁRIO",
+       "subtipo": "SIMPLES NACIONAL",
+       "grupo": "PROCESSO TRIBUTÁRIO",
+       "protocolo": "09/10/2024",
+       "movs": [
+        "23/11/2026 ; DJ CEGEP RIBEIRAO PRETO SP ; Tratar CONTENCIOSO - Distribuição ; 21",
+        "23/11/2026 ; DJ CEGEP RIBEIRAO PRETO SP ; Examinar CONTENCIOSO - Distribuição ; ",
+        "09/11/2026 ; DJ CEGEP RIBEIRAO PRETO SP ; Verificar CONTENCIOSO - Distribuição ; 14",
+        "12/08/2026 ; DJ CEGEP RIBEIRAO PRETO SP ; Verificar CONTENCIOSO - Distribuição ; 89",
+        "10/08/2026 ; DJ CEGEP RIBEIRAO PRETO SP ; Verificar CONTENCIOSO - Distribuição ; 2",
+        "10/08/2026 ; DJ CEGEP RIBEIRAO PRETO SP ; Examinar CONTENCIOSO - Triagem e Classificação ; ",
+        "03/08/2026 ; DJ CEGEP RIBEIRAO PRETO SP ; Analisar CONTENCIOSO - Recurso Voluntário - Triagem e Classificação ; 7",
+        "25/05/2026 ; DJ CEGEP RIBEIRAO PRETO SP ; Analisar CONTENCIOSO - Recurso Voluntário - Triagem e Classificação ; 70"
+       ]
+      }
+     ]
+    },
+    "historico": [
+     {
+      "data": "03/12/2026",
+      "resultado": "Base inicial. Processo 12154.762683/2024-01 (recurso voluntário, Simples Nacional) na DJ CEGEP Ribeirão Preto/SP, \"Tratar — Contencioso / Distribuição\" desde 23/11/2026; 71 movimentações. Última intimação 16/04/2026, respondida (juntada 14/05/2026, juntada aceita 25/05/2026). Nada pendente."
+     },
+     {
+      "data": "03/12/2026 (09:19, 1ª execução automática)",
+      "resultado": "Sem novidades. Mesmo quadro da base: 1 processo ativo e 6 inativos; 12154.762683/2024-01 segue na DJ CEGEP Ribeirão Preto/SP, 71 movimentações, última em 23/11/2026; nenhuma intimação ou juntada nova, nada pendente. Login automático pelo Edge funcionou (precisou abrir o Edge e trocar o perfil). Aviso do e-CAC: a partir de fevereiro de 2027 a entrada passa a ser só pelo portal Serviços da Receita Federal."
+     },
+     {
+      "data": "08/12/2026",
+      "resultado": "FALHOU — consulta não feita. O Edge do Natan (82256984) não se conectou ao Claude mesmo depois de abrir o Edge pelo PowerShell; só apareciam navegadores de outro PC (19c9f9cb e 3288cd04), que não podem ser usados. Nada foi aberto no e-CAC. Dados da semana anterior (03/12) seguem valendo."
+     },
+     {
+      "data": "14/12/2026",
+      "resultado": "Sem novidades. 12154.762683/2024-01 segue na DJ CEGEP Ribeirão Preto/SP em \"Tratar — Contencioso / Distribuição\" desde 23/11/2026 (21 dias parado), 71 movimentações; 1 ativo e 6 inativos; nenhuma intimação ou juntada nova, nada pendente. Edge precisou ser reaberto para conectar. Hub NÃO publicado: publicar.py dá erro (KeyError 'salt') porque em 14/12 o Hub passou a gravar nuvem.json sem cifra (PR #4, novo visual); rodar o publicar.py antigo voltaria o visual velho da pasta fonte. Precisa atualizar o publicar.py e a pasta fonte."
+     }
+    ],
+    "certificadoVence": "23/02/2027"
+   }
+  ]
+ },
+ "sei": {
+  "processos": []
+ },
+ "automacoes": [
+  {
+   "titulo": "Monitoramento e-Processo RFB",
+   "descricao": "Entra no e-CAC pelo Edge com o certificado digital do escritório, troca para a procuração e confere processos, movimentações, intimações e juntadas sem abrir nenhum documento. Avisa no computador e atualiza este painel.",
+   "agenda": "Toda segunda às 17:30",
+   "cron": "30 17 * * 1",
+   "modelo": "Claude Opus 5.5",
+   "ativa": true,
+   "modulo": "processos",
+   "ultimaExecucao": "14/12/2026, 17:38"
+  },
+  {
+   "titulo": "Monitoramento SEI-RJ (nuvem)",
+   "descricao": "Roda na nuvem, mesmo com o PC desligado: o robô do GitHub busca a consulta pública de cada processo SEI-RJ por uma ponte no Google Cloud em São Paulo (o SEI só responde a acessos do Brasil), compara com a leitura anterior, grava neste painel e abre um aviso no GitHub (e-mail/app) quando há novidade, sem dados do processo no aviso.",
+   "agenda": "Toda segunda às 9h",
+   "cron": "0 9 * * 1",
+   "modelo": "Sem IA (GitHub Actions + Google Cloud)",
+   "ativa": true,
+   "modulo": "sei"
+  }
+ ],
+ "avisos": [
+  {
+   "de": "18/01/2027",
+   "ate": "31/03/2027",
+   "titulo": "A Receita muda de portal em fevereiro de 2027",
+   "texto": "O e-CAC dá lugar ao portal novo de serviços. A consulta de segunda pode parar de entrar: se aparecer aqui \"Consulta da Receita atrasada\", a rotina precisa ser refeita para o portal novo."
+  }
+ ]
+}

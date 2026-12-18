@@ -1,0 +1,366 @@
+{
+ "monitores": [
+  {
+   "id": "sei01",
+   "processo": "SEI-040006/035808/2026",
+   "empresa": "VR PRINT PIONEIRA EVANGELICA COMERCIO E CONFECCAO LTDA - EPP",
+   "cnpj": "04231085000170",
+   "assunto": "ICMS: Auto de Infração",
+   "orgao": "SEFAZ-RJ (SEI-RJ, consulta pública)",
+   "link": "https://sei.rj.gov.br/sei/modulos/pesquisa/md_pesq_processo_exibir.php?rhvLNMLonhi2QStBSsTZGiGoQmCrLQaX2XhbnBMJ8pkwCR3ymzAH-pH3jSIrZ5qWOweyB9pzdjQy283MIK0o53cBureRQaSCV4yzVZ0Y8S5UWiNSMi4wySQwnFQA69IV",
+   "dias": [
+    1
+   ],
+   "agenda": "Toda segunda às 9h",
+   "resumo": "Auto de infração de ICMS lavrado em 12/08/2026 pelo Posto de Controle Fiscal de Morro do Coco (mercadoria em trânsito), com dois autos anexados em 21/09. A intimação eletrônica foi expedida em 21/09 e deu-se por cumprida em 01/10 pelo prazo tácito. Em 06/10 entraram DARJ, comprovante de taxa e recibo de protocolo, o que indica defesa protocolada. Desde 16/10/2026 o processo aguarda distribuição a um julgador na Junta de Revisão Fiscal (1ª instância da SEFAZ-RJ).",
+   "ativo": true,
+   "criadoEm": "03/12/2026",
+   "frequencia": "semanal"
+  }
+ ],
+ "estado": {
+  "sei01": {
+   "consultadoEm": "14/12/2026, 11:49:54",
+   "processo": "SEI-040006/035808/2026",
+   "tipo": "ICMS: Auto de Infração",
+   "dataGeracao": "12/08/2026",
+   "interessados": "03.695838-7",
+   "acessoRestrito": true,
+   "unidadeAtual": "SEFAZ/JULG21_JRF",
+   "unidades": {
+    "SEFAZ/POSTCF02": "Posto de Controle Fiscal de Morro do Coco",
+    "SEFAZ/CARTP02": "Unidade de Cartório do POSTCF02",
+    "SEFAZ/TRI08_JRF": "Responsável 08 pela triagem da Junta de Revisão Fiscal",
+    "SEFAZ/T01_JRF": "Turma 01 da Junta de Revisão Fiscal",
+    "SEFAZ/JULG21_JRF": "Auditor Tributário 21 da Junta de Revisão Fiscal",
+    "SEFAZ/DIST_JRF": "Setor de distribuição da Junta de Revisão Fiscal",
+    "SEFAZ/TRI_JRF": "Setor de triagem da Junta de Revisão Fiscal",
+    "SEFAZ/JRF": "Junta de Revisão Fiscal",
+    "SEFAZ/COOCCT": "Coordenadoria de Controle de Crédito Tributário",
+    "SEFAZ/AUDR63.01": "Auditoria-Fiscal Regional - Médio Vale do Paraíba 63.01"
+   },
+   "documentos": [
+    {
+     "numero": "138910655",
+     "tipo": "Auto de infração na lavratura 03.695838-7",
+     "data": "12/08/2026",
+     "inclusao": "12/08/2026",
+     "unidade": "SEFAZ/POSTCF02"
+    },
+    {
+     "numero": "138910656",
+     "tipo": "Anexo CNPJ",
+     "data": "12/08/2026",
+     "inclusao": "12/08/2026",
+     "unidade": "SEFAZ/POSTCF02"
+    },
+    {
+     "numero": "138910657",
+     "tipo": "Anexo Cálculo do Imposto",
+     "data": "12/08/2026",
+     "inclusao": "12/08/2026",
+     "unidade": "SEFAZ/POSTCF02"
+    },
+    {
+     "numero": "138911272",
+     "tipo": "Anexo passagens",
+     "data": "12/08/2026",
+     "inclusao": "12/08/2026",
+     "unidade": "SEFAZ/POSTCF02"
+    },
+    {
+     "numero": "SEI-040006/041550/2026",
+     "tipo": "ICMS: Auto de Infração",
+     "data": "21/09/2026",
+     "inclusao": "21/09/2026",
+     "unidade": "SEFAZ/POSTCF02"
+    },
+    {
+     "numero": "SEI-040006/041558/2026",
+     "tipo": "ICMS: Auto de Infração",
+     "data": "21/09/2026",
+     "inclusao": "21/09/2026",
+     "unidade": "SEFAZ/POSTCF02"
+    },
+    {
+     "numero": "142048323",
+     "tipo": "Despacho de Encaminhamento de Processo",
+     "data": "21/09/2026",
+     "inclusao": "21/09/2026",
+     "unidade": "SEFAZ/POSTCF02"
+    },
+    {
+     "numero": "143010204",
+     "tipo": "Certidão de Intimação Cumprida",
+     "data": "01/10/2026",
+     "inclusao": "01/10/2026",
+     "unidade": "SEFAZ/POSTCF02"
+    },
+    {
+     "numero": "143116580",
+     "tipo": "E-mail",
+     "data": "02/10/2026",
+     "inclusao": "02/10/2026",
+     "unidade": "SEFAZ/POSTCF02"
+    },
+    {
+     "numero": "143284063",
+     "tipo": "DARJ",
+     "data": "06/10/2026",
+     "inclusao": "06/10/2026",
+     "unidade": "SEFAZ/POSTCF02"
+    },
+    {
+     "numero": "143284064",
+     "tipo": "Comprovante de Pagamento Taxa",
+     "data": "06/10/2026",
+     "inclusao": "06/10/2026",
+     "unidade": "SEFAZ/POSTCF02"
+    },
+    {
+     "numero": "143284065",
+     "tipo": "Comprovante",
+     "data": "06/10/2026",
+     "inclusao": "06/10/2026",
+     "unidade": "SEFAZ/POSTCF02"
+    },
+    {
+     "numero": "143284066",
+     "tipo": "Recibo Eletrônico de Protocolo",
+     "data": "06/10/2026",
+     "inclusao": "06/10/2026",
+     "unidade": "SEFAZ/POSTCF02"
+    },
+    {
+     "numero": "143333945",
+     "tipo": "Despacho de Encaminhamento de Processo",
+     "data": "06/10/2026",
+     "inclusao": "06/10/2026",
+     "unidade": "SEFAZ/CARTP02"
+    },
+    {
+     "numero": "143637634",
+     "tipo": "Despacho de Encaminhamento de Processo",
+     "data": "08/10/2026",
+     "inclusao": "08/10/2026",
+     "unidade": "SEFAZ/TRI08_JRF"
+    },
+    {
+     "numero": "148287378",
+     "tipo": "Despacho de Encaminhamento de Processo",
+     "data": "07/12/2026",
+     "inclusao": "07/12/2026",
+     "unidade": "SEFAZ/T01_JRF"
+    }
+   ],
+   "andamentos": [
+    {
+     "dataHora": "07/12/2026 12:49",
+     "unidade": "SEFAZ/JULG21_JRF",
+     "descricao": "Processo remetido pela unidade SEFAZ/T01_JRF"
+    },
+    {
+     "dataHora": "07/12/2026 12:48",
+     "unidade": "SEFAZ/T01_JRF",
+     "descricao": "Processo recebido na unidade"
+    },
+    {
+     "dataHora": "04/12/2026 11:17",
+     "unidade": "SEFAZ/T01_JRF",
+     "descricao": "Processo remetido pela unidade SEFAZ/DIST_JRF"
+    },
+    {
+     "dataHora": "16/10/2026 17:30",
+     "unidade": "SEFAZ/DIST_JRF",
+     "descricao": "Processo recebido na unidade"
+    },
+    {
+     "dataHora": "08/10/2026 16:48",
+     "unidade": "SEFAZ/DIST_JRF",
+     "descricao": "Processo remetido pela unidade SEFAZ/TRI08_JRF"
+    },
+    {
+     "dataHora": "08/10/2026 16:25",
+     "unidade": "SEFAZ/TRI08_JRF",
+     "descricao": "Processo recebido na unidade"
+    },
+    {
+     "dataHora": "08/10/2026 13:44",
+     "unidade": "SEFAZ/TRI08_JRF",
+     "descricao": "Processo remetido pela unidade SEFAZ/TRI_JRF"
+    },
+    {
+     "dataHora": "08/10/2026 13:44",
+     "unidade": "SEFAZ/TRI_JRF",
+     "descricao": "Processo recebido na unidade"
+    },
+    {
+     "dataHora": "07/10/2026 10:46",
+     "unidade": "SEFAZ/TRI_JRF",
+     "descricao": "Processo remetido pela unidade SEFAZ/JRF"
+    },
+    {
+     "dataHora": "07/10/2026 10:45",
+     "unidade": "SEFAZ/JRF",
+     "descricao": "Processo recebido na unidade"
+    },
+    {
+     "dataHora": "06/10/2026 13:58",
+     "unidade": "SEFAZ/JRF",
+     "descricao": "Processo remetido pela unidade SEFAZ/CARTP02"
+    },
+    {
+     "dataHora": "06/10/2026 13:43",
+     "unidade": "SEFAZ/POSTCF02",
+     "descricao": "Conclusão do processo na unidade"
+    },
+    {
+     "dataHora": "06/10/2026 13:42",
+     "unidade": "SEFAZ/POSTCF02",
+     "descricao": "Processo recebido na unidade"
+    },
+    {
+     "dataHora": "06/10/2026 09:53",
+     "unidade": "SEFAZ/POSTCF02",
+     "descricao": "Processo remetido pela unidade SEFAZ/POSTCF02"
+    },
+    {
+     "dataHora": "06/10/2026 09:53",
+     "unidade": "SEFAZ/POSTCF02",
+     "descricao": "Reabertura do processo na unidade"
+    },
+    {
+     "dataHora": "02/10/2026 18:51",
+     "unidade": "SEFAZ/POSTCF02",
+     "descricao": "Conclusão do processo na unidade"
+    },
+    {
+     "dataHora": "02/10/2026 18:49",
+     "unidade": "SEFAZ/POSTCF02",
+     "descricao": "Processo recebido na unidade"
+    },
+    {
+     "dataHora": "01/10/2026 23:01",
+     "unidade": "SEFAZ/POSTCF02",
+     "descricao": "Processo remetido pela unidade SEFAZ/POSTCF02"
+    },
+    {
+     "dataHora": "01/10/2026 23:01",
+     "unidade": "SEFAZ/POSTCF02",
+     "descricao": "Intimação cumprida em 01/10/2026, conforme Certidão 143010204, por decurso do prazo Tácito, sobre a Intimação expedida em 21/09/2026 20:10:03 e Documento Principal 142048323 (Despacho de Encaminhamento de Processo) para Usuário Automático do Sistema: Módulo de Peticionamento e Intimação Eletrônicos"
+    },
+    {
+     "dataHora": "01/10/2026 23:01",
+     "unidade": "SEFAZ/POSTCF02",
+     "descricao": "Reabertura do processo na unidade"
+    },
+    {
+     "dataHora": "21/09/2026 20:12",
+     "unidade": "SEFAZ/CARTP02",
+     "descricao": "Processo recebido na unidade"
+    },
+    {
+     "dataHora": "21/09/2026 20:11",
+     "unidade": "SEFAZ/CARTP02",
+     "descricao": "Processo remetido pela unidade SEFAZ/POSTCF02"
+    },
+    {
+     "dataHora": "21/09/2026 20:10",
+     "unidade": "SEFAZ/POSTCF02",
+     "descricao": "Intimação Eletrônica expedida em 21/09/2026 20:10:03, sobre o Documento Principal 142048323 (Despacho de Encaminhamento de Processo), para PAULO DE ANDRADE PAIVA"
+    },
+    {
+     "dataHora": "21/09/2026 20:10",
+     "unidade": "SEFAZ/POSTCF02",
+     "descricao": "Disponibilizado acesso externo para PAULO DE ANDRADE PAIVA . Com visualização integral do processo. Criado automaticamente por meio do módulo Peticionamento e Intimação Eletrônicos em razão de Intimação Eletrônica gerada."
+    },
+    {
+     "dataHora": "21/09/2026 20:04",
+     "unidade": "SEFAZ/POSTCF02",
+     "descricao": "Disponibilizado acesso externo para PAULO DE ANDRADE PAIVA até 17/06/2029 (1000 dias). Com visualização integral do processo. Acompanhamento de impugnação."
+    },
+    {
+     "dataHora": "21/09/2026 20:03",
+     "unidade": "SEFAZ/POSTCF02",
+     "descricao": "Processo SEI-040006/041558/2026 anexado"
+    },
+    {
+     "dataHora": "21/09/2026 20:02",
+     "unidade": "SEFAZ/POSTCF02",
+     "descricao": "Processo SEI-040006/041550/2026 anexado"
+    },
+    {
+     "dataHora": "21/09/2026 20:00",
+     "unidade": "SEFAZ/POSTCF02",
+     "descricao": "Reabertura do processo na unidade"
+    },
+    {
+     "dataHora": "12/08/2026 23:38",
+     "unidade": "SEFAZ/POSTCF02",
+     "descricao": "Conclusão do processo na unidade"
+    },
+    {
+     "dataHora": "12/08/2026 23:37",
+     "unidade": "SEFAZ/COOCCT",
+     "descricao": "Conclusão do processo na unidade"
+    },
+    {
+     "dataHora": "12/08/2026 23:37",
+     "unidade": "SEFAZ/COOCCT",
+     "descricao": "Processo recebido na unidade"
+    },
+    {
+     "dataHora": "12/08/2026 23:37",
+     "unidade": "SEFAZ/AUDR63.01",
+     "descricao": "Conclusão do processo na unidade"
+    },
+    {
+     "dataHora": "12/08/2026 23:37",
+     "unidade": "SEFAZ/AUDR63.01",
+     "descricao": "Processo recebido na unidade"
+    },
+    {
+     "dataHora": "12/08/2026 23:37",
+     "unidade": "SEFAZ/AUDR63.01",
+     "descricao": "Processo remetido pela unidade SEFAZ/POSTCF02"
+    },
+    {
+     "dataHora": "12/08/2026 23:37",
+     "unidade": "SEFAZ/COOCCT",
+     "descricao": "Processo remetido pela unidade SEFAZ/POSTCF02"
+    },
+    {
+     "dataHora": "12/08/2026 23:37",
+     "unidade": "SEFAZ/POSTCF02",
+     "descricao": "Processo restrito gerado, Situação Econômico-Financeira de Sujeito Passivo (Art. 198, caput, da Lei nº 5.172/1966 - CTN)"
+    }
+   ]
+  }
+ },
+ "historico": {
+  "sei01": [
+   {
+    "data": "03/12/2026",
+    "resultado": "primeira leitura: 15 documentos, 33 andamentos, está em SEFAZ/DIST_JRF"
+   },
+   {
+    "data": "03/12/2026",
+    "resultado": "sem novidades (03/12/2026); segue em SEFAZ/DIST_JRF"
+   },
+   {
+    "data": "03/12/2026",
+    "resultado": "sem novidades (03/12/2026); segue em SEFAZ/DIST_JRF"
+   },
+   {
+    "data": "03/12/2026",
+    "resultado": "sem novidades (03/12/2026); segue em SEFAZ/DIST_JRF"
+   },
+   {
+    "data": "14/12/2026",
+    "resultado": "1 documento(s) novo(s): Despacho de Encaminhamento de Processo (07/12/2026) | andou: Processo remetido pela unidade SEFAZ/T01_JRF em SEFAZ/JULG21_JRF (07/12/2026 12:49) | mudou de SEFAZ/DIST_JRF para SEFAZ/JULG21_JRF"
+   }
+  ]
+ },
+ "removidos": [],
+ "atualizadoEm": "17/12/2026, 19:44:20"
+}

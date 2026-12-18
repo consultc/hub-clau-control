@@ -1,0 +1,1539 @@
+{
+ "areas": [
+  {
+   "id": "reforma",
+   "nome": "Reforma e regime tributário"
+  },
+  {
+   "id": "dividas",
+   "nome": "Dívidas e passivo"
+  },
+  {
+   "id": "auditoria",
+   "nome": "Auditoria e diagnóstico"
+  },
+  {
+   "id": "comercial",
+   "nome": "Comercial"
+  },
+  {
+   "id": "acompanhamento",
+   "nome": "Acompanhamento de processos"
+  }
+ ],
+ "processos": [
+  {
+   "id": "hibrido-x-tradicional",
+   "menu": "Híbrido x Tradicional",
+   "area": "reforma",
+   "ordem": 10,
+   "titulo": "Simples Híbrido x Simples Tradicional",
+   "objetivo": "Dizer ao cliente do Simples, com número conferido e dentro do prazo, em qual das duas formas ele fica com mais dinheiro.",
+   "dono": "Consultor tributário",
+   "comeca": "Cliente do Simples pede o estudo ou a janela de opção se aproxima",
+   "termina": "Decisão do cliente arquivada e revisão marcada",
+   "versao": 2,
+   "atualizadoEm": "18/12/2026",
+   "mudanca": "Incluído como o Claude atua em cada passo e o nível de interferência humana.",
+   "automacao": {
+    "quando": "Quando o consultor pede o estudo de um cliente do Simples.",
+    "como": "Habilidade Estudo Tributário para baixar e calcular; Conferência de Estudo para refazer os números por outro caminho."
+   },
+   "fluxo": [
+    {
+     "tipo": "inicio",
+     "titulo": "Cliente precisa escolher"
+    },
+    {
+     "tipo": "passo",
+     "id": "1",
+     "titulo": "Ver a opção atual e o prazo",
+     "quem": "Analista",
+     "fazer": "Consultar no portal da Receita se a empresa já optou pelo Híbrido e até quando pode optar ou cancelar.",
+     "entrega": "Situação de hoje e data limite anotadas.",
+     "trava": "Prazo vencido não para o estudo: ele passa a valer para a próxima janela.",
+     "auto": {
+      "nivel": "baixa",
+      "claude": "Consulta o portal com o certificado do escritório e anota a situação e o prazo.",
+      "pessoa": "Resolve captcha ou login quando o portal pede."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "2",
+     "titulo": "Juntar os documentos",
+     "quem": "Analista",
+     "fazer": "Baixar as declarações do Simples e as notas de venda e de compra dos meses fechados do ano. Pedir ao cliente, de uma vez só, a folha e as contas sem nota: luz, aluguel, telefone.",
+     "entrega": "Pasta completa, com vendas e compras do mesmo período.",
+     "trava": "Mês incompleto fica fora da média. Compras de só três meses não servem.",
+     "auto": {
+      "nivel": "baixa",
+      "claude": "Baixa as declarações e as notas e monta a pasta do caso.",
+      "pessoa": "Libera o portal e manda a folha e as contas sem nota."
+     }
+    },
+    {
+     "tipo": "decisao",
+     "titulo": "As notas batem com o declarado?",
+     "quem": "Analista",
+     "volta": "2",
+     "fazer": "Somar as notas mês a mês e comparar com a declaração do Simples e com o que o cliente recebeu. Se não bater, voltar e achar a nota que falta.",
+     "trava": "Diferença sem explicação vai ao consultor antes do cálculo, nunca depois.",
+     "auto": {
+      "nivel": "nenhuma",
+      "claude": "Soma as notas mês a mês e compara com o declarado."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "3",
+     "titulo": "Separar os clientes pelo crédito",
+     "quem": "Analista",
+     "fazer": "Consultar o CNPJ de quem compra. Só empresa fora do Simples, no Lucro Presumido ou no Real, aproveita o crédito inteiro.",
+     "entrega": "Quanto do faturamento vem de quem usa o crédito, em %.",
+     "trava": "Saúde, banco, seguro e órgão público têm regra própria: marcar para confirmar.",
+     "auto": {
+      "nivel": "nenhuma",
+      "claude": "Consulta o cadastro de cada cliente e separa pelo regime."
+     }
+    },
+    {
+     "tipo": "paralelo",
+     "id": "4",
+     "quem": "Analista",
+     "ramos": [
+      {
+       "titulo": "Calcular o Tradicional",
+       "fazer": "Guia única do Simples em 2027 e o crédito pequeno que o cliente recebe."
+      },
+      {
+       "titulo": "Calcular o Híbrido",
+       "fazer": "Guia menor do Simples, mais CBS e IBS sobre as vendas, menos o crédito das compras."
+      }
+     ],
+     "entrega": "Imposto por mês nos dois, em reais e em % do faturamento.",
+     "trava": "Mesma receita, mesmo período e mesmo preço nos dois lados. Alíquota com fonte e data.",
+     "auto": {
+      "nivel": "nenhuma",
+      "claude": "Calcula os dois lados pelo mesmo programa e pelas mesmas bases."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "5",
+     "titulo": "Achar o ponto de empate",
+     "quem": "Analista",
+     "fazer": "Calcular quanto do crédito os clientes precisam cobrar para o Híbrido compensar. Repetir a conta sem os maiores clientes.",
+     "entrega": "Ponto de empate e recomendação em uma frase.",
+     "trava": "Se tirar um cliente muda a resposta, a recomendação diz isso.",
+     "auto": {
+      "nivel": "nenhuma",
+      "claude": "Calcula o ponto de empate e refaz a conta sem os maiores clientes."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "6",
+     "titulo": "Refazer por outro caminho",
+     "quem": "Revisor",
+     "fazer": "Partir dos arquivos originais e refazer cada número, sem usar a planilha do estudo.",
+     "entrega": "Folha de conferência, número a número.",
+     "trava": "Quem calculou não confere.",
+     "auto": {
+      "nivel": "nenhuma",
+      "claude": "Um segundo programa refaz os números a partir dos arquivos originais."
+     }
+    },
+    {
+     "tipo": "decisao",
+     "titulo": "A conferência fechou?",
+     "quem": "Revisor",
+     "volta": "4",
+     "fazer": "Comparar o estudo com a conferência. Se não fechar, voltar ao cálculo com a diferença apontada.",
+     "trava": "Diferença acima de R$ 0,05 não segue para o cliente.",
+     "auto": {
+      "nivel": "media",
+      "claude": "Aponta cada diferença e corrige o que é objetivo.",
+      "pessoa": "Lê a folha de conferência e libera o estudo."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "7",
+     "titulo": "Apresentar ao cliente",
+     "quem": "Consultor",
+     "fazer": "Abrir com a recomendação, mostrar a conta passo a passo e o ponto de empate. Combinar a pergunta aos maiores clientes: vocês vão cobrar esse crédito?",
+     "entrega": "Relatório de até 3 páginas no timbrado.",
+     "trava": "Estudo anterior com outra resposta? Explicar o que mudou.",
+     "auto": {
+      "nivel": "alta",
+      "claude": "Monta o relatório e a apresentação.",
+      "pessoa": "Conduz a reunião e responde ao cliente."
+     }
+    },
+    {
+     "tipo": "escolha",
+     "titulo": "O que o cliente decidiu?",
+     "quem": "Cliente",
+     "ramos": [
+      {
+       "titulo": "Tradicional",
+       "fazer": "Já tinha optado pelo Híbrido: cancelar no prazo. Não tinha: nada a fazer."
+      },
+      {
+       "titulo": "Híbrido",
+       "fazer": "Optar no portal dentro do prazo e preparar a emissão das notas."
+      }
+     ],
+     "trava": "Cancelamento não volta atrás no mesmo período. Quem confirma no portal é o cliente.",
+     "auto": {
+      "nivel": "alta",
+      "claude": "",
+      "pessoa": "O cliente decide e confirma no portal."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "8",
+     "titulo": "Arquivar e marcar a revisão",
+     "quem": "Consultor",
+     "fazer": "Guardar a decisão e o comprovante do portal. Agendar o próximo estudo para antes da janela seguinte.",
+     "entrega": "Comprovante arquivado e data da revisão na agenda.",
+     "trava": "A opção pelo Híbrido se renova sozinha: sem data marcada, ninguém revê.",
+     "auto": {
+      "nivel": "baixa",
+      "claude": "Guarda a decisão e o comprovante e marca a revisão na agenda.",
+      "pessoa": "Envia o comprovante do portal."
+     }
+    },
+    {
+     "tipo": "fim",
+     "titulo": "Decidido, no prazo e com prova"
+    }
+   ],
+   "blocos": [
+    {
+     "tipo": "regra",
+     "titulo": "Como decidir",
+     "texto": "O Híbrido compensa quando a margem que o cliente perderia no Tradicional é maior que o imposto a mais do Híbrido. Se o Híbrido já der menos imposto, ele vence direto.",
+     "formula": "Ponto de empate = imposto a mais do Híbrido ÷ margem perdida no Tradicional",
+     "exemplo": "Exemplo inventado: imposto a mais de R$ 2 mil e margem perdida de R$ 5 mil dão empate em 40%. Se os clientes cobrarem mais de 40% do crédito, Híbrido. Se cobrarem menos, Tradicional."
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O que muda de um para o outro",
+     "colunas": [
+      "",
+      "Tradicional",
+      "Híbrido"
+     ],
+     "linhas": [
+      [
+       "Como paga",
+       "Guia única, com CBS e IBS dentro",
+       "Guia menor do Simples e, à parte, CBS e IBS"
+      ],
+      [
+       "Crédito para quem compra",
+       "Pequeno, só o que está na guia",
+       "Inteiro, o valor cobrado na nota"
+      ],
+      [
+       "Crédito das compras",
+       "Não tem",
+       "Abate o imposto a pagar"
+      ],
+      [
+       "Trabalho no mês",
+       "Igual ao de hoje",
+       "Mais uma apuração e mais conferência de notas"
+      ],
+      [
+       "Costuma servir para",
+       "Quem vende para consumidor ou empresa do Simples",
+       "Quem vende para empresa do Presumido ou do Real que cobra o crédito"
+      ]
+     ]
+    },
+    {
+     "tipo": "lista",
+     "titulo": "Prazos",
+     "itens": [
+      {
+       "nome": "1º semestre de 2027",
+       "texto": "Opção de 01/09 a 30/10/2026. Cancelamento de 03/11 a 20/12/2026."
+      },
+      {
+       "nome": "2º semestre de 2027",
+       "texto": "Opção de 01/03 a 31/03/2027, valendo a partir de julho."
+      },
+      {
+       "nome": "Antes de prometer data",
+       "texto": "Conferir no portal: a Receita já mudou prazo em 2026."
+      }
+     ]
+    },
+    {
+     "tipo": "lista",
+     "titulo": "O que medir",
+     "itens": [
+      {
+       "nome": "Prazo",
+       "texto": "Estudos entregues antes do fim da janela. Meta: todos."
+      },
+      {
+       "nome": "Retrabalho",
+       "texto": "Quantas vezes voltou ao passo 2 ou ao 4. A medir nos próximos 3 estudos."
+      },
+      {
+       "nome": "Tempo total",
+       "texto": "Do pedido à apresentação. A medir nos próximos 3 estudos."
+      }
+     ]
+    }
+   ],
+   "siglas": "CBS: Contribuição sobre Bens e Serviços. IBS: Imposto sobre Bens e Serviços. CNPJ: cadastro da empresa na Receita.",
+   "fontes": "Receita Federal: manual da opção pelo regime regular no Simples (01/09/2026) e notícias de agosto e setembro de 2026. Conferido em 18/12/2026."
+  },
+  {
+   "id": "estudo-cbs-2027",
+   "menu": "Estudo da CBS 2027",
+   "area": "reforma",
+   "ordem": 20,
+   "titulo": "Estudo Tributário: CBS 2027 e regime",
+   "objetivo": "Mostrar à empresa quanto o imposto muda em janeiro de 2027 e em qual regime ela fica com mais dinheiro, com cada número conferido.",
+   "dono": "Consultor tributário",
+   "comeca": "Empresa do Presumido ou do Simples pede o estudo da Reforma",
+   "termina": "Relatório, apresentação e conferência entregues",
+   "versao": 1,
+   "atualizadoEm": "18/12/2026",
+   "mudanca": "Primeira versão.",
+   "automacao": {
+    "quando": "Quando o consultor pede o estudo de uma empresa.",
+    "como": "Habilidade Estudo Tributário para baixar, calcular e escrever; Conferência de Estudo para refazer os números por outro caminho."
+   },
+   "fluxo": [
+    {
+     "tipo": "inicio",
+     "titulo": "Empresa quer saber de 2027"
+    },
+    {
+     "tipo": "passo",
+     "id": "1",
+     "titulo": "Pedir os dados de uma vez",
+     "quem": "Analista",
+     "fazer": "Pedir CNPJ, regime atual, guias dos impostos de hoje, folha e a lista das despesas que não têm nota: luz, água, aluguel, telefone, contador, seguro.",
+     "entrega": "Lista de pedidos respondida.",
+     "trava": "Despesa sem nota é sempre perguntada. Se não houver, o relatório diz quem informou e quando.",
+     "auto": {
+      "nivel": "baixa",
+      "claude": "Monta a lista do que falta e procura estudos anteriores da empresa.",
+      "pessoa": "Pede ao cliente e entrega os documentos."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "2",
+     "titulo": "Baixar as notas do período",
+     "quem": "Analista",
+     "fazer": "Baixar as notas de venda e de compra no portal do Estado e as notas de serviço no emissor nacional, dos meses fechados do ano.",
+     "entrega": "Notas de 9 a 12 meses, vendas e compras do mesmo período.",
+     "trava": "Compras de só três meses não servem. Mês incompleto fica fora da média.",
+     "auto": {
+      "nivel": "baixa",
+      "claude": "Pede os lotes, baixa e organiza as notas na pasta do caso.",
+      "pessoa": "Entra no portal e resolve o captcha."
+     }
+    },
+    {
+     "tipo": "decisao",
+     "titulo": "A cobertura está completa?",
+     "quem": "Analista",
+     "volta": "2",
+     "fazer": "Rodar o auditor: ele mostra mês vazio, mês incompleto e período diferente entre vendas e compras. Tirar remessa, devolução, transferência e compra de equipamento.",
+     "trava": "Sem cobertura completa o cálculo não começa.",
+     "auto": {
+      "nivel": "nenhuma",
+      "claude": "Roda o auditor e lista o que falta baixar."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "3",
+     "titulo": "Conferir as notas com o declarado",
+     "quem": "Analista",
+     "fazer": "Comparar o faturamento das notas com as guias e as declarações. Classificar os clientes pelo CNPJ: quem é empresa do regime normal e quem não é.",
+     "entrega": "Faturamento conferido por duas fontes e clientes classificados.",
+     "trava": "Diferença sem explicação vai ao consultor antes do cálculo, nunca depois.",
+     "auto": {
+      "nivel": "nenhuma",
+      "claude": "Soma as notas, compara com o declarado e consulta o cadastro de cada cliente."
+     }
+    },
+    {
+     "tipo": "paralelo",
+     "id": "4",
+     "quem": "Analista",
+     "ramos": [
+      {
+       "titulo": "Imposto de hoje",
+       "fazer": "O que a empresa paga hoje, imposto por imposto, em reais e em % do faturamento."
+      },
+      {
+       "titulo": "Imposto com a CBS",
+       "fazer": "O mesmo faturamento em 2027: CBS e IBS sobre as vendas, menos o crédito das compras e das despesas."
+      }
+     ],
+     "entrega": "Imposto de hoje e de 2027 lado a lado, com o aumento em reais e em %.",
+     "trava": "Mesma receita e mesmo período nos dois lados. Alíquota com fonte e data de conferência.",
+     "auto": {
+      "nivel": "nenhuma",
+      "claude": "Calcula os dois lados pelo mesmo programa e pelas mesmas bases."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "5",
+     "titulo": "Comparar os regimes de 2027",
+     "quem": "Analista",
+     "fazer": "Refazer a escolha entre Simples e Presumido já com a CBS. Somar ao Simples a margem que se perde com clientes empresa, que recebem menos crédito.",
+     "entrega": "Regime recomendado e a diferença por mês.",
+     "trava": "Regime nunca é escolhido só pelo imposto: a margem perdida entra na conta.",
+     "auto": {
+      "nivel": "nenhuma",
+      "claude": "Calcula cada regime e a margem em risco, cliente a cliente."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "6",
+     "titulo": "Refazer por outro caminho",
+     "quem": "Revisor",
+     "fazer": "Partir dos arquivos originais e refazer cada número com fórmulas próprias, sem usar o programa do estudo.",
+     "entrega": "Folha de conferência: item, estudo, conferência, diferença.",
+     "trava": "Quem calculou não confere.",
+     "auto": {
+      "nivel": "nenhuma",
+      "claude": "Um segundo programa refaz os números a partir dos arquivos brutos."
+     }
+    },
+    {
+     "tipo": "decisao",
+     "titulo": "A conferência fechou?",
+     "quem": "Revisor",
+     "volta": "4",
+     "fazer": "Comparar o estudo com a conferência. Se não fechar, voltar ao cálculo com a diferença apontada.",
+     "trava": "Diferença acima de R$ 0,05 não segue para o cliente.",
+     "auto": {
+      "nivel": "media",
+      "claude": "Aponta cada diferença e corrige o que é objetivo.",
+      "pessoa": "Decide quando a correção muda uma premissa e libera o estudo."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "7",
+     "titulo": "Montar relatório e apresentação",
+     "quem": "Analista",
+     "fazer": "Escrever o relatório curto e a apresentação com as bases do estudo, o imposto em % do faturamento e o aumento sobre hoje.",
+     "entrega": "Relatório de 3 páginas, apresentação e conferência dos cálculos.",
+     "trava": "Os números principais aparecem iguais no relatório e na apresentação.",
+     "auto": {
+      "nivel": "media",
+      "claude": "Gera os três documentos no timbrado e confere página por página.",
+      "pessoa": "Lê e aprova antes de ir ao cliente."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "8",
+     "titulo": "Apresentar e marcar a revisão",
+     "quem": "Consultor",
+     "fazer": "Abrir com a recomendação, mostrar a conta e as premissas que mais pesam. Marcar quando o estudo será refeito.",
+     "entrega": "Decisão do cliente e data da revisão na agenda.",
+     "trava": "O que não foi verificado é dito ao cliente na reunião.",
+     "auto": {
+      "nivel": "alta",
+      "claude": "Resume os números e as premissas para a reunião.",
+      "pessoa": "Conduz a reunião e combina a decisão."
+     }
+    },
+    {
+     "tipo": "fim",
+     "titulo": "Empresa sabe o que muda em 2027"
+    }
+   ],
+   "blocos": [
+    {
+     "tipo": "lista",
+     "titulo": "Regras que seguram o número",
+     "itens": [
+      {
+       "nome": "Base",
+       "texto": "Média mensal dos meses completos do ano, vezes 12. Vendas e compras do mesmo período."
+      },
+      {
+       "nome": "Duas fontes",
+       "texto": "Cada número relevante é conferido por dois caminhos antes de entrar no relatório."
+      },
+      {
+       "nome": "Só leitura",
+       "texto": "Nos portais do governo nada é emitido, transmitido ou pago."
+      }
+     ]
+    },
+    {
+     "tipo": "lista",
+     "titulo": "O que medir",
+     "itens": [
+      {
+       "nome": "Retrabalho",
+       "texto": "Quantas vezes voltou ao passo 2 ou ao 4. A medir nos próximos 3 estudos."
+      },
+      {
+       "nome": "Achados da conferência",
+       "texto": "Quantos erros a conferência pegou antes do cliente. A medir nos próximos 3 estudos."
+      },
+      {
+       "nome": "Tempo total",
+       "texto": "Do pedido à apresentação. A medir nos próximos 3 estudos."
+      }
+     ]
+    }
+   ],
+   "siglas": "CBS: Contribuição sobre Bens e Serviços. IBS: Imposto sobre Bens e Serviços. CNPJ: cadastro da empresa na Receita."
+  },
+  {
+   "id": "levantamento-dividas",
+   "menu": "Levantamento de dívidas",
+   "area": "dividas",
+   "ordem": 10,
+   "titulo": "Levantamento de dívidas federais",
+   "objetivo": "Dizer à empresa quanto ela deve à Receita e à Procuradoria e qual a melhor forma de parcelar hoje, sem mexer em nada nos portais.",
+   "dono": "Consultor",
+   "comeca": "Cliente ou interessado pede a posição das dívidas",
+   "termina": "Relatório de até 2 páginas entregue e próximo passo decidido",
+   "versao": 1,
+   "atualizadoEm": "18/12/2026",
+   "mudanca": "Primeira versão.",
+   "automacao": {
+    "quando": "Quando o consultor informa o CNPJ e pede o levantamento.",
+    "como": "Habilidade Analisadora de Dívidas: navegador com o certificado digital do escritório e procuração, só em modo leitura."
+   },
+   "fluxo": [
+    {
+     "tipo": "inicio",
+     "titulo": "Pedido com o CNPJ"
+    },
+    {
+     "tipo": "passo",
+     "id": "1",
+     "titulo": "Conferir a empresa e a procuração",
+     "quem": "Analista",
+     "fazer": "Confirmar o CNPJ e ver se a procuração cobre a Receita e a Procuradoria. Trocar para o perfil da empresa.",
+     "entrega": "Empresa certa na tela e procuração válida.",
+     "trava": "Nome parecido não basta: vale o CNPJ. Sem procuração, o levantamento para e diz qual falta.",
+     "auto": {
+      "nivel": "baixa",
+      "claude": "Entra com o certificado do escritório e troca para o perfil da empresa.",
+      "pessoa": "Resolve captcha ou senha quando o portal pede."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "2",
+     "titulo": "Ler a Receita",
+     "quem": "Analista",
+     "fazer": "Baixar o relatório de situação fiscal e os extratos dos parcelamentos em andamento.",
+     "entrega": "Documentos oficiais salvos na pasta do caso.",
+     "trava": "Só leitura. Mensagem e intimação não são abertas: abrir pode dar ciência.",
+     "auto": {
+      "nivel": "nenhuma",
+      "claude": "Navega, baixa e guarda cada documento na pasta do caso."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "3",
+     "titulo": "Ler a Procuradoria",
+     "quem": "Analista",
+     "fazer": "Listar as inscrições em dívida ativa, abrir o detalhe de cada uma e ver os acordos em andamento.",
+     "entrega": "Relatório de cada inscrição salvo.",
+     "trava": "Sem o detalhe da inscrição, o desconto calculado sai menor que o real.",
+     "auto": {
+      "nivel": "nenhuma",
+      "claude": "Lê cada inscrição e salva o detalhe."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "4",
+     "titulo": "Consultar a capacidade de pagamento",
+     "quem": "Analista",
+     "fazer": "Abrir a tela por último, uma única vez, e salvar tudo na hora: texto, página e imagem.",
+     "entrega": "Classe e valores salvos.",
+     "trava": "A tela só abre uma vez: nunca recarregar nem voltar. Se não abrir, o relatório diz que não foi consultada.",
+     "auto": {
+      "nivel": "nenhuma",
+      "claude": "Abre uma única vez e salva a tela inteira no mesmo instante."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "5",
+     "titulo": "Simular as formas de pagar",
+     "quem": "Analista",
+     "fazer": "Listar todas as formas abertas hoje, dívida por dívida, e ordenar: primeiro mais parcelas, depois maior desconto, depois menor total.",
+     "entrega": "Melhor opção em cada órgão: 1º mês, parcela, prazo e desconto.",
+     "trava": "Regra de edital com mais de 30 dias é conferida de novo na internet antes de entregar.",
+     "auto": {
+      "nivel": "nenhuma",
+      "claude": "Calcula todas as opções e avisa prazo de adesão perto do fim."
+     }
+    },
+    {
+     "tipo": "decisao",
+     "titulo": "Os totais batem com os portais?",
+     "quem": "Analista",
+     "volta": "2",
+     "fazer": "Comparar três números com a fonte: total da Receita, total da Procuradoria e classe da capacidade de pagamento.",
+     "trava": "Diferença acima de 10% entre o relatório e o portal não segue sem explicação.",
+     "auto": {
+      "nivel": "nenhuma",
+      "claude": "O programa confere os totais e o CNPJ lido contra o da pasta."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "6",
+     "titulo": "Montar o relatório",
+     "quem": "Analista",
+     "fazer": "Escrever o total, onde está a dívida, como pagar hoje e o que recomendamos. Dizer que nada foi parcelado e que os valores mudam até o pagamento.",
+     "entrega": "Relatório de até 2 páginas no timbrado.",
+     "trava": "Nunca clicar em aderir, parcelar, desistir ou emitir guia: o levantamento só lê e simula.",
+     "auto": {
+      "nivel": "media",
+      "claude": "Gera o relatório e confere as páginas.",
+      "pessoa": "Lê e aprova antes de enviar."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "7",
+     "titulo": "Entregar e decidir o próximo passo",
+     "quem": "Consultor",
+     "fazer": "Explicar ao cliente e decidir: parcelar agora, pedir a revisão da capacidade de pagamento ou esperar.",
+     "entrega": "Decisão registrada.",
+     "trava": "Quem adere ou parcela no portal é o cliente, ou quem ele autorizar por escrito.",
+     "auto": {
+      "nivel": "alta",
+      "claude": "Resume em poucas linhas a dívida e a melhor opção.",
+      "pessoa": "Explica ao cliente e decide com ele."
+     }
+    },
+    {
+     "tipo": "fim",
+     "titulo": "Dívida conhecida, nada alterado"
+    }
+   ],
+   "blocos": [
+    {
+     "tipo": "lista",
+     "titulo": "O que nunca muda",
+     "itens": [
+      {
+       "nome": "Só leitura",
+       "texto": "Nenhum clique que crie, altere ou encerre parcelamento, acordo, pedido ou guia."
+      },
+      {
+       "nome": "Só com procuração",
+       "texto": "Empresa sem procuração não é consultada."
+      },
+      {
+       "nome": "Dados na máquina",
+       "texto": "Os documentos ficam na pasta do caso; nada vai para serviço de fora."
+      }
+     ]
+    },
+    {
+     "tipo": "lista",
+     "titulo": "O que medir",
+     "itens": [
+      {
+       "nome": "Tempo total",
+       "texto": "Do pedido ao relatório. A medir nos próximos 5 levantamentos."
+      },
+      {
+       "nome": "Volta ao portal",
+       "texto": "Quantas vezes foi preciso voltar ao passo 2. A medir nos próximos 5 levantamentos."
+      },
+      {
+       "nome": "Consulta perdida",
+       "texto": "Casos em que a capacidade de pagamento não pôde ser lida. A medir."
+      }
+     ]
+    }
+   ],
+   "siglas": "CNPJ: cadastro da empresa na Receita. Procuradoria: Procuradoria-Geral da Fazenda Nacional, que cobra a dívida ativa."
+  },
+  {
+   "id": "revisao-capacidade-pagamento",
+   "menu": "Capacidade de pagamento",
+   "area": "dividas",
+   "ordem": 20,
+   "titulo": "Revisão da capacidade de pagamento: diagnóstico e proposta",
+   "objetivo": "Mostrar à empresa quanto a dívida pode cair se a Procuradoria rever a capacidade de pagamento, e entregar a proposta do trabalho.",
+   "dono": "Consultor",
+   "comeca": "Levantamento de dívidas pronto ou pasta de documentos recebida",
+   "termina": "Proposta respondida e, com o aceite, pedido de revisão encaminhado",
+   "versao": 1,
+   "atualizadoEm": "18/12/2026",
+   "mudanca": "Primeira versão.",
+   "automacao": {
+    "quando": "Quando o consultor aponta a pasta de documentos da empresa e a marca da proposta.",
+    "como": "Habilidade Reestruturação de Passivos, com o mesmo motor de cálculo do aplicativo; lê os documentos, não entra em portal."
+   },
+   "fluxo": [
+    {
+     "tipo": "inicio",
+     "titulo": "Documentos da dívida em mãos"
+    },
+    {
+     "tipo": "passo",
+     "id": "1",
+     "titulo": "Conferir a pasta de documentos",
+     "quem": "Analista",
+     "fazer": "Ver o que há: consulta da capacidade de pagamento, situação fiscal, inscrições e parcelamentos. Pedir só o que falta, em lista curta.",
+     "entrega": "Pasta completa ou lista do que falta.",
+     "trava": "Documento com mais de 30 dias é pedido de novo.",
+     "auto": {
+      "nivel": "baixa",
+      "claude": "Reconhece cada documento pelo conteúdo e lista o que falta.",
+      "pessoa": "Entrega os documentos que faltam."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "2",
+     "titulo": "Rodar o diagnóstico",
+     "quem": "Analista",
+     "fazer": "Montar o mapa da dívida: classe atual, quanto a capacidade precisa cair, os caminhos lado a lado e a economia máxima em cada um.",
+     "entrega": "Diagnóstico com os caminhos comparados.",
+     "trava": "Dívida que já está em acordo não aparece como opção de pagar à vista.",
+     "auto": {
+      "nivel": "nenhuma",
+      "claude": "Lê os documentos e calcula todos os caminhos."
+     }
+    },
+    {
+     "tipo": "decisao",
+     "titulo": "O total bate com o levantamento?",
+     "quem": "Analista",
+     "volta": "1",
+     "fazer": "Comparar a dívida lida com a do levantamento. Se faltar valor, voltar e juntar o documento que falta.",
+     "trava": "Total mais de 10% abaixo do levantamento: o diagnóstico não é gerado.",
+     "auto": {
+      "nivel": "nenhuma",
+      "claude": "O programa compara e bloqueia o documento quando o total não fecha."
+     }
+    },
+    {
+     "tipo": "paralelo",
+     "id": "3",
+     "quem": "Analista",
+     "ramos": [
+      {
+       "titulo": "Riscos urgentes",
+       "fazer": "Separar o que não espera: imposto retido de empregado, parcelamento perto de ser cancelado e imposto do mês sem pagar."
+      },
+      {
+       "titulo": "Prazo do edital",
+       "fazer": "Somar o tempo de análise da Procuradoria e comparar com o fim da adesão."
+      }
+     ],
+     "entrega": "Urgências com valor e folga do prazo em dias.",
+     "trava": "Edital novo ou prorrogado é conferido na internet a cada caso. Urgência vai ao consultor no mesmo dia.",
+     "auto": {
+      "nivel": "nenhuma",
+      "claude": "Marca os riscos, calcula a folga do prazo e avisa quando está apertado."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "4",
+     "titulo": "Montar proposta e apresentação",
+     "quem": "Analista",
+     "fazer": "Gerar a proposta e a apresentação na marca certa, com a economia sempre escrita como máxima possível, se houver êxito.",
+     "entrega": "Proposta em PDF e apresentação de 13 páginas.",
+     "trava": "Nunca prometer a classe nem o deferimento. O valor principal da dívida não é reduzido.",
+     "auto": {
+      "nivel": "media",
+      "claude": "Gera os dois documentos e confere as páginas com número.",
+      "pessoa": "Define o honorário e aprova."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "5",
+     "titulo": "Apresentar ao cliente",
+     "quem": "Consultor",
+     "fazer": "Mostrar a classe, a parcela de hoje e a da classe alvo, a economia máxima e o prazo.",
+     "entrega": "Resposta do cliente.",
+     "trava": "Dívida da Receita só entra no acordo depois de inscrita: dizer isso sempre.",
+     "auto": {
+      "nivel": "alta",
+      "claude": "Resume os números principais e os riscos para a conversa.",
+      "pessoa": "Conduz a reunião."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "6",
+     "titulo": "Encaminhar o pedido de revisão",
+     "quem": "Consultor",
+     "fazer": "Com o aceite, juntar a análise financeira e de caixa e passar aos advogados parceiros, que fundamentam e protocolam o pedido.",
+     "entrega": "Pedido protocolado e data anotada.",
+     "trava": "Adesão ao acordo só depois da resposta da revisão: aderir antes sai sem desconto.",
+     "auto": {
+      "nivel": "alta",
+      "claude": "Organiza os documentos da análise financeira.",
+      "pessoa": "Os advogados parceiros protocolam e acompanham."
+     }
+    },
+    {
+     "tipo": "fim",
+     "titulo": "Proposta respondida"
+    }
+   ],
+   "blocos": [
+    {
+     "tipo": "lista",
+     "titulo": "A ordem do trabalho",
+     "itens": [
+      {
+       "nome": "1. Análise",
+       "texto": "Conferir os dados que a Procuradoria usou e reunir a prova da capacidade real."
+      },
+      {
+       "nome": "2. Pedido de revisão",
+       "texto": "Advogados parceiros fundamentam e protocolam; a Procuradoria analisa."
+      },
+      {
+       "nome": "3. Dívida num saldo só",
+       "texto": "O que está na Receita segue para a dívida ativa e se soma ao resto."
+      },
+      {
+       "nome": "4. Acordo",
+       "texto": "Com a nova classe, a empresa adere dentro do prazo do edital."
+      }
+     ]
+    },
+    {
+     "tipo": "lista",
+     "titulo": "O que medir",
+     "itens": [
+      {
+       "nome": "Folga do prazo",
+       "texto": "Dias entre a resposta esperada e o fim da adesão, em cada caso."
+      },
+      {
+       "nome": "Documentos pedidos de novo",
+       "texto": "Quantas vezes voltou ao passo 1. A medir nos próximos 5 casos."
+      },
+      {
+       "nome": "Conversão",
+       "texto": "Propostas aceitas sobre propostas entregues. A medir no trimestre."
+      }
+     ]
+    }
+   ],
+   "siglas": "Procuradoria: Procuradoria-Geral da Fazenda Nacional. Capacidade de pagamento: nota de A a D que a Procuradoria dá à empresa; só C e D têm desconto."
+  },
+  {
+   "id": "auditoria-fiscal",
+   "menu": "Auditoria fiscal",
+   "area": "auditoria",
+   "ordem": 10,
+   "titulo": "Auditoria fiscal e contábil pelos documentos",
+   "objetivo": "Dizer, com prova, como a empresa está hoje, o que está errado, quanto isso pode custar e o que fazer.",
+   "dono": "Consultor",
+   "comeca": "Empresa pede o diagnóstico ou a auditoria completa",
+   "termina": "Relatório entregue e plano de ação combinado",
+   "versao": 1,
+   "atualizadoEm": "18/12/2026",
+   "mudanca": "Primeira versão.",
+   "automacao": {
+    "quando": "Quando o consultor abre o portal na empresa certa ou entrega a pasta de documentos.",
+    "como": "Habilidade do portal da Receita para baixar e habilidade Auditoria para ler, cruzar e escrever; um segundo agente refaz os números."
+   },
+   "fluxo": [
+    {
+     "tipo": "inicio",
+     "titulo": "Empresa quer saber como está"
+    },
+    {
+     "tipo": "passo",
+     "id": "1",
+     "titulo": "Confirmar a empresa e o alcance",
+     "quem": "Consultor",
+     "fazer": "Confirmar o CNPJ e escolher o alcance: diagnóstico, para empresa do Simples, ou auditoria completa, para Presumido e Real.",
+     "entrega": "Alcance definido e lista de documentos.",
+     "trava": "No portal, o nome e o CNPJ do titular são conferidos antes de baixar qualquer coisa.",
+     "auto": {
+      "nivel": "alta",
+      "claude": "Confere o titular que aparece no portal.",
+      "pessoa": "Define o alcance e entra no portal."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "2",
+     "titulo": "Baixar os documentos oficiais",
+     "quem": "Analista",
+     "fazer": "Baixar situação fiscal, certidão, declarações e pagamentos. Na auditoria completa, também a escrituração e as notas de serviço.",
+     "entrega": "Pasta organizada por tipo de documento.",
+     "trava": "Login, certificado e captcha são sempre da pessoa. Mensagem e intimação não são abertas.",
+     "auto": {
+      "nivel": "baixa",
+      "claude": "Baixa em lote, organiza a pasta e fecha as abas que abriu.",
+      "pessoa": "Faz o login e resolve cada captcha."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "3",
+     "titulo": "Ler e cruzar os arquivos",
+     "quem": "Analista",
+     "fazer": "Extrair os dados e cruzar: receita com notas, imposto devido com imposto pago, pagamentos em dobro, limites do regime.",
+     "entrega": "Achados com valor, cada um com o documento de origem.",
+     "trava": "Nota cancelada sai da conta. Os maiores valores são conferidos contra o texto da nota.",
+     "auto": {
+      "nivel": "nenhuma",
+      "claude": "Roda os leitores de cada tipo de arquivo e o cálculo."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "4",
+     "titulo": "Investigar cada achado",
+     "quem": "Analista",
+     "fazer": "Seguir o rastro até o fim: o que foi pago, o que foi corrigido, o que falta provar. Estimar no mínimo provado e no pior caso.",
+     "entrega": "Ficha de cada risco: o que achamos, a prova, quanto e o que fazer.",
+     "trava": "Sem documento, o texto diz 'não encontramos' e 'indício'. Nunca acusa.",
+     "auto": {
+      "nivel": "nenhuma",
+      "claude": "Abre os documentos de cada achado e escreve a ficha com a prova."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "5",
+     "titulo": "Refazer os números do zero",
+     "quem": "Revisor",
+     "fazer": "Outro revisor refaz os números principais pelos arquivos originais, sem ver os cálculos nem as conclusões do analista.",
+     "entrega": "Conferência: cada número por duas fontes.",
+     "trava": "Quem calculou não confere.",
+     "auto": {
+      "nivel": "nenhuma",
+      "claude": "Um segundo agente recebe só os arquivos e a lista do que testar."
+     }
+    },
+    {
+     "tipo": "decisao",
+     "titulo": "As duas fontes fecharam?",
+     "quem": "Revisor",
+     "volta": "3",
+     "fazer": "Comparar o relatório com a conferência. O que não fechar volta à leitura dos arquivos.",
+     "trava": "Número sem documento ou sem conta na memória de cálculo não entra no relatório.",
+     "auto": {
+      "nivel": "media",
+      "claude": "Compara, aponta a diferença e refaz o que é objetivo.",
+      "pessoa": "Decide o que fazer com a diferença que sobra."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "6",
+     "titulo": "Montar o relatório",
+     "quem": "Analista",
+     "fazer": "Abrir com a conclusão e com o que está em ordem. Depois os riscos em fichas, quanto custa, o que reduz e o plano.",
+     "entrega": "Relatório no timbrado e planilha com a memória de cálculo.",
+     "trava": "Sem preço e sem lista de nota por nota no corpo: o detalhe vai para a planilha.",
+     "auto": {
+      "nivel": "media",
+      "claude": "Gera o relatório e a planilha e confere página por página.",
+      "pessoa": "Lê, ajusta o tom e aprova."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "7",
+     "titulo": "Apresentar e combinar o plano",
+     "quem": "Consultor",
+     "fazer": "Apresentar ao cliente e fechar o plano de ação.",
+     "entrega": "Plano de ação com responsável e data.",
+     "trava": "Cada ação sai da reunião com um dono e uma data.",
+     "auto": {
+      "nivel": "alta",
+      "claude": "Monta a apresentação quando pedida.",
+      "pessoa": "Apresenta e combina o plano com o cliente."
+     }
+    },
+    {
+     "tipo": "fim",
+     "titulo": "Situação provada e plano combinado"
+    }
+   ],
+   "blocos": [
+    {
+     "tipo": "lista",
+     "titulo": "Os dois alcances",
+     "itens": [
+      {
+       "nome": "Diagnóstico",
+       "texto": "Empresa do Simples: dívidas, alíquota, pagamentos, imposto pago a mais, limites e regime do ano seguinte."
+      },
+      {
+       "nome": "Auditoria completa",
+       "texto": "Presumido e Real: receita contra notas, impostos sobre vendas e sobre o lucro, lucros distribuídos e risco de autuação."
+      }
+     ]
+    },
+    {
+     "tipo": "lista",
+     "titulo": "O que medir",
+     "itens": [
+      {
+       "nome": "Diferenças na conferência",
+       "texto": "Quantos números a segunda conta mudou. A medir nas próximas 3 auditorias."
+      },
+      {
+       "nome": "Tempo total",
+       "texto": "Do pedido ao relatório. A medir nas próximas 3 auditorias."
+      },
+      {
+       "nome": "Plano cumprido",
+       "texto": "Ações do plano feitas na data. A medir 60 dias depois de cada entrega."
+      }
+     ]
+    }
+   ],
+   "siglas": "CNPJ: cadastro da empresa na Receita. Escrituração: os livros contábeis e fiscais entregues à Receita em arquivo."
+  },
+  {
+   "id": "reuniao-a-proposta",
+   "menu": "1ª reunião à proposta",
+   "area": "comercial",
+   "ordem": 10,
+   "titulo": "Consultoria da Reforma: da 1ª reunião à proposta",
+   "objetivo": "Levar a empresa da primeira conversa até a proposta com cronograma, mostrando o problema com os números dela.",
+   "dono": "Consultor",
+   "comeca": "Reunião marcada com empresa do Simples",
+   "termina": "Proposta com cronograma entregue e resposta registrada",
+   "versao": 1,
+   "atualizadoEm": "18/12/2026",
+   "mudanca": "Primeira versão.",
+   "automacao": {
+    "quando": "Quando o consultor entrega o estudo inicial da empresa e, depois, quando pede a proposta.",
+    "como": "Habilidades da apresentação de 1ª reunião e do cronograma da consultoria; o estudo completo segue o processo do Estudo Tributário."
+   },
+   "fluxo": [
+    {
+     "tipo": "inicio",
+     "titulo": "Reunião marcada"
+    },
+    {
+     "tipo": "passo",
+     "id": "1",
+     "titulo": "Rodar o estudo inicial",
+     "quem": "Analista",
+     "fazer": "Gerar no aplicativo o estudo Tradicional x Híbrido com as declarações e as notas da empresa.",
+     "entrega": "Estudo em PDF com clientes, crédito e margem.",
+     "trava": "Sem as declarações de 12 meses o estudo não roda: pedir antes de marcar a reunião.",
+     "auto": {
+      "nivel": "alta",
+      "claude": "",
+      "pessoa": "Roda o aplicativo com os arquivos da empresa e salva o PDF."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "2",
+     "titulo": "Montar a apresentação da reunião",
+     "quem": "Analista",
+     "fazer": "Gerar a apresentação padrão: por que agora, o que muda, um exemplo com um cliente da carteira da empresa e os próximos passos.",
+     "entrega": "Apresentação de 18 páginas com roteiro de fala.",
+     "trava": "O cliente do exemplo é empresa do regime normal. Órgão público e plano de saúde não servem.",
+     "auto": {
+      "nivel": "nenhuma",
+      "claude": "Lê o estudo, preenche os dados e gera a apresentação."
+     }
+    },
+    {
+     "tipo": "decisao",
+     "titulo": "Os números batem com o estudo?",
+     "quem": "Analista",
+     "volta": "2",
+     "fazer": "Abrir as páginas que mudam por empresa e comparar com o estudo: receita, margem, ponto de virada e prazo.",
+     "trava": "Aviso do gerador sem resposta não segue para a reunião.",
+     "auto": {
+      "nivel": "nenhuma",
+      "claude": "Abre cada página, compara com o estudo e corrige os dados."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "3",
+     "titulo": "Fazer a 1ª reunião",
+     "quem": "Consultor",
+     "fazer": "Mostrar o problema, o exemplo e o prazo. Propor o diagnóstico completo.",
+     "entrega": "Resposta do cliente sobre o diagnóstico.",
+     "trava": "Sair da reunião com uma data: a do diagnóstico ou a do retorno.",
+     "auto": {
+      "nivel": "alta",
+      "claude": "Deixa o roteiro de fala nas anotações da apresentação.",
+      "pessoa": "Conduz a reunião."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "4",
+     "titulo": "Fazer o diagnóstico completo",
+     "quem": "Analista",
+     "fazer": "Com o aceite, rodar o estudo completo com as notas de 9 a 12 meses e a comparação dos regimes.",
+     "entrega": "Estudo conferido, com relatório e apresentação.",
+     "trava": "Segue o processo do Estudo Tributário, com a conferência por outro caminho.",
+     "auto": {
+      "nivel": "baixa",
+      "claude": "Executa o Estudo Tributário do começo ao fim.",
+      "pessoa": "Libera os portais e entrega os documentos."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "5",
+     "titulo": "Escolher as frentes da consultoria",
+     "quem": "Consultor",
+     "fazer": "Pelo perfil da empresa, ficar só com as frentes que têm motivo real: preço e crédito, fornecedores, classificação dos produtos, estoque, caixa.",
+     "entrega": "Lista de frentes, cada uma com um número da empresa.",
+     "trava": "Frente sem dado da empresa para medir fica fora.",
+     "auto": {
+      "nivel": "media",
+      "claude": "Propõe as frentes pelo perfil e pelos números do estudo.",
+      "pessoa": "Corta, acrescenta e aprova."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "6",
+     "titulo": "Montar a proposta com cronograma",
+     "quem": "Analista",
+     "fazer": "Gerar a proposta: o que será feito, quando e por quem, mês a mês, sem texto sobrando.",
+     "entrega": "Proposta em PDF de 5 páginas.",
+     "trava": "O gerador avisa texto cortado, fase com itens demais e preço sem pedido. Aviso sem resposta não segue.",
+     "auto": {
+      "nivel": "media",
+      "claude": "Gera a proposta e confere as páginas.",
+      "pessoa": "Confere as datas combinadas e aprova."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "7",
+     "titulo": "Apresentar a proposta",
+     "quem": "Consultor",
+     "fazer": "Apresentar o cronograma, responder as dúvidas e combinar o próximo passo.",
+     "entrega": "Resposta do cliente registrada, com data do próximo passo.",
+     "trava": "Proposta sem resposta sai da reunião com a data do retorno marcada.",
+     "auto": {
+      "nivel": "alta",
+      "claude": "Resume o que entrou e o que ficou de fora da proposta.",
+      "pessoa": "Apresenta e negocia."
+     }
+    },
+    {
+     "tipo": "fim",
+     "titulo": "Proposta entregue e respondida"
+    }
+   ],
+   "blocos": [
+    {
+     "tipo": "lista",
+     "titulo": "O que medir",
+     "itens": [
+      {
+       "nome": "Conversão",
+       "texto": "De cada 10 primeiras reuniões, quantas viram diagnóstico e quantas viram consultoria. A medir no trimestre."
+      },
+      {
+       "nome": "Tempo até a proposta",
+       "texto": "Da 1ª reunião à proposta entregue. A medir nos próximos 5 casos."
+      },
+      {
+       "nome": "Retrabalho",
+       "texto": "Quantas vezes a apresentação voltou ao passo 2. A medir nos próximos 5 casos."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prospeccao-email",
+   "menu": "Prospecção por e-mail",
+   "area": "comercial",
+   "ordem": 20,
+   "titulo": "Prospecção por e-mail",
+   "objetivo": "Gerar reuniões com empresas que têm um problema tributário real, sem queimar a conta de e-mail nem incomodar quem pediu para sair.",
+   "dono": "Consultor",
+   "comeca": "Campanha definida: público, cidade e mensagem",
+   "termina": "Respostas atendidas e resultado da campanha anotado",
+   "versao": 1,
+   "atualizadoEm": "18/12/2026",
+   "mudanca": "Primeira versão.",
+   "automacao": {
+    "quando": "Quando o consultor define a campanha e, depois, a cada lote que ele autoriza.",
+    "como": "Habilidade Comercial de e-mail: programas que montam a lista, enviam e conferem; o Claude prepara, decide e lê os resumos."
+   },
+   "fluxo": [
+    {
+     "tipo": "inicio",
+     "titulo": "Campanha definida"
+    },
+    {
+     "tipo": "passo",
+     "id": "1",
+     "titulo": "Montar a lista",
+     "quem": "Analista",
+     "fazer": "Partir de dados públicos, juntar as filiais na mesma empresa e tirar as inativas, os órgãos públicos e os escritórios de contabilidade e de advocacia.",
+     "entrega": "Lista com nota de prioridade por empresa.",
+     "trava": "E-mail de contador não é contato da empresa: fica fora do envio.",
+     "auto": {
+      "nivel": "baixa",
+      "claude": "Cruza, limpa, classifica cada e-mail e dá nota à lista.",
+      "pessoa": "Baixa o arquivo de origem no site público."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "2",
+     "titulo": "Completar os contatos",
+     "quem": "Analista",
+     "fazer": "Buscar o e-mail próprio das empresas de maior nota e conferir se o endereço recebe mensagem.",
+     "entrega": "Lista de envio pronta.",
+     "trava": "Endereço de domínio que não recebe e-mail é descartado antes do envio.",
+     "auto": {
+      "nivel": "nenhuma",
+      "claude": "Agentes de pesquisa buscam os contatos em paralelo e o programa confere os endereços."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "3",
+     "titulo": "Escrever a mensagem e testar",
+     "quem": "Analista",
+     "fazer": "Escrever texto curto, com o nome da empresa e o fato certo, sem promessa. Gerar três prévias e um envio de teste.",
+     "entrega": "Três prévias e o e-mail de teste na caixa do consultor.",
+     "trava": "Assunto sem valor em reais, sem porcentagem e sem letras maiúsculas em excesso.",
+     "auto": {
+      "nivel": "nenhuma",
+      "claude": "Escreve, gera as prévias e manda o teste."
+     }
+    },
+    {
+     "tipo": "decisao",
+     "titulo": "O consultor aprovou o texto?",
+     "quem": "Consultor",
+     "volta": "3",
+     "fazer": "Ler as prévias e o teste: nome, valores, links e tom. Aprovar ou devolver com a correção.",
+     "trava": "Nenhum envio antes da aprovação do texto.",
+     "auto": {
+      "nivel": "alta",
+      "claude": "",
+      "pessoa": "Lê as prévias e o teste e aprova ou devolve."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "4",
+     "titulo": "Enviar em lotes pequenos",
+     "quem": "Analista",
+     "fazer": "Enviar aos poucos, com pausa entre um e-mail e outro, só em dia útil e em horário comercial, com opção de sair em toda mensagem.",
+     "entrega": "Lote enviado e cada envio registrado.",
+     "trava": "O limite diário por conta está no programa e não é afrouxado: mais volume pede mais contas.",
+     "auto": {
+      "nivel": "baixa",
+      "claude": "Dispara o lote pelo programa e registra cada envio.",
+      "pessoa": "Autoriza cada lote."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "5",
+     "titulo": "Conferir retornos e devoluções",
+     "quem": "Analista",
+     "fazer": "Depois de cada lote e todo dia: ler respostas, devoluções e pedidos de saída.",
+     "entrega": "Resumo: enviados, devolvidos e respostas.",
+     "trava": "Mais de 2 devoluções em 50, erro da conta ou reclamação: parar e avisar o consultor.",
+     "auto": {
+      "nivel": "nenhuma",
+      "claude": "Roda a conferência e entrega só o resumo e as respostas."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "6",
+     "titulo": "Responder quem respondeu",
+     "quem": "Consultor",
+     "fazer": "Dar retorno humano no mesmo dia, já com proposta de horário para a conversa.",
+     "entrega": "Reunião marcada ou motivo anotado.",
+     "trava": "Quem pediu para sair entra na lista de bloqueio e não recebe mais nada.",
+     "auto": {
+      "nivel": "alta",
+      "claude": "Avisa quem respondeu e sugere o texto da resposta.",
+      "pessoa": "Responde e marca a reunião."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "7",
+     "titulo": "Fechar a campanha",
+     "quem": "Analista",
+     "fazer": "Anotar enviados, respostas e reuniões, e o que mudar na próxima campanha.",
+     "entrega": "Resultado da campanha em poucas linhas.",
+     "trava": "Campanha sem resultado anotado não é repetida.",
+     "auto": {
+      "nivel": "baixa",
+      "claude": "Soma os envios e as respostas e grava o que aprendeu.",
+      "pessoa": "Informa quantas reuniões saíram."
+     }
+    },
+    {
+     "tipo": "fim",
+     "titulo": "Respostas atendidas"
+    }
+   ],
+   "blocos": [
+    {
+     "tipo": "lista",
+     "titulo": "Respeito a quem recebe",
+     "itens": [
+      {
+       "nome": "Um destinatário por e-mail",
+       "texto": "Mensagem individual, com o nome da empresa e opção de sair."
+      },
+      {
+       "nome": "Fato certo, sem promessa",
+       "texto": "O texto fala do que a lei permite, nunca do resultado garantido."
+      },
+      {
+       "nome": "Sem lista comprada",
+       "texto": "Só dados públicos da empresa. Contato pessoal de sócio não é usado."
+      }
+     ]
+    },
+    {
+     "tipo": "lista",
+     "titulo": "O que medir",
+     "itens": [
+      {
+       "nome": "Devolução",
+       "texto": "E-mails devolvidos a cada 50 enviados. Limite: 2."
+      },
+      {
+       "nome": "Resposta",
+       "texto": "Respostas a cada 100 enviados. A medir por campanha."
+      },
+      {
+       "nome": "Reunião",
+       "texto": "Reuniões marcadas por campanha. A medir por campanha."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "monitoramento-processos",
+   "menu": "Monitoramento de processos",
+   "area": "acompanhamento",
+   "ordem": 10,
+   "titulo": "Monitoramento de processos na Receita e no Estado",
+   "objetivo": "Avisar a tempo quando um processo anda ou chega intimação, sem abrir documento e sem depender de alguém lembrar de olhar.",
+   "dono": "Consultor",
+   "comeca": "Processo entra no painel",
+   "termina": "Novidade tratada, ou semana conferida sem novidade",
+   "versao": 1,
+   "atualizadoEm": "18/12/2026",
+   "mudanca": "Primeira versão.",
+   "automacao": {
+    "quando": "Sozinho, em horário marcado: a Receita toda segunda e o processo do Estado na frequência de cada um.",
+    "como": "Tarefa agendada do Claude no computador do escritório para a Receita; robô na nuvem para o Estado. O resultado aparece em Controle de Processos."
+   },
+   "fluxo": [
+    {
+     "tipo": "inicio",
+     "titulo": "Processo para acompanhar"
+    },
+    {
+     "tipo": "passo",
+     "id": "1",
+     "titulo": "Cadastrar o processo",
+     "quem": "Consultor",
+     "fazer": "Informar o número, o órgão e a frequência da consulta. No processo do Estado, pesquisar uma vez e guardar o link direto do resultado.",
+     "entrega": "Processo na agenda do painel.",
+     "trava": "Link vencido não falha calado: a rotina avisa e pede um novo.",
+     "auto": {
+      "nivel": "baixa",
+      "claude": "Grava o processo e a agenda no painel.",
+      "pessoa": "Passa o número e resolve o captcha da primeira pesquisa."
+     }
+    },
+    {
+     "tipo": "paralelo",
+     "id": "2",
+     "quem": "Analista",
+     "ramos": [
+      {
+       "titulo": "Receita Federal",
+       "fazer": "Toda segunda, no computador do escritório: entrar com o certificado, trocar para a procuração e ler processos, intimações e juntadas."
+      },
+      {
+       "titulo": "Processo do Estado",
+       "fazer": "Na nuvem, no horário da agenda: ler a consulta pública por uma ponte no Brasil, mesmo com o computador desligado."
+      }
+     ],
+     "entrega": "Leitura gravada com data e hora.",
+     "trava": "Só leitura: nenhum documento ou intimação é aberto, porque abrir dá ciência.",
+     "auto": {
+      "nivel": "nenhuma",
+      "claude": "Tarefa agendada: o Claude lê a Receita no computador e um robô na nuvem lê o Estado."
+     }
+    },
+    {
+     "tipo": "decisao",
+     "titulo": "A leitura veio completa?",
+     "quem": "Analista",
+     "volta": "2",
+     "fazer": "Leitura vazia, ou mais velha que a do painel, não é publicada. A rotina tenta de novo e avisa a falha.",
+     "trava": "Consulta atrasada vira aviso na primeira tela do painel.",
+     "auto": {
+      "nivel": "nenhuma",
+      "claude": "O programa de envio barra a leitura ruim e o painel mostra o atraso."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "3",
+     "titulo": "Comparar com a leitura anterior",
+     "quem": "Analista",
+     "fazer": "Comparar andamentos, documentos e intimações com a última leitura.",
+     "entrega": "Lista do que mudou, ou 'sem novidade'.",
+     "trava": "Toda conferência entra no histórico, com ou sem novidade.",
+     "auto": {
+      "nivel": "nenhuma",
+      "claude": "Compara as duas leituras e escreve o que mudou."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "4",
+     "titulo": "Atualizar o painel e avisar",
+     "quem": "Analista",
+     "fazer": "Gravar a leitura no painel e, havendo novidade, mandar o aviso.",
+     "entrega": "Painel atualizado e aviso enviado.",
+     "trava": "O aviso não leva dado do processo: só diz que há novidade e onde ver.",
+     "auto": {
+      "nivel": "nenhuma",
+      "claude": "Publica no painel e dispara o aviso."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "5",
+     "titulo": "Avaliar a novidade",
+     "quem": "Consultor",
+     "fazer": "Abrir o painel, ver o que mudou e até quando, e decidir o que fazer.",
+     "entrega": "Decisão anotada.",
+     "trava": "Intimação com prazo: a data limite vai para a agenda no mesmo dia.",
+     "auto": {
+      "nivel": "alta",
+      "claude": "Mostra a novidade e os dias que faltam.",
+      "pessoa": "Lê e decide."
+     }
+    },
+    {
+     "tipo": "escolha",
+     "titulo": "O que a novidade pede?",
+     "quem": "Consultor",
+     "ramos": [
+      {
+       "titulo": "Só acompanhar",
+       "fazer": "Andamento interno do órgão: nada a fazer além de seguir olhando."
+      },
+      {
+       "titulo": "Agir no prazo",
+       "fazer": "Intimação ou exigência: preparar a resposta ou o documento e decidir quando dar ciência."
+      }
+     ],
+     "trava": "Dar ciência é decisão do consultor, nunca da rotina.",
+     "auto": {
+      "nivel": "alta",
+      "claude": "",
+      "pessoa": "Decide e, se for o caso, dá ciência e responde no portal."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "6",
+     "titulo": "Encerrar o monitoramento",
+     "quem": "Consultor",
+     "fazer": "Processo encerrado ou cliente saiu: pedir a retirada pelo botão do painel.",
+     "entrega": "Processo fora da agenda, com cópia do histórico guardada.",
+     "trava": "Processo retirado não volta sozinho: a rotina guarda a lista dos retirados.",
+     "auto": {
+      "nivel": "baixa",
+      "claude": "Tira da agenda e guarda a cópia do histórico.",
+      "pessoa": "Pede a retirada."
+     }
+    },
+    {
+     "tipo": "fim",
+     "titulo": "Nada passa sem ser visto"
+    }
+   ],
+   "blocos": [
+    {
+     "tipo": "lista",
+     "titulo": "Por que não abrir a intimação",
+     "itens": [
+      {
+       "nome": "Ciência",
+       "texto": "No processo administrativo, a ciência acontece quando o documento é aberto ou 15 dias depois de ficar disponível."
+      },
+      {
+       "nome": "O que o painel mostra",
+       "texto": "Só datas e situação. A decisão de abrir fica com o consultor."
+      }
+     ]
+    },
+    {
+     "tipo": "lista",
+     "titulo": "O que medir",
+     "itens": [
+      {
+       "nome": "Consultas no horário",
+       "texto": "Rodadas feitas sobre rodadas marcadas. A medir pelo histórico do painel, mês a mês."
+      },
+      {
+       "nome": "Tempo até a decisão",
+       "texto": "Do aviso à decisão do consultor. A medir nas próximas novidades."
+      },
+      {
+       "nome": "Prazo perdido",
+       "texto": "Intimações que passaram do prazo. Meta: nenhuma."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
