@@ -504,6 +504,188 @@
    "siglas": "CBS: Contribuição sobre Bens e Serviços. IBS: Imposto sobre Bens e Serviços. CNPJ: cadastro da empresa na Receita."
   },
   {
+   "id": "classificacao-produtos",
+   "menu": "Classificação de produtos",
+   "area": "reforma",
+   "ordem": 30,
+   "titulo": "Classificação dos produtos para a CBS e o IBS",
+   "objetivo": "Entregar à empresa a tabela com o código de classificação de cada produto, conferida na base oficial da Receita, para a nota sair certa.",
+   "dono": "Consultor tributário",
+   "comeca": "Empresa contrata a classificação ou a Receita publica tabela nova",
+   "termina": "Tabela entregue à empresa e decisões guardadas para a próxima rodada",
+   "versao": 1,
+   "atualizadoEm": "18/12/2026",
+   "mudanca": "Primeira versão, depois do piloto com as notas de uma padaria.",
+   "automacao": {
+    "quando": "Quando o consultor pede a classificação de uma empresa e sempre que a Receita publica tabela nova.",
+    "como": "Habilidade Classificador: lê as notas, consulta a base oficial da Receita no computador, separa as filas e confere por um segundo programa."
+   },
+   "fluxo": [
+    {
+     "tipo": "inicio",
+     "titulo": "Empresa precisa classificar"
+    },
+    {
+     "tipo": "passo",
+     "id": "1",
+     "titulo": "Juntar as notas de venda",
+     "quem": "Analista",
+     "fazer": "Separar as notas de saída dos últimos meses fechados, as de consumidor e as de empresa. Quanto mais meses, mais produtos aparecem.",
+     "entrega": "Cópia das notas do período, sem as canceladas.",
+     "trava": "Só entra nota emitida pela própria empresa. Nota de fornecedor não classifica produto.",
+     "auto": {
+      "nivel": "baixa",
+      "claude": "Copia as notas do servidor do escritório e descarta as que não são da empresa.",
+      "pessoa": "Entrega as notas quando elas não estão no servidor."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "2",
+     "titulo": "Montar o catálogo de produtos",
+     "quem": "Analista",
+     "fazer": "Ler nota por nota e listar cada produto com o código, a descrição, o NCM, o tipo de operação e o valor vendido no período.",
+     "entrega": "Catálogo com um registro por produto e por tipo de operação.",
+     "trava": "Venda, devolução, transferência e bonificação ficam em registros separados: o código muda com a operação.",
+     "auto": {
+      "nivel": "nenhuma",
+      "claude": "Lê todas as notas e monta o catálogo."
+     }
+    },
+    {
+     "tipo": "decisao",
+     "titulo": "O NCM de cada produto existe?",
+     "quem": "Analista",
+     "volta": "2",
+     "fazer": "Conferir cada NCM na tabela oficial. NCM inexistente ou extinto volta para a empresa corrigir o cadastro; depois o catálogo é refeito.",
+     "trava": "Produto com NCM errado não recebe código. Nunca se adivinha o NCM pela descrição.",
+     "auto": {
+      "nivel": "baixa",
+      "claude": "Confere todos os NCM na tabela oficial e lista os que precisam de correção.",
+      "pessoa": "A empresa corrige o cadastro no sistema dela."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "3",
+     "titulo": "Separar em filas",
+     "quem": "Analista",
+     "fazer": "Consultar a base oficial da Receita. Produto fora de todas as listas de benefício sai com o código comum. Produto que aparece em alguma lista vai para aprovação.",
+     "entrega": "Cada produto marcado como automático, para aprovar ou para corrigir.",
+     "trava": "Só sai automático o que tem uma única resposta possível na base oficial.",
+     "auto": {
+      "nivel": "nenhuma",
+      "claude": "Consulta a base oficial e separa as filas."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "4",
+     "titulo": "Propor o código de cada item",
+     "quem": "Analista",
+     "fazer": "Para cada produto da fila de aprovação, comparar a descrição com o texto do anexo da lei e propor o código, com o motivo. Marcar a dúvida e o cadastro que não combina com o produto.",
+     "entrega": "Planilha com as opções possíveis, a proposta e o motivo de cada item.",
+     "trava": "A proposta só pode ser uma das opções que a base oficial aceita para aquele NCM.",
+     "auto": {
+      "nivel": "media",
+      "claude": "Lê a descrição de cada produto, compara com o anexo da lei e escreve a proposta com o motivo.",
+      "pessoa": "Confere as propostas marcadas como dúvida."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "5",
+     "titulo": "Aprovar as propostas",
+     "quem": "Consultor",
+     "fazer": "Decidir item por item na planilha e assinar com o nome. Marcar quando a decisão vale para todo produto daquele NCM.",
+     "entrega": "Decisões guardadas, com quem aprovou e a data.",
+     "trava": "Decisão sem nome não entra. Código que a base oficial recusa para o NCM não entra.",
+     "auto": {
+      "nivel": "alta",
+      "claude": "Guarda as decisões e recusa as que a base oficial não aceita.",
+      "pessoa": "Decide e assina cada item."
+     }
+    },
+    {
+     "tipo": "decisao",
+     "titulo": "A conferência fechou igual?",
+     "quem": "Revisor",
+     "volta": "3",
+     "fazer": "Refazer a crítica de cada linha com um segundo programa e comparar uma amostra pequena com a calculadora pública da Receita.",
+     "trava": "Uma diferença já volta o trabalho. A calculadora pública é consultada devagar, nunca em volume.",
+     "auto": {
+      "nivel": "nenhuma",
+      "claude": "Roda o segundo programa em todas as linhas e a amostra na calculadora pública."
+     }
+    },
+    {
+     "tipo": "passo",
+     "id": "6",
+     "titulo": "Entregar a tabela à empresa",
+     "quem": "Consultor",
+     "fazer": "Entregar a planilha final, com o código de cada produto e operação, para quem cuida do sistema emissor de notas. Combinar o envio dos produtos novos.",
+     "entrega": "Tabela entregue e data de carga no sistema combinada.",
+     "trava": "Só segue na tabela final o item automático ou aprovado. Item pendente vai em lista à parte.",
+     "auto": {
+      "nivel": "alta",
+      "claude": "Gera a planilha final e a lista do que ficou pendente.",
+      "pessoa": "Entrega e acompanha a carga no sistema da empresa."
+     }
+    },
+    {
+     "tipo": "fim",
+     "titulo": "Tabela entregue e guardada"
+    }
+   ],
+   "blocos": [
+    {
+     "tipo": "regra",
+     "titulo": "Por que nem tudo sai automático",
+     "texto": "A base oficial confere se o NCM cabe no código, mas não lê a descrição do produto. Se o cadastro traz um biscoito com o NCM do pão francês, a base aceita o imposto zero do pão para o biscoito. Por isso, produto que aparece em lista de benefício passa por uma pessoa uma vez, e a decisão fica guardada.",
+     "formula": "Automático = NCM fora de todas as listas de benefício, ou operação com um só código",
+     "exemplo": "Exemplo inventado: refrigerante não está em nenhuma lista e sai automático com o código comum. Pão francês e bolo dividem o mesmo NCM: só o pão francês tem imposto zero, e alguém precisa dizer qual é qual."
+    },
+    {
+     "tipo": "lista",
+     "titulo": "Quando refazer",
+     "itens": [
+      {
+       "nome": "Tabela nova da Receita",
+       "texto": "Atualizar a base, rodar todas as empresas de novo e olhar só o que mudou."
+      },
+      {
+       "nome": "Produto novo na empresa",
+       "texto": "Rodar com as notas do mês. O que já foi decidido não volta para a fila."
+      },
+      {
+       "nome": "Cadastro corrigido",
+       "texto": "Refazer o catálogo. O produto corrigido entra como novo."
+      }
+     ]
+    },
+    {
+     "tipo": "lista",
+     "titulo": "O que medir",
+     "itens": [
+      {
+       "nome": "Itens automáticos",
+       "texto": "A medir: parte dos produtos que sai sem passar por pessoa, por empresa."
+      },
+      {
+       "nome": "Tempo até a entrega",
+       "texto": "A medir: dias entre receber as notas e entregar a tabela."
+      },
+      {
+       "nome": "Voltas por cadastro",
+       "texto": "A medir: quantas vezes o catálogo voltou para a empresa corrigir NCM."
+      }
+     ]
+    }
+   ],
+   "siglas": "CBS: Contribuição sobre Bens e Serviços. IBS: Imposto sobre Bens e Serviços. NCM: código que identifica o tipo de mercadoria na nota.",
+   "fontes": "Receita Federal: base de dados aberta da calculadora de tributos, versão de 26/11/2026. Lei Complementar 214/2025, anexos I a XV. Conferido em 18/12/2026."
+  },
+  {
    "id": "levantamento-dividas",
    "menu": "Levantamento de dívidas",
    "area": "dividas",
